@@ -64,12 +64,12 @@ RNG streams are keyed by `(scenario, seed, step)` so policies never perturb fire
 - Commit: `feat(planner): receding-horizon threat-weighted optimiser with Hungarian assignment`
 
 ### A-5 Evaluation harness and ablations (7:15-9:15)
-- [ ] Scenarios in `configs/scenarios.yaml`: calm, wind_shift, heatwave_low_humidity, second_spot_fire; >= 30 paired seeds each
-- [ ] Metrics exactly as defined in COORDINATION section 2 (with the `censored` flag)
-- [ ] `evaluation/stats.py`: paired Wilcoxon, bootstrap 95% CI, effect sizes
-- [ ] Ablations: full vs no_ensemble, no_wind_forecast, greedy_assignment, direct_attack_only
-- [ ] Outputs: `results/comparison.json`, `results/ablations.json`, `figures/comparison_*.png` (include schema_version etc.)
-- [ ] Merge to `main` (**S4**)
+- [x] Scenarios in `configs/scenarios.yaml`: calm, wind_shift, heatwave_low_humidity, second_spot_fire; >= 30 paired seeds each
+- [x] Metrics exactly as defined in COORDINATION section 2 (with the `censored` flag)
+- [x] `evaluation/stats.py`: paired Wilcoxon, bootstrap 95% CI, effect sizes
+- [x] Ablations: full vs no_ensemble, no_wind_forecast, greedy_assignment, direct_attack_only *(plus ADDENDUM sensitivity study: unit count, speed, capacity)*
+- [x] Outputs: `results/comparison.json`, `results/ablations.json`, `results/sensitivity.json`, `figures/comparison_*.png` (include schema_version, data_provenance etc.)
+- [ ] Merge to `main` (**S4**) *(working directly on `main`; push pending 403)*
 - Commit: `feat(eval): paired baseline-vs-optimised evaluation with statistics, ablations and figures`
 
 ### A-6 Visual evidence for AI judges (9:15-10:00)

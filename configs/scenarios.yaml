@@ -1,0 +1,87 @@
+# FIRELINE evaluation scenario suite
+# Hours 0-12 run on development data (data_provenance: "dev").
+# All scenarios evaluate policies on identical initial conditions, fleets, and CRN seeds.
+
+schema_version: "1.0.0"
+
+evaluation:
+  n_steps: 48
+  seed_start: 0
+  n_seeds: 30
+  ablation_seeds: 20
+  ablation_scenarios:
+    - wind_shift
+    - second_spot_fire
+  sensitivity_seeds: 12
+  sensitivity_scenario: wind_shift
+  planner:
+    horizon_steps: 10
+    ensemble_k: 6
+    travel_cost_weight: 0.45
+    hysteresis_bonus: 0.65
+    asset_weight: 4.0
+
+sensitivity_sweeps:
+  unit_counts: [0, 1, 2, 3, 5, 7]
+  speed_multipliers: [0.5, 0.75, 1.0, 1.5]
+  capacity_multipliers: [0.25, 0.5, 1.0, 2.0]
+
+scenarios:
+  calm:
+    description: "Light steady westerly wind and moderate humidity."
+    ignitions_frac:
+      - [0.50, 0.30]
+    wind_speed_ms: 4.0
+    wind_dir_deg: 270.0
+    temp_c: 26.0
+    rel_humidity: 0.38
+    wind_shift: false
+    spot_ignitions: []
+    moisture_offset: 0.02
+
+  wind_shift:
+    description: "Moderate-strong westerly wind shifting sharply SSW toward eastern assets at step 16."
+    ignitions_frac:
+      - [0.52, 0.28]
+      - [0.50, 0.30]
+    wind_speed_ms: 8.5
+    wind_dir_deg: 270.0
+    temp_c: 33.0
+    rel_humidity: 0.22
+    wind_shift: true
+    shift_step: 16
+    shift_dir_deg: 205.0
+    shift_speed_ms: 10.5
+    spot_ignitions: []
+    moisture_offset: -0.02
+
+  heatwave_low_humidity:
+    description: "Extreme hot/dry conditions with strong sustained winds and lower fuel moisture."
+    ignitions_frac:
+      - [0.48, 0.28]
+      - [0.52, 0.29]
+      - [0.50, 0.31]
+    wind_speed_ms: 10.5
+    wind_dir_deg: 260.0
+    temp_c: 40.0
+    rel_humidity: 0.12
+    wind_shift: false
+    spot_ignitions: []
+    moisture_offset: -0.06
+
+  second_spot_fire:
+    description: "Primary ignition plus delayed spot fire on the eastern corridor near assets at step 8."
+    ignitions_frac:
+      - [0.50, 0.28]
+    wind_speed_ms: 7.5
+    wind_dir_deg: 270.0
+    temp_c: 32.0
+    rel_humidity: 0.24
+    wind_shift: true
+    shift_step: 20
+    shift_dir_deg: 225.0
+    shift_speed_ms: 8.5
+    spot_ignitions:
+      - step: 8
+        frac: [0.40, 0.72]
+    moisture_offset: -0.01
