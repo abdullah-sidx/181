@@ -24,11 +24,11 @@ Model use: strongest reasoning model for B-2 (alignment logic), B-3 and B-5; fas
 - Commit: `chore(scaffold): gitignore, memory files and verbatim data inventory`
 
 ### B-1 Adaption probe and smoke test (0:30-1:30) **do early, runs are async**
-- [ ] `pip install adaption`; inspect actual SDK signatures; read current docs. Log any mismatch with the plan (e.g. adapt vs run endpoints, invent, evaluation methods) in `DECISIONS.md`
-- [ ] `src/fireline/adaption/client.py`: thin wrapper (key from env, cost estimate first, polling, retries, logging)
-- [ ] Live smoke test on a tiny dataset: create -> estimate -> run -> poll -> evaluation. Log IDs, parameters, estimated vs actual credits, latency, raw evaluation payload to `docs/adaption/run_log.md` and `results/adaption_smoke.json`
-- [ ] Offline mock fixture for tests (no network in CI)
-- [ ] `ADAPTION_INTEGRATION.md` skeleton: Use A, Use B, credit caps, offline-fallback policy
+- [x] `pip install adaption`; inspect actual SDK signatures; read current docs. Log any mismatch with the plan (e.g. adapt vs run endpoints, invent, evaluation methods) in `DECISIONS.md` (`adaption==0.21.0` verified live; logged in `DECISIONS.md` D-006)
+- [x] `src/fireline/adaption/client.py`: thin wrapper (key from env, cost estimate first, polling, retries, logging)
+- [ ] Live smoke test on a tiny dataset: create -> estimate -> run -> poll -> evaluation. Log IDs, parameters, estimated vs actual credits, latency, raw evaluation payload to `docs/adaption/run_log.md` and `results/adaption_smoke.json` *(uploaded `41c54c05-6e45-4956-8f1b-452013dce582`, estimated `1.0` credit / `11 min`, live run `dataset-7d60d803-e6b5-4b18-931b-8a5617e91551-1797690107978` submitted async; awaiting final evaluation poll)*
+- [x] Offline mock fixture for tests (no network in CI)
+- [x] `ADAPTION_INTEGRATION.md` skeleton: Use A, Use B, credit caps, offline-fallback policy
 - Commit: `feat(adaption): verified SDK connectivity with logged smoke-test run`
 
 ### B-2 Data audit, cleaning, grid alignment (1:30-4:00) **deliver the world file by ~3:00 (S1)**

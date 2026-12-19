@@ -33,3 +33,19 @@ Chronological log of significant decisions, trade-offs, and verified mismatches 
 - **Context:** Evaluation is automated (AI/LLM model reading the repo).
 - **Decision:** Prioritize committed PNG/GIF exports with captions, `results/*.json`, `README.md` rubric traceability, and `docs/JUDGE_QUICKPATH.md` over a live dashboard. Streamlit UI is a capped stretch goal (45 min after A-7).
 - **Consequence:** Maximum verifiable evidence per engineering hour.
+
+## D-006 — Verified `adaption==0.21.0` SDK-vs-plan deltas (B-1 probe)
+- **Date:** 2026-12-19 (B-1)
+- **Context:** Earlier planning docs noted unverified SDK endpoint names. Verified directly against installed `adaption==0.21.0` and live read-only API calls.
+- **Verified findings:**
+  1. `client.datasets.run()` is **deprecated**; use `client.datasets.adapt(..., estimate=True|False)` (improves existing rows) and `client.datasets.augment(...)` (adds rows into a new dataset).
+  2. `client.datasets.create()` expects `source=...` (not `file=...`). Local uploads use `client.datasets.upload_file(path, name=..., column_mapping=...)`.
+  3. `client.datasets.list()` returns a `SyncCursor` (no `len()`; iterate over it).
+  4. `adapt()` `estimate=True` returns `estimated_credits_consumed` / `estimatedCreditsConsumed` and `estimated_minutes` / `estimatedMinutes` (smoke test 5 rows = `1.0` credit, `~11 min` async).
+  5. `adapt()` `column_mapping` accepts `{prompt, completion, chat, context, universal_prompt, image}` and `recipe_specification.recipes` accepts `{prompt_rephrase, deduplication, reasoning_traces}`. Therefore **Use A (B-4)** must render tabular wildfire ignition rows into a documented structured-text format rather than pretending native tabular columns map directly.
+  6. `client.datasets.invent(...)` exists and supports `estimate=True|False`.
+  7. `client.datasets.get_evaluation()` and `wait_for_evaluation()` exist.
+  8. `client.autoscientist.list_models()` works **live on our account** and returned **17 models**, including small candidates (`Qwen/Qwen3.5-2B`, `Qwen/Qwen3.5-4B`, `Qwen/Qwen3-4B-Base`, `google/gemma-3-4b-pt`) with `sft`/`dpo` and `lora`/`full`.
+  9. `client.datasets.adapt(input_id, estimate=False)` returns a **new output `dataset_id`** distinct from `input_id`; poll status/evaluation against the returned `dataset_id`.
+- **Consequence:** `src/fireline/adaption/client.py` wraps only verified v0.21.0 signatures with strict cost-estimate-first caps.
+

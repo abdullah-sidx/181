@@ -1,0 +1,52 @@
+# Adaption AI configuration (Lane B owns; credit caps per docs/team/COORDINATION.md §7
+# and docs/team/ADDENDUM_DATA_PHASES.md).
+# Never put API keys in this file. Use local .env (ADAPTION_API_KEY).
+
+sdk_version_verified: "0.21.0"
+default_timeout_s: 1800
+poll_initial_interval_s: 2.0
+poll_max_interval_s: 30.0
+max_retries: 2
+
+# Credit budget (1,250 credits per participant via referral link)
+# Each person runs their assigned use-case on their own key:
+#   - Person B key: smoke test + Use A (ignition dataset optimisation)
+#   - Person A key: Use B (Incident Commander Copilot fine-tune)
+credits:
+  per_account_budget: 1250
+  smoke_test_cap: 50
+  use_a_total_cap: 900
+  use_a_dev_phase_fraction: 0.55   # spend <= ~55% (495 credits) before hour-12 core swap
+  use_a_dev_phase_cap: 495
+  use_b_total_cap: 1000
+
+smoke_test:
+  name: "fireline-b1-smoke"
+  rows: 5
+  recipe:
+    prompt_rephrase: true
+    deduplication: true
+    reasoning_traces: false
+  training_type: "instruction_dataset"
+
+use_a_ignition:
+  name: "fireline-use-a-ignition-dev"
+  # Tabular CSV -> documented structured text rendering because adapt() column_mapping
+  # expects prompt/completion/chat/context fields (see DECISIONS.md D-006).
+  rendering: "structured_text_prompt_completion"
+  training_type: "instruction_dataset"
+  recipe:
+    prompt_rephrase: true
+    deduplication: true
+    reasoning_traces: false
+
+use_b_copilot:
+  name: "fireline-use-b-copilot"
+  preferred_models:
+    - "Qwen/Qwen3.5-2B"
+    - "Qwen/Qwen3.5-4B"
+    - "google/gemma-3-4b-pt"
+  training_method: "instruction"
+  data_format: "instruction"
+  synthetic_invent_rows: 100
+  max_iterations: 2

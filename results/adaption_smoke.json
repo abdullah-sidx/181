@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0.0",
+  "data_provenance": "dev",
+  "generated_at": "2026-12-19T14:21:47.648641+00:00",
+  "git_commit": "8bf4390",
+  "seed_info": {
+    "rows": 5,
+    "mode": "submitted_async"
+  },
+  "config_hash": "cfe5978a4baf",
+  "sdk_version": "0.21.0",
+  "credit_cap": 50.0,
+  "run": {
+    "dataset_id": "41c54c05-6e45-4956-8f1b-452013dce582",
+    "name": "fireline-b1-smoke",
+    "dry_run": false,
+    "estimated_credits": 1.0,
+    "elapsed_seconds": 0.0,
+    "estimate_response": {
+      "run_id": null,
+      "dataset_id": null,
+      "estimated_minutes": 11.0,
+      "estimated_credits_consumed": 1.0,
+      "estimate": true,
+      "blueprint": null,
+      "multimodal_pricing_applied": false,
+      "credit_multiplier": null,
+      "estimatedMinutes": 11,
+      "estimatedCreditsConsumed": 1,
+      "multimodalPricingApplied": false
+    },
+    "adapt_response": {
+      "run_id": "dataset-7d60d803-e6b5-4b18-931b-8a5617e91551-1797690107978",
+      "dataset_id": "7d60d803-e6b5-4b18-931b-8a5617e91551",
+      "estimated_minutes": 11.0,
+      "estimated_credits_consumed": 1.0,
+      "estimate": false,
+      "blueprint": null,
+      "multimodal_pricing_applied": false,
+      "credit_multiplier": null,
+      "estimatedMinutes": 11,
+      "estimatedCreditsConsumed": 1,
+      "multimodalPricingApplied": false
+    },
+    "status_response": {
+      "status": "submitted_async"
+    },
+    "evaluation_response": {}
+  }
+}
