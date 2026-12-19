@@ -45,16 +45,16 @@ Model use: strongest reasoning model for B-2 (alignment logic), B-3 and B-5; fas
 - [x] Baseline (e.g. logistic regression) + main model (gradient boosting); spatial-block CV only, never a random split *(both `weather_only` and `weather_plus_fwi` reported separately)*
 - [x] Metrics: ROC-AUC, PR-AUC, Brier, calibration curve -> `results/ml_metrics.json`, `figures/ml_calibration.png`
 - [x] `tests/test_ml_leakage.py`: no block appears in both splits, no val rows in training, deterministic training *(verified by flipping all val labels and asserting bit-for-bit identical predictions)*
-- [ ] **As soon as the split is frozen (~4:45), go launch B-4 before finishing the rest of B-3** *(split is now frozen; ready to launch B-4 next)*
+- [x] **As soon as the split is frozen (~4:45), go launch B-4 before finishing the rest of B-3** *(split frozen; B-4 Use A launched async)*
 - Commit: `feat(ml): ignition model with spatial-block validation and frozen splits`
 
 ### B-4 Adaption Use A: dataset optimisation and augmentation (launch ~4:45, evaluate ~7:00-8:00)
-- [ ] Input: **training split only**. Native tabular if the SDK handles it cleanly; otherwise a documented structured-text rendering (state this honestly)
-- [ ] Cost estimate -> run (cap in `configs/adaption.yaml`) -> poll -> evaluation; log everything
-- [ ] Download adapted data; the validation split is never augmented or touched
-- [ ] Train the identical model on raw vs adapted train data; evaluate both on the untouched spatial-block holdout
-- [ ] `results/adaption_ignition.json`: dataset IDs, run IDs, adaption quality grades before/after, credit cost, downstream delta (ROC-AUC, PR-AUC, Brier, calibration), with the sign reported honestly
-- [ ] `tests/test_adaption_leakage.py`: synthetic or adapted rows never appear in validation
+- [x] Input: **training split only**. Native tabular if the SDK handles it cleanly; otherwise a documented structured-text rendering (state this honestly) *(183 train-only rows rendered to `docs/adaption/use_a_ignition_train_input.jsonl`; DECISIONS.md D-006)*
+- [ ] Cost estimate -> run (cap in `configs/adaption.yaml`) -> poll -> evaluation; log everything *(estimate `2.0` credits <= `495` dev-phase cap; live run `dataset-a39c8d75-5914-4deb-a669-685e1a768246-1797702611055` submitted async; awaiting completion ~13 min)*
+- [ ] Download adapted data; the validation split is never augmented or touched *(pending async run completion)*
+- [ ] Train the identical model on raw vs adapted train data; evaluate both on the untouched spatial-block holdout *(evaluator code ready in `use_a_ignition.py`; run `scripts/run_b4_use_a.py --fetch` once complete)*
+- [ ] `results/adaption_ignition.json`: dataset IDs, run IDs, adaption quality grades before/after, credit cost, downstream delta (ROC-AUC, PR-AUC, Brier, calibration), with the sign reported honestly *(metadata & run IDs saved; eval delta pending completion)*
+- [x] `tests/test_adaption_leakage.py`: synthetic or adapted rows never appear in validation *(4/4 passing)*
 - Commit: `feat(adaption): ignition data optimisation with leakage-safe raw-vs-adapted comparison`
 
 ### B-5 Propagation and vulnerability validation (6:15-7:15; needs the A-2 engine from S2)

@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0.0",
+  "data_provenance": "dev",
+  "generated_at": "2026-12-19T17:50:10.666178+00:00",
+  "git_commit": "01d0ac6",
+  "seed_info": {
+    "train_rows": 183,
+    "seed": 42
+  },
+  "config_hash": "045066ab8c89",
+  "rendering_note": "Structured-text prompt/completion rendering (DECISIONS.md D-006): adapt() requires text column_mapping, not raw tabular CSV.",
+  "dev_phase_credit_cap": 495.0,
+  "export_info": {
+    "output_jsonl": "docs/adaption/use_a_ignition_train_input.jsonl",
+    "train_rows_exported": 183,
+    "val_blocks_excluded": [
+      "bejaia_m07",
+      "sba_m09"
+    ],
+    "positive_rate": 0.5847
+  },
+  "adaption_run": {
+    "input_dataset_id": "b746f99c-e9b1-42e3-a237-7c0e05912179",
+    "output_dataset_id": "a39c8d75-5914-4deb-a669-685e1a768246",
+    "run_id": "dataset-a39c8d75-5914-4deb-a669-685e1a768246-1797702611055",
+    "estimated_credits": 2.0,
+    "estimate_response": {
+      "run_id": null,
+      "dataset_id": null,
+      "estimated_minutes": 13.0,
+      "estimated_credits_consumed": 2.0,
+      "estimate": true,
+      "blueprint": null,
+      "multimodal_pricing_applied": false,
+      "credit_multiplier": null,
+      "estimatedMinutes": 13,
+      "estimatedCreditsConsumed": 2,
+      "multimodalPricingApplied": false
+    },
+    "adapt_response": {
+      "run_id": "dataset-a39c8d75-5914-4deb-a669-685e1a768246-1797702611055",
+      "dataset_id": "a39c8d75-5914-4deb-a669-685e1a768246",
+      "estimated_minutes": 13.0,
+      "estimated_credits_consumed": 2.0,
+      "estimate": false,
+      "blueprint": null,
+      "multimodal_pricing_applied": false,
+      "credit_multiplier": null,
+      "estimatedMinutes": 13,
+      "estimatedCreditsConsumed": 2,
+      "multimodalPricingApplied": false
+    },
+    "status_response": {
+      "status": "submitted_async"
+    },
+    "evaluation_response": {}
+  },
+  "parse_stats": null,
+  "raw_vs_adapted_eval": null
+}

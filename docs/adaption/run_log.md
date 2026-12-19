@@ -20,3 +20,15 @@ Every Adaption API run (estimate, IDs, parameters, latency, credits, evaluation 
 - **message_quality:** `6.4 -> 8.6` (`+34.4%`, percentile `14.1 -> 28.9`)
 - **completion_quality:** `8.0 -> 8.2` (`+2.5%`, percentile `4.5 -> 9.4`; min dropped `7 -> 3`, max rose `9 -> 10`)
 - **downloaded_output:** `docs/adaption/smoke_output.jsonl` (5 rows)
+
+## 2026-12-19T17:49:30.304116+00:00 — Use A `fireline-use-a-ignition-dev` (estimate_only)
+- **input_dataset_id:** `b746f99c-e9b1-42e3-a237-7c0e05912179` (183 train rows ONLY; val blocks excluded: `['bejaia_m07', 'sba_m09']`)
+- **output_dataset_id:** `None` | **run_id:** `None`
+- **estimated_credits:** `2.0` (dev-phase cap `495.0`, <= 55% of Use A total cap `900`)
+- **estimate_minutes:** `13.0`
+
+## 2026-12-19T17:50:10.738100+00:00 — Use A `fireline-use-a-ignition-dev` (submitted_async)
+- **input_dataset_id:** `b746f99c-e9b1-42e3-a237-7c0e05912179` (183 train rows ONLY; val blocks excluded: `['bejaia_m07', 'sba_m09']`)
+- **output_dataset_id:** `a39c8d75-5914-4deb-a669-685e1a768246` | **run_id:** `dataset-a39c8d75-5914-4deb-a669-685e1a768246-1797702611055`
+- **estimated_credits:** `2.0` (dev-phase cap `495.0`, <= 55% of Use A total cap `900`)
+- **estimate_minutes:** `13.0`
