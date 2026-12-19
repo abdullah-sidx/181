@@ -24,11 +24,11 @@ Model use: strongest reasoning model for B-2 (alignment logic), B-3 and B-5; fas
 - Commit: `chore(scaffold): gitignore, memory files and verbatim data inventory`
 
 ### B-1 Adaption probe and smoke test (0:30-1:30) **do early, runs are async**
-- [ ] `pip install adaption`; inspect actual SDK signatures; read current docs. Log any mismatch with the plan (e.g. adapt vs run endpoints, invent, evaluation methods) in `DECISIONS.md`
-- [ ] `src/fireline/adaption/client.py`: thin wrapper (key from env, cost estimate first, polling, retries, logging)
-- [ ] Live smoke test on a tiny dataset: create -> estimate -> run -> poll -> evaluation. Log IDs, parameters, estimated vs actual credits, latency, raw evaluation payload to `docs/adaption/run_log.md` and `results/adaption_smoke.json`
-- [ ] Offline mock fixture for tests (no network in CI)
-- [ ] `ADAPTION_INTEGRATION.md` skeleton: Use A, Use B, credit caps, offline-fallback policy
+- [x] `pip install adaption`; inspect actual SDK signatures; read current docs. Log any mismatch with the plan (e.g. adapt vs run endpoints, invent, evaluation methods) in `DECISIONS.md` (`adaption==0.21.0` verified live; logged in `DECISIONS.md` D-006)
+- [x] `src/fireline/adaption/client.py`: thin wrapper (key from env, cost estimate first, polling, retries, logging)
+- [x] Live smoke test on a tiny dataset: create -> estimate -> run -> poll -> evaluation. Log IDs, parameters, estimated vs actual credits, latency, raw evaluation payload to `docs/adaption/run_log.md` and `results/adaption_smoke.json` *(completed `SUCCEEDED` 5/5 rows; `score 7.0 -> 8.4`, `+20.0%`; downloaded `docs/adaption/smoke_output.jsonl`)*
+- [x] Offline mock fixture for tests (no network in CI)
+- [x] `ADAPTION_INTEGRATION.md` skeleton: Use A, Use B, credit caps, offline-fallback policy
 - Commit: `feat(adaption): verified SDK connectivity with logged smoke-test run`
 
 ### B-2 Data audit, cleaning, grid alignment (1:30-4:00) **deliver the world file by ~3:00 (S1)**
@@ -41,11 +41,11 @@ Model use: strongest reasoning model for B-2 (alignment logic), B-3 and B-5; fas
 - Commit: `feat(data): reproducible cleaning, grid alignment and world/weather contract outputs`
 
 ### B-3 Ignition model and frozen splits (4:00-6:15) [reasoning model]
-- [ ] Spatial blocks -> `block_id`; frozen train/val `split` written to `data/processed/ignition_table.parquet` (never regenerated)
-- [ ] Baseline (e.g. logistic regression) + main model (gradient boosting); spatial-block CV only, never a random split
-- [ ] Metrics: ROC-AUC, PR-AUC, Brier, calibration curve -> `results/ml_metrics.json`, `figures/ml_calibration.png`
-- [ ] `tests/test_ml_leakage.py`: no block appears in both splits, no val rows in training, deterministic training
-- [ ] **As soon as the split is frozen (~4:45), go launch B-4 before finishing the rest of B-3**
+- [x] Spatial blocks -> `block_id`; frozen train/val `split` written to `data/processed/ignition_table.parquet` (never regenerated; `bejaia_m07` + `sba_m09` held out = 61 rows, 183 train)
+- [x] Baseline (e.g. logistic regression) + main model (gradient boosting); spatial-block CV only, never a random split *(both `weather_only` and `weather_plus_fwi` reported separately)*
+- [x] Metrics: ROC-AUC, PR-AUC, Brier, calibration curve -> `results/ml_metrics.json`, `figures/ml_calibration.png`
+- [x] `tests/test_ml_leakage.py`: no block appears in both splits, no val rows in training, deterministic training *(verified by flipping all val labels and asserting bit-for-bit identical predictions)*
+- [ ] **As soon as the split is frozen (~4:45), go launch B-4 before finishing the rest of B-3** *(split is now frozen; ready to launch B-4 next)*
 - Commit: `feat(ml): ignition model with spatial-block validation and frozen splits`
 
 ### B-4 Adaption Use A: dataset optimisation and augmentation (launch ~4:45, evaluate ~7:00-8:00)

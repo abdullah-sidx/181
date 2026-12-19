@@ -15,6 +15,7 @@ Per `docs/team/COORDINATION.md` §5 and `docs/team/ADDENDUM_DATA_PHASES.md`, not
 - **No per-row GPS coordinates:** The dataset provides region names and calendar dates, not cell-level `(lat, lon)`. Spatial-block CV in `B-3` must therefore block by `region × time-block` rather than geographic grid cells — this limitation will be stated again in `results/ml_metrics.json`.
 - **Small sample size:** Only ~244 rows total; variance on held-out metrics (ROC-AUC, PR-AUC, Brier) is non-trivial.
 - **Line 171 merged token repair:** Raw CSV line 171 has a missing comma (`14.6 9` merging `DC` and `ISI`). Our parser explicitly repairs this single-space numeric pair and logs it in `results/data_quality_report.json`.
+- **FWI near-proxy effect:** Canadian Fire Weather Index columns (`FFMC`, `DMC`, `DC`, `ISI`, `BUI`, `FWI`) yield near-ceiling AUC (`~0.98`) because they encode cumulative drying closely tied to fire days. We therefore report `weather_only` (forecast-deployable) and `weather_plus_fwi` separately in `results/ml_metrics.json`.
 
 ## 3. Data Cleaning & Unit Inference Heuristics
 - **Missing-value imputation:** Numeric missing values and impossible outliers are replaced with the **in-bounds column median** — simple, deterministic, and outlier-robust, but ignores temporal autocorrelation and conditional relationships.
