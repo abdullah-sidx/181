@@ -57,3 +57,7 @@ pilot:
 .PHONY: observations adapted
 observations adapted:
 	$(PYTHON) scripts/tasks.py $@
+
+.PHONY: rehearse physics visuals
+rehearse physics visuals:
+	$(PYTHON) scripts/tasks.py $@

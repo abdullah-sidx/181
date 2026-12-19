@@ -17,6 +17,7 @@ from fireline.adaption.copilot import (
 
 )
 from fireline.adaption.fallback import generate_fallback_briefing
+from fireline.adaption.imitation import evaluate_imitation
 from fireline.adaption.topics import benchmark
 from fireline.contracts import build_results_metadata
 
@@ -80,6 +81,7 @@ def main() -> int:
         "val_jsonl": "docs/adaption/use_b_copilot_val.jsonl",
         "rare_case_events_detected": len(rare_cases),
         "rare_case_sample": rare_cases[:10],
+        "local_action_classifier": evaluate_imitation(train_recs, val_recs),
         "template_sanity_check": bench,
         "topic_retrieval": benchmark(),
         "live_finetune": {

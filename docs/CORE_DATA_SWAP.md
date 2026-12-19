@@ -47,10 +47,12 @@ This runbook moves FIRELINE from **development data** (`data_provenance: "dev"`)
 | Relative humidity is percent `[0, 100]` | Declare `"percent [0, 100]"` in `world_*.meta.json` (`contracts.load_world` converts explicitly to `[0, 1]` and logs `rel_humidity_converted_from`). |
 | Wind direction is mathematical (toward) instead of meteorological (from) | Normalize in ingest mapping before saving `world_*.npz`; NEVER convert outside `src/fireline/sim/weather.py`. |
 | New file format (e.g., GeoTIFF, xlsx, ASCII grid) | Add/confirm handler in `src/fireline/data/ingest.py` (`rasterio` optional for GeoTIFF with explicit error if absent). |
-| Extra supplementary historical files arrive | Keep untouched holdout split strictly disjoint; add to `docs/DATA_INVENTORY.md` and run remaining Use A Adaption credits (`~45%` reserved) on train split only. |
+| Extra supplementary historical files arrive | Keep untouched holdout split strictly disjoint; add to `docs/DATA_INVENTORY.md` and seek a fresh quote and explicit credit approval before submitting anything. |
 
 ---
 
-## Dry-Run Status (Hour-12 Readiness)
-- Config-only contract validated on `data/processed/world_dev.npz` (detected and cleanly handled percent `rel_humidity` and extra `fuel_type: 4` with zero changes to simulator/planner math).
-- `scripts/verify_submission.py` enforces that no `results/*.json` file may declare `data_provenance: "core"` while `data/raw/core/` is empty.
+## Repeat the isolated rehearsal
+
+Run `python scripts/tasks.py rehearse` and then `python scripts/tasks.py profile --path data/raw/core_mock`. The first command generates a deliberately different fixture, ingests and validates it, round-trips the world through scratch/rehearsal, computes a risk map and runs every dispatch policy with the decoded weather. The report is [swap_rehearsal.json](../results/swap_rehearsal.json). The fixture loader refuses incompatible extents or conflicting timestamps. Tests compare aligned values against the original dev reference. Weather interpolation is an offline repair for this fixture only.
+
+Do not point the generator at organizer files. The fixture exercises an adapter pattern and the simulation contract. A new schema still requires actual source mapping, and the organizer-specific ignition model, full statistics and official fleet constraints are outside the mock test. Keep the standard development commands separate until those inputs exist.

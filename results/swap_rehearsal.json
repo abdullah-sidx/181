@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-19T21:00:14.295892+00:00",
+  "git_commit": "fc1a45a",
+  "seed_info": {
+    "seed": 22,
+    "ensemble": 4
+  },
+  "config_hash": "6b4a2c01415d1948",
+  "data_provenance": "dev",
+  "repairs": {
+    "duplicates": 1,
+    "weather_imputations": 2,
+    "missing_elevation": 1
+  },
+  "fixture_only": true,
+  "source_shape": [
+    128,
+    128
+  ],
+  "shape": [
+    64,
+    64
+  ],
+  "n_weather": 72,
+  "ignition": [
+    32,
+    32
+  ],
+  "expected_area_cells": 11.75,
+  "episodes": [
+    {
+      "policy": "B0_no_intervention",
+      "scenario": "mock",
+      "seed": 22,
+      "burned_area_ha": 1283.0,
+      "containment_time_min": 480.0,
+      "censored": true,
+      "water_used": 0.0,
+      "firebreak_cells": 0,
+      "resource_use": 0.0,
+      "suppression_actions": 0,
+      "travel_m": 0.0,
+      "assets_protected_ratio": 0.228256,
+      "assets_burned_value": 14620.072,
+      "data_provenance": "dev"
+    },
+    {
+      "policy": "B1_greedy_nearest",
+      "scenario": "mock",
+      "seed": 22,
+      "burned_area_ha": 10.0,
+      "containment_time_min": 100.0,
+      "censored": false,
+      "water_used": 11.0,
+      "firebreak_cells": 0,
+      "resource_use": 11.0,
+      "suppression_actions": 11,
+      "travel_m": 10065.53,
+      "assets_protected_ratio": 0.997961,
+      "assets_burned_value": 38.635,
+      "data_provenance": "dev"
+    },
+    {
+      "policy": "B2_static_risk",
+      "scenario": "mock",
+      "seed": 22,
+      "burned_area_ha": 12.0,
+      "containment_time_min": 120.0,
+      "censored": false,
+      "water_used": 15.0,
+      "firebreak_cells": 0,
+      "resource_use": 15.0,
+      "suppression_actions": 15,
+      "travel_m": 10841.65,
+      "assets_protected_ratio": 0.997286,
+      "assets_burned_value": 51.417,
+      "data_provenance": "dev"
+    },
+    {
+      "policy": "optimised_rh",
+      "scenario": "mock",
+      "seed": 22,
+      "burned_area_ha": 9.0,
+      "containment_time_min": 80.0,
+      "censored": false,
+      "water_used": 9.0,
+      "firebreak_cells": 0,
+      "resource_use": 9.0,
+      "suppression_actions": 9,
+      "travel_m": 8907.52,
+      "assets_protected_ratio": 0.998942,
+      "assets_burned_value": 20.044,
+      "data_provenance": "dev"
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 **Project:** FIRELINE — Wildfire simulation & firefighting decision-support platform  
 **Event:** OOTY HACKS 2026 (24h hackathon · Team **HackHere**)  
-**Current Phase:** Hours 0–12 (development data pipeline + swap readiness). Organiser core datasets arrive at Hour 12.
+**Current Phase:** Single-PC overnight handoff. Development evidence only. Core integration pending.
 
 > `CLAUDE.md` and `AGENTS.md` MUST stay byte-for-byte identical.
 
@@ -39,3 +39,7 @@
 - `python scripts/tasks.py test` — run unit/invariant/leakage tests
 - `python scripts/tasks.py all` — full reproducible pipeline
 - `python scripts/tasks.py verify` — AI-grader self-audit (`scripts/verify_submission.py`)
+
+
+## Overnight handoff
+After the coordination files read docs/OVERNIGHT_LOG.md, docs/NEEDS_FROM_HUMAN.md, docs/SELF_AUDIT.md and docs/FAIRNESS.md. This checkout has one authorized maintainer across lanes. Follow docs/CORE_DATA_SWAP.md immediately upon verified arrival of organizer inputs. Never treat core_mock as organizer data. Run verify --final for the strict gate. Blank overnight spend means no new paid runs. Preserve the selection record in results/pilot.json from checkpoint-before-moisture. Rebuild evidence before verification. Check scratch/adaption/report.json for service status and keep unreviewed outputs local.

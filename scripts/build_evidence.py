@@ -7,6 +7,7 @@ programmatically between <!-- BEGIN:EVIDENCE --> and <!-- END:EVIDENCE -->.
 from __future__ import annotations
 
 import json
+from review import audit_text, registry
 import re
 from pathlib import Path
 from typing import Any
@@ -53,7 +54,26 @@ def render_evidence_markdown() -> str:
         prov = comp.get("data_provenance", "unknown")
         world_src = comp.get("world_source", "unknown")
         n_seeds = comp.get("seed_info", {}).get("n_seeds", "?")
+        seed_list = comp["seed_info"]["seeds"]
         lines.extend([
+            f"**Development results only** · {n_seeds} paired seeds per scenario ({seed_list[0]}–{seed_list[-1]}). "
+            "Organizer inputs are missing. Fleet and spread parameters remain assumptions.",
+            "",
+            "| Scenario | Planner ha | Difference vs nearest ha [95% CI] | Difference vs static risk ha [95% CI] | Still burning at cutoff |",
+            "|---|---:|---:|---:|---:|",
+        ])
+        for sc, d in comp["scenarios"].items():
+            m = d["policies"]["optimised_rh"]
+            cells = []
+            for key in ("optimised_vs_B1", "optimised_vs_B2"):
+                pair = d["paired_tests"][key]["burned_area_ha"]
+                lo, hi = pair["ci95_diff"]
+                cells.append(f"{pair['mean_diff']:+.1f} [{lo:+.1f}, {hi:+.1f}]")
+            lines.append(f"| {sc} | {m['burned_area_ha']['mean']:.1f} | {cells[0]} | {cells[1]} | {m['censored_fraction']:.1%} |")
+        lines.extend(["", "Negative area differences favor forecast dispatch. These are paired bootstrap intervals conditional on the development scenarios. "
+                      "The spot fire remains uncontained at the cutoff. Heat and secondary ignition increase travel relative to both active baselines. "
+                      "The planner costs more compute per decision. See [fairness](docs/FAIRNESS.md).", "",
+                      "![Paired area results](figures/comparison_burned_area.png)", "",
             f"### Planner vs Baselines (`data_provenance: \"{prov}\"`, `{world_src}`, `n={n_seeds}` paired CRN seeds)",
             "",
             "| Scenario | B0 Burned (ha) | B1 Burned (ha) | B2 Burned (ha) | RH Burned (ha) | p (RH vs B1) | B1 Assets Prot. | RH Assets Prot. | p (Assets) | RH Contain (min) |",
@@ -123,7 +143,7 @@ def render_evidence_markdown() -> str:
         lines.extend([
             f"### Resource Sensitivity (`{sens.get('scenario', '?')}`, `n={sens.get('seed_info', {}).get('n_seeds', '?')}`, runtime `{sens.get('runtime_seconds', '?')}s`)",
             "",
-            "Each value changes one factor. Negative differences favor forecast dispatch. Crossings are limited to sampled values.",
+            "Each value changes one factor. Negative differences favor forecast dispatch. Crossings are limited to sampled values. The water-strength sweep includes wetting. Mechanical firebreaks remain available.",
             "",
             "| Factor | Value | B1 ha | B2 ha | Planner ha | Difference vs best ha |",
             "|---|---:|---:|---:|---:|---:|",
@@ -235,6 +255,22 @@ def render_evidence_markdown() -> str:
                      f"Paired 95% intervals = `{scores['paired_delta_ci95']}`. "
                      f"Maximum change vs serialization control = {scores['max_abs_prediction_change_vs_serialized']:.6g}.")
     lines.append("")
+    clf = copilot["local_action_classifier"]
+    lines += ["### Held-out Copilot diagnostic", "",
+              f"An offline random forest learned action types from {clf['training_actions']} wind-shift orders. "
+              f"On {clf['validation_actions']} second-ignition orders it achieved {clf['forest']['action_type_accuracy']:.1%} accuracy "
+              f"versus {clf['always_hold']['action_type_accuracy']:.1%} for always holding. "
+              f"Macro F1 was {clf['forest']['macro_f1']:.3f}. Classes absent from training were {clf['unseen_classes']}. "
+              "This diagnostic does not select coordinates, control dispatch or generate explanations. No LLM was fine-tuned.", ""]
+    physics = _load("physics.json")
+    lines += ["### Wind-shape diagnostic", "",
+              "The shape test uses a uniform fuel bed. Footprints are much rounder than the modified Anderson reference. "
+              "This is a failed shape check. See [research notes](docs/RESEARCH_NOTES.md).", "",
+              "| Wind m/s | Modified reference L/W | Simulated mean span ratio | Mean head advance m/min |",
+              "|---:|---:|---:|---:|"]
+    for r in physics["rows"]:
+        lines.append(f"| {r['wind_ms']} | {r['reference_lb']:.3f} | {r['mean_axis_ratio']:.3f} | {r['head_m_min']:.2f} |")
+    lines.append("")
     dqr = _load("data_quality_report.json")
     if dqr:
         cr = dqr.get("chaos_cleaning_report", {})
@@ -242,7 +278,9 @@ def render_evidence_markdown() -> str:
             "### Data Quality & Chaos-Cleaning Report",
             "",
             f"- Source report: `results/data_quality_report.json` (`data_provenance: \"{dqr.get('data_provenance', '?')}\"`)",
-            f"- Chaos cleaning keys recorded: {', '.join(f'`{k}`' for k in list(cr.keys())[:8]) or 'none'}",
+            f"- Fault injection converted {cr['clean_rows']} source rows to {cr['messy_rows']}. Cleaning returned {cr['cleaned_rows']}. "
+            "Row count recovery alone does not guarantee value recovery.",
+            f"- Mock swap repairs = `{_load('swap_rehearsal.json')['repairs']}`. [Rehearsal instructions](docs/CORE_DATA_SWAP.md).",
             "",
         ])
 
@@ -286,6 +324,8 @@ def build_root_status() -> None:
 def main() -> int:
     update_readme()
     build_root_status()
+    (ROOT / "submission_manifest.json").write_text(json.dumps(registry(), indent=2) + "\n", encoding="utf8")
+    (ROOT / "docs/SELF_AUDIT.md").write_text(audit_text(), encoding="utf8")
     return 0
 
 

@@ -33,6 +33,7 @@ REQUIRED_META_KEYS = {
 }
 
 REQUIRED_RESULTS = [
+    "observations.json", "physics.json", "swap_rehearsal.json", "pilot.json",
     "comparison.json",
     "ablations.json",
     "sensitivity.json",
@@ -87,6 +88,13 @@ def _check_paired_runs(errors: list[str], final: bool) -> None:
     if final and comp.get("data_provenance") not in {"core", "core+dev"}:
         errors.append("Organizer simulation data required. Comparison is development only.")
     seeds = comp["seed_info"]["seeds"]
+    pilot = json.loads((RESULTS / "pilot.json").read_text(encoding="utf8"))["seed_info"]
+    if set(seeds) & set(pilot["seeds"] + pilot["validation"]) or len(seeds) != len(set(seeds)):
+        errors.append("Duplicate or reused tuning seeds")
+    for file in ("ablations.json", "sensitivity.json"):
+        other = json.loads((RESULTS / file).read_text(encoding="utf8"))
+        if other["config_hash"] != comp["config_hash"] or not set(other["seed_info"]["seeds"]).issubset(seeds):
+            errors.append("Mismatched comparison settings in " + file)
     for scenario, block in comp["scenarios"].items():
         for name, summary in block["policies"].items():
             rows = [r for r in block["episodes"] if r["policy"] == name]
@@ -204,6 +212,23 @@ def main(argv: list[str] | None = None) -> int:
 
     errors: list[str] = []
     _check_results_metadata(errors)
+    from review import registry, audit_text
+    from build_evidence import render_evidence_markdown, BEGIN_MARKER, END_MARKER
+    try:
+        manifest = json.loads((ROOT / "submission_manifest.json").read_text(encoding="utf8"))
+        if manifest != registry():
+            errors.append("Evidence registry drift. Regenerate evidence.")
+        for entry in registry()["claims"]:
+            if not (ROOT / entry["evidence"]).is_file():
+                errors.append("Missing evidence for " + entry["claim"])
+        readme = (ROOT / "README.md").read_text(encoding="utf8")
+        expected = BEGIN_MARKER + "\n" + render_evidence_markdown() + END_MARKER
+        if readme.count(BEGIN_MARKER) != 1 or expected not in readme:
+            errors.append("README evidence differs from current artifacts")
+        if (ROOT / "docs/SELF_AUDIT.md").read_text(encoding="utf8") != audit_text():
+            errors.append("Self audit differs from current artifacts")
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        errors.append(f"Invalid evidence registry or inputs: {exc}")
     _check_paired_runs(errors, args.final)
     _check_claude_agents_identical(errors)
     _check_readme_links_and_numbers(errors)

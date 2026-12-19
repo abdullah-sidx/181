@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0",
+  "claims": [
+    {
+      "claim": "Paired area, containment, assets, resources, timing and travel",
+      "evidence": "results/comparison.json",
+      "command": "python scripts/tasks.py evaluate"
+    },
+    {
+      "claim": "Marginal value of dispatch components",
+      "evidence": "results/ablations.json",
+      "command": "python scripts/tasks.py evaluate"
+    },
+    {
+      "claim": "Resource envelope and break-even samples",
+      "evidence": "results/sensitivity.json",
+      "command": "python scripts/tasks.py evaluate"
+    },
+    {
+      "claim": "Pilot selection before the water correction",
+      "evidence": "results/pilot.json",
+      "command": "python scripts/tasks.py pilot",
+      "revision": "checkpoint-before-moisture"
+    },
+    {
+      "claim": "Shape and spread limits",
+      "evidence": "results/physics.json",
+      "command": "python scripts/tasks.py physics"
+    },
+    {
+      "claim": "Daily detection transfer",
+      "evidence": "results/observations.json",
+      "command": "python scripts/tasks.py observations"
+    },
+    {
+      "claim": "Fire-day discrimination and Brier intervals",
+      "evidence": "results/ml_metrics.json",
+      "command": "python scripts/tasks.py train"
+    },
+    {
+      "claim": "Simulated footprint scores",
+      "evidence": "results/ml_propagation.json",
+      "command": "python scripts/tasks.py train"
+    },
+    {
+      "claim": "Data repairs",
+      "evidence": "results/data_quality_report.json",
+      "command": "python scripts/tasks.py data"
+    },
+    {
+      "claim": "Mock layout conversion and intervention smoke run",
+      "evidence": "results/swap_rehearsal.json",
+      "command": "python scripts/tasks.py rehearse"
+    },
+    {
+      "claim": "Cached service grades and rewritten prompts",
+      "evidence": "results/adaption_smoke.json",
+      "command": "python scripts/tasks.py verify",
+      "scope": "Verify cached API evidence only. Live regeneration requires a new quote."
+    },
+    {
+      "claim": "Frozen validation and paired rewrite effects",
+      "evidence": "results/adaption_ignition.json",
+      "command": "python scripts/tasks.py adapted",
+      "scope": "Recompute local analysis from cached exports. Service grades and run state are historical."
+    },
+    {
+      "claim": "Template checks, imitation, topic retrieval and generation status",
+      "evidence": "results/adaption_copilot.json",
+      "command": "python scripts/tasks.py copilot",
+      "scope": "Recompute local analysis from cached exports. Service grades and run state are historical."
+    },
+    {
+      "claim": "Offline interactive incident comparison",
+      "evidence": "figures/replay.html",
+      "command": "python scripts/tasks.py replay"
+    },
+    {
+      "claim": "Decision trace",
+      "evidence": "results/decision_logs/second_spot_fire_2000.jsonl",
+      "command": "python scripts/tasks.py evaluate"
+    },
+    {
+      "claim": "Fairness and constraints",
+      "evidence": "tests/test_agents_fairness.py",
+      "command": "python scripts/tasks.py test"
+    },
+    {
+      "claim": "Numerical invariants and water dose",
+      "evidence": "tests/test_sim_properties.py",
+      "command": "python scripts/tasks.py test"
+    },
+    {
+      "claim": "Comparison plot",
+      "evidence": "figures/comparison_burned_area.png",
+      "command": "python scripts/tasks.py evaluate"
+    },
+    {
+      "claim": "Application and core provenance gate",
+      "evidence": "scripts/verify_submission.py",
+      "command": "python scripts/tasks.py verify"
+    },
+    {
+      "claim": "Reviewer estimates",
+      "evidence": "docs/SELF_AUDIT.md",
+      "command": "python scripts/tasks.py evidence"
+    }
+  ]
+}

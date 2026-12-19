@@ -161,6 +161,11 @@ def cmd_all(args: argparse.Namespace) -> int:
         ("simulate", cmd_simulate),
         ("evaluate", cmd_evaluate),
         ("copilot", cmd_copilot),
+        ("replay", lambda _: _run([sys.executable, "-m", "fireline.viz.replay", "second_spot_fire", "2000"])),
+        ("observations", lambda _: _run([sys.executable, "-m", "fireline.ml.observations"])),
+        ("physics", lambda _: _run([sys.executable, "-m", "fireline.evaluation.ellipse"])),
+        ("rehearse", lambda _: _run([sys.executable, "-m", "fireline.data.rehearsal"])),
+        ("adapted", lambda _: _run([sys.executable, "scripts/run_b4_use_a.py", "--cached"])),
         ("evidence", cmd_evidence),
         ("test", cmd_test),
     ]
@@ -182,7 +187,8 @@ def build_parser() -> argparse.ArgumentParser:
         if name == "evaluate":
             target.add_argument("--quick", action="store_true")
 
-    sub.add_parser("observations")
+    for name in ("rehearse", "physics", "observations", "visuals"):
+        sub.add_parser(name)
     sub.add_parser("adapted")
     sub.add_parser("pilot")
     sub.add_parser("watch").add_argument("--polls", type=int, default=1)
@@ -208,6 +214,9 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if not hasattr(args, "extra"):
         args.extra = []
+    modules = {"physics": "evaluation.ellipse", "rehearse": "data.rehearsal", "visuals": "viz.export_gif"}
+    if args.target in modules:
+        return _run([sys.executable, "-m", "fireline." + modules[args.target]])
     if args.target == "observations":
         return _run([sys.executable, "-m", "fireline.ml.observations"])
     if args.target == "adapted":

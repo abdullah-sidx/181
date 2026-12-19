@@ -15,7 +15,7 @@
 
 ## 3. Multi-Agent Firefighting & Receding-Horizon Planner (`src/fireline/agents/`, `src/fireline/planner/`)
 - Units enforce speed limits, water capacity, cooldown timers, suppression radius/strength, and optional firebreak capability strictly from `configs/units.yaml`.
-- Baselines: `B0_no_intervention` and `B1_greedy_nearest`.
+- Baselines: `B0_no_intervention`, `B1_greedy_nearest` and `B2_static_risk`.
 - Optimised policy (`RecedingHorizonPolicy`):
   1. Runs `K` perturbed lookahead rollouts on a **planner-only RNG stream** (never peeks at true future spread randomness).
   2. Computes per-cell `threat_score = P(burn) * value * urgency` and extracts spatially diverse direct-attack and pre-emptive corridor candidates.
@@ -26,12 +26,7 @@
 - 4 scenarios (`calm`, `wind_shift`, `heatwave_low_humidity`, `second_spot_fire`), `n=30` paired CRN seeds each.
 - Metrics follow `COORDINATION.md` §2 exactly (`burned_area_ha`, `containment_time_min` with `censored` flag, `resource_use`, `travel_m`, `assets_protected_ratio`).
 - Two-sided paired Wilcoxon signed-rank tests, percentile bootstrap 95% CIs (`n_boot=2000`), Cohen's $d_z$, rank-biserial correlation, and Cliff's delta.
-- Component ablations (`no_ensemble`, `no_wind_forecast`, `greedy_assignment`, `direct_attack_only`) and resource sensitivity sweeps (unit count, speed multiplier, capacity multiplier) verify robustness across parameter shifts.
+- Component ablations (`no_ensemble`, `no_wind_uncertainty`, `greedy_assignment`, `direct_attack_only`) and resource sensitivity sweeps (unit count, speed multiplier, capacity multiplier, water effectiveness) verify robustness across parameter shifts.
 
-## 5. ML Risk Modeling & Validation (`src/fireline/ml/`)
-- Ignition models (`LogisticRegression`, `GradientBoostingClassifier`) trained on frozen spatio-temporal blocks (`data/processed/ignition_table.parquet`; train `183`, val `61`, zero block overlap).
-- Propagation validation (`results/ml_propagation.json`) evaluates ensemble `burn_probability_map()` footprints at `+1h`, `+3h`, and `+6h` (IoU, F1, Brier) against held-out simulated rollouts (**caveat:** truth is simulated, not observed satellite data).
 
-## 6. Adaption AI Integration & Offline Fallback (`src/fireline/adaption/`)
-- Verified SDK wrapper (`client.py`) performs cost estimates before every run, enforces credit caps, polls async jobs, and never commits `.env` or API keys.
-- Use B (`copilot.py`, `fallback.py`) converts `results/decision_logs/*.jsonl` into held-out prompt/completion JSONL and ships a deterministic, zero-hallucination template briefing fallback verified for grounding and constraint validity.
+See [dispatch fairness](FAIRNESS.md) and [Adaption evidence](../ADAPTION_INTEGRATION.md).

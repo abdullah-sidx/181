@@ -1,91 +1,43 @@
-# FIRELINE — Wildfire Simulation & Firefighting Decision-Support Platform
+﻿# FIRELINE · Wildfire simulation and containment
 
-> **IMPORTANT — Data Provenance (Hour-12 Checkpoint):** All metrics reported in this checkpoint were produced on **development data** (`data_provenance: "dev"`). Organiser files are absent. Final integration requires a source-specific adapter and validation per [`docs/CORE_DATA_SWAP.md`](docs/CORE_DATA_SWAP.md). All unit types in [`configs/units.yaml`](configs/units.yaml) and spread constants in [`configs/sim.yaml`](configs/sim.yaml) are explicitly flagged as assumptions pending core specifications.
+**HackHere · OOTY HACKS 2026** · Simulation research only. No operational use.
 
-**Event:** OOTY HACKS 2026 (24h Hackathon · Team **HackHere**)
+FIRELINE simulates fire growth on a 64 × 64 landscape with 100 m cells and ten-minute steps. It forecasts exposed cells from current conditions, then assigns limited units to suppression or firebreak targets. The planner discounts targets that crews cannot reach quickly. Historical fire-day classification is evaluated separately.
 
----
+**Start here** — Open [the offline replay](figures/replay.html) locally. Switch dispatch and fleet size, then scrub through the second ignition. The risk overlay excludes future spot fires.
 
-## Replay the response offline
-
-Open [figures/replay.html](figures/replay.html) locally after cloning. Switch fleet size and policy, scrub to the spot ignition, then compare remaining water and affected area at the cutoff. Regenerate another incident with `python scripts/tasks.py replay --scenario wind_shift --seed 1`. The initial risk overlay excludes future spot fires.
-
-## Review the evidence
-
-[Quick path](docs/JUDGE_QUICKPATH.md) | [Results audit](docs/RESULTS_AUDIT.md) | [Paired episodes](results/comparison.json)
-
-The planner discounts threats a unit cannot reach this step. On the development scenarios it reduces average burned area against nearest-fire and static risk dispatch. A second ignition often remains active at the horizon. Resource and travel tradeoffs appear below.
-
-![Paired area comparison](figures/comparison_burned_area.png)
-
-## Architecture
-
-```mermaid
-flowchart LR
-    D["Data Ingest & Cleaning\n(data/, configs/data_mapping.yaml)"] --> W["World Contract\n(world_dev.npz + meta.json)"]
-    W --> ML["Ignition Risk & Burn Prob\n(ml/, region-month CV)"]
-    W --> SIM["Vectorised Fire Engine\n(sim/, CRN, Rothermel-inspired)"]
-    SIM --> PL["Receding-Horizon Planner\n(planner/, ensemble + Hungarian)"]
-    PL --> AG["Generic Units & Baselines\n(agents/, configs/units.yaml)"]
-    AG --> EV["Evaluation & Sensitivity\n(evaluation/, Wilcoxon + bootstrap CI)"]
-    PL --> CP["Copilot & Offline Fallback\n(adaption/copilot.py, fallback.py)"]
-    EV --> R["results/*.json & figures/*.png"]
-    ML --> R
-    CP --> R
-    R --> BE["build_evidence.py + verify_submission.py"]
-```
-
----
-
-## Quickstart (Cross-Platform)
-
-### Windows (PowerShell)
-```powershell
+```sh
 python scripts/tasks.py setup
-python scripts/tasks.py test
-python scripts/tasks.py all
 python scripts/tasks.py verify
+python scripts/tasks.py evaluate --quick
 ```
 
-### Linux / macOS
-```bash
-make setup
-make test
-make all
-make verify
-```
+The quick run leaves committed evidence untouched. Use `python scripts/tasks.py all` to rebuild offline after setup. The stricter `python scripts/tasks.py verify --final` rejects development-only comparisons.
 
-*(Optional cached-results viewer: `pip install streamlit && streamlit run src/fireline/viz/app.py`)*
-
----
-
-## Rubric Traceability Table
-
-| Criterion | Implementation Module(s) | Command | Committed Artifact(s) |
-|---|---|---|---|
-| Data quality, chaos cleaning & grid alignment | [`src/fireline/data/clean.py`](src/fireline/data/clean.py), [`src/fireline/data/align.py`](src/fireline/data/align.py), [`scripts/make_messy_data.py`](scripts/make_messy_data.py) | `python scripts/tasks.py data` | [`results/data_quality_report.json`](results/data_quality_report.json), [`docs/DATA_QUALITY.md`](docs/DATA_QUALITY.md), [`tests/test_chaos_cleaning.py`](tests/test_chaos_cleaning.py) |
-| Hour-12 core-data swap readiness | [`configs/data_mapping.yaml`](configs/data_mapping.yaml), [`configs/units.yaml`](configs/units.yaml), [`src/fireline/contracts.py`](src/fireline/contracts.py) | `python scripts/tasks.py profile --path data/raw/dev` | [`docs/CORE_DATA_SWAP.md`](docs/CORE_DATA_SWAP.md) |
-| Physics-based vectorised wildfire simulator | `src/fireline/sim/{states,weather,rothermel,engine,smoke}.py`, [`configs/sim.yaml`](configs/sim.yaml) | `python scripts/tasks.py simulate` | [`figures/sim_smoke.png`](figures/sim_smoke.png), [`tests/test_sim_invariants.py`](tests/test_sim_invariants.py) |
-| Generic multi-agent constraints & baselines | `src/fireline/agents/{units,policies,runner}.py`, [`configs/units.yaml`](configs/units.yaml) | `python scripts/tasks.py test` | [`tests/test_agents.py`](tests/test_agents.py) |
-| Receding-horizon planner & statistical eval | `src/fireline/planner/`, `src/fireline/evaluation/` | `python scripts/tasks.py evaluate` | [`results/comparison.json`](results/comparison.json), [`results/ablations.json`](results/ablations.json), [`results/sensitivity.json`](results/sensitivity.json), [`figures/comparison_burned_area.png`](figures/comparison_burned_area.png), [`figures/comparison_sensitivity.png`](figures/comparison_sensitivity.png) |
-| Ignition risk & burn-probability validation | `src/fireline/ml/` | `python scripts/tasks.py train` | [`results/ml_metrics.json`](results/ml_metrics.json), [`results/ml_propagation.json`](results/ml_propagation.json), [`figures/ml_calibration.png`](figures/ml_calibration.png), [`figures/burn_probability_maps.png`](figures/burn_probability_maps.png) |
-| Visual replay & AI-judge captions | [`src/fireline/viz/export_gif.py`](src/fireline/viz/export_gif.py) | `python -m fireline.viz.export_gif` | [`figures/b1_vs_optimised_strip.png`](figures/b1_vs_optimised_strip.png), [`figures/b1_vs_optimised.gif`](figures/b1_vs_optimised.gif), [`figures/CAPTIONS.md`](figures/CAPTIONS.md) |
-| Adaption AI integration & offline Copilot | `src/fireline/adaption/{client,copilot,fallback}.py`, [`scripts/run_b6_copilot.py`](scripts/run_b6_copilot.py) | `python scripts/tasks.py copilot` | [`ADAPTION_INTEGRATION.md`](ADAPTION_INTEGRATION.md), [`results/adaption_smoke.json`](results/adaption_smoke.json), [`results/adaption_ignition.json`](results/adaption_ignition.json), [`results/adaption_copilot.json`](results/adaption_copilot.json), [`results/copilot_briefings.md`](results/copilot_briefings.md) |
-| Reproducibility, audit & secret hygiene | [`scripts/build_evidence.py`](scripts/build_evidence.py), [`scripts/verify_submission.py`](scripts/verify_submission.py) | `python scripts/tasks.py verify` | [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md), [`docs/JUDGE_QUICKPATH.md`](docs/JUDGE_QUICKPATH.md), [`STATUS.md`](STATUS.md) |
-
----
-
-## Measured Results (Injected Automatically — Zero Hand-Typed Numbers)
+[Evidence manifest](submission_manifest.json) · [Self-audit](docs/SELF_AUDIT.md) · [Methods and caveats](docs/RESULTS_AUDIT.md) · [Satellite source](docs/OBSERVATIONS.md) · [Adaption](ADAPTION_INTEGRATION.md) · [References](docs/REFERENCES.md)
 
 <!-- BEGIN:EVIDENCE -->
+**Development results only** · 30 paired seeds per scenario (2000–2029). Organizer inputs are missing. Fleet and spread parameters remain assumptions.
+
+| Scenario | Planner ha | Difference vs nearest ha [95% CI] | Difference vs static risk ha [95% CI] | Still burning at cutoff |
+|---|---:|---:|---:|---:|
+| calm | 39.8 | -755.7 [-925.4, -572.8] | -980.0 [-1107.2, -829.7] | 0.0% |
+| wind_shift | 136.7 | -1388.6 [-1499.4, -1249.8] | -1431.4 [-1509.8, -1344.5] | 6.7% |
+| heatwave_low_humidity | 824.8 | -1002.2 [-1198.5, -793.4] | -962.4 [-1169.2, -746.3] | 66.7% |
+| second_spot_fire | 1238.8 | -409.3 [-514.9, -312.8] | -444.3 [-569.6, -329.6] | 100.0% |
+
+Negative area differences favor forecast dispatch. These are paired bootstrap intervals conditional on the development scenarios. The spot fire remains uncontained at the cutoff. Heat and secondary ignition increase travel relative to both active baselines. The planner costs more compute per decision. See [fairness](docs/FAIRNESS.md).
+
+![Paired area results](figures/comparison_burned_area.png)
+
 ### Planner vs Baselines (`data_provenance: "dev"`, `data/processed/world_dev.npz`, `n=30` paired CRN seeds)
 
 | Scenario | B0 Burned (ha) | B1 Burned (ha) | B2 Burned (ha) | RH Burned (ha) | p (RH vs B1) | B1 Assets Prot. | RH Assets Prot. | p (Assets) | RH Contain (min) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `calm` | 1486.3 | 986.5 | 1212.2 | 47.8 | 1.73e-06 | 0.390 | 0.967 | 1.86e-09 | 156.0 |
-| `wind_shift` | 1797.0 | 1568.9 | 1546.0 | 151.8 | 1.73e-06 | 0.222 | 0.932 | 1.86e-09 | 239.0 |
-| `heatwave_low_humidity` | 1919.5 | 1786.9 | 1750.0 | 835.5 | 1.86e-09 | 0.224 | 0.715 | 1.86e-09 | 406.7 |
-| `second_spot_fire` | 1851.2 | 1610.6 | 1594.8 | 1111.1 | 1.73e-06 | 0.264 | 0.512 | 1.86e-09 | 476.0 |
+| `calm` | 1452.4 | 795.5 | 1019.8 | 39.8 | 9.31e-06 | 0.499 | 0.970 | 1.86e-09 | 145.0 |
+| `wind_shift` | 1791.6 | 1525.3 | 1568.1 | 136.7 | 3.73e-09 | 0.252 | 0.928 | 1.86e-09 | 226.3 |
+| `heatwave_low_humidity` | 1919.5 | 1827.0 | 1787.2 | 824.8 | 1.86e-09 | 0.200 | 0.722 | 1.86e-09 | 408.7 |
+| `second_spot_fire` | 1847.5 | 1648.1 | 1683.1 | 1238.8 | 1.30e-08 | 0.271 | 0.468 | 3.73e-09 | 480.0 |
 
 ### Operational tradeoffs
 
@@ -93,55 +45,55 @@ Times include the horizon for censored episodes. Tail area averages the worst ce
 
 | Scenario | Dispatch | Mean ha | Worst decile ha | Mean min | Censored | Water | Break cells | Resource index | Travel km | Assets saved | Decision ms mean / p95 |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| calm | B0_no_intervention | 1486.3 | 1646.3 | 480.0 | 100.0% | 0.0 | 0.0 | 0.0 | 0.00 | 19.0% | 0.02 / 0.03 |
-| calm | B1_greedy_nearest | 986.5 | 1405.7 | 448.3 | 90.0% | 66.4 | 11.7 | 78.1 | 24.42 | 39.0% | 0.36 / 0.71 |
-| calm | B2_static_risk | 1212.2 | 1451.0 | 480.0 | 100.0% | 71.3 | 11.6 | 82.9 | 26.34 | 30.8% | 0.57 / 0.99 |
-| calm | optimised_rh | 47.8 | 87.7 | 156.0 | 0.0% | 19.0 | 0.9 | 20.0 | 15.55 | 96.7% | 43.64 / 60.20 |
-| wind_shift | B0_no_intervention | 1797.0 | 1835.0 | 480.0 | 100.0% | 0.0 | 0.0 | 0.0 | 0.00 | 16.4% | 0.02 / 0.04 |
-| wind_shift | B1_greedy_nearest | 1568.9 | 1737.7 | 480.0 | 100.0% | 71.2 | 9.0 | 80.2 | 26.23 | 22.2% | 0.39 / 0.71 |
-| wind_shift | B2_static_risk | 1546.0 | 1734.7 | 480.0 | 100.0% | 71.3 | 7.9 | 79.2 | 27.68 | 25.8% | 0.58 / 0.99 |
-| wind_shift | optimised_rh | 151.8 | 662.3 | 239.0 | 10.0% | 30.2 | 2.0 | 32.3 | 21.84 | 93.2% | 47.89 / 66.80 |
-| heatwave_low_humidity | B0_no_intervention | 1919.5 | 1940.3 | 480.0 | 100.0% | 0.0 | 0.0 | 0.0 | 0.00 | 15.3% | 0.02 / 0.03 |
-| heatwave_low_humidity | B1_greedy_nearest | 1786.9 | 1918.3 | 480.0 | 100.0% | 71.1 | 8.2 | 79.3 | 26.69 | 22.4% | 0.38 / 0.70 |
-| heatwave_low_humidity | B2_static_risk | 1750.0 | 1861.3 | 480.0 | 100.0% | 70.2 | 6.7 | 76.9 | 28.83 | 25.8% | 0.60 / 0.96 |
-| heatwave_low_humidity | optimised_rh | 835.5 | 1616.7 | 406.7 | 63.3% | 50.3 | 5.1 | 55.4 | 34.32 | 71.5% | 49.36 / 60.21 |
-| second_spot_fire | B0_no_intervention | 1851.2 | 1877.7 | 480.0 | 100.0% | 0.0 | 0.0 | 0.0 | 0.00 | 16.1% | 0.02 / 0.04 |
-| second_spot_fire | B1_greedy_nearest | 1610.6 | 1846.7 | 480.0 | 100.0% | 70.6 | 9.1 | 79.7 | 27.49 | 26.4% | 0.38 / 0.71 |
-| second_spot_fire | B2_static_risk | 1594.8 | 1817.0 | 480.0 | 100.0% | 70.0 | 7.7 | 77.7 | 28.65 | 30.9% | 0.68 / 1.23 |
-| second_spot_fire | optimised_rh | 1111.1 | 1618.7 | 476.0 | 93.3% | 52.9 | 2.5 | 55.4 | 42.37 | 51.2% | 49.28 / 56.22 |
+| calm | B0_no_intervention | 1452.4 | 1561.0 | 480.0 | 100.0% | 0.0 | 0.0 | 0.0 | 0.00 | 19.1% | 0.02 / 0.03 |
+| calm | B1_greedy_nearest | 795.5 | 1361.0 | 393.0 | 73.3% | 58.2 | 8.9 | 67.1 | 22.58 | 49.9% | 0.35 / 0.70 |
+| calm | B2_static_risk | 1019.8 | 1382.0 | 445.3 | 90.0% | 65.4 | 10.0 | 75.3 | 25.42 | 38.7% | 0.56 / 0.98 |
+| calm | optimised_rh | 39.8 | 62.3 | 145.0 | 0.0% | 16.6 | 0.9 | 17.6 | 14.85 | 97.0% | 46.03 / 67.24 |
+| wind_shift | B0_no_intervention | 1791.6 | 1827.7 | 480.0 | 100.0% | 0.0 | 0.0 | 0.0 | 0.00 | 16.6% | 0.02 / 0.03 |
+| wind_shift | B1_greedy_nearest | 1525.3 | 1759.0 | 471.3 | 96.7% | 69.8 | 8.3 | 78.2 | 26.02 | 25.2% | 0.37 / 0.71 |
+| wind_shift | B2_static_risk | 1568.1 | 1752.3 | 480.0 | 100.0% | 71.1 | 8.7 | 79.8 | 27.45 | 24.6% | 0.60 / 1.02 |
+| wind_shift | optimised_rh | 136.7 | 594.3 | 226.3 | 6.7% | 29.2 | 1.8 | 31.0 | 21.12 | 92.8% | 48.08 / 65.53 |
+| heatwave_low_humidity | B0_no_intervention | 1919.5 | 1939.3 | 480.0 | 100.0% | 0.0 | 0.0 | 0.0 | 0.00 | 15.2% | 0.03 / 0.05 |
+| heatwave_low_humidity | B1_greedy_nearest | 1827.0 | 1915.0 | 480.0 | 100.0% | 71.0 | 8.4 | 79.4 | 26.29 | 20.0% | 0.40 / 0.72 |
+| heatwave_low_humidity | B2_static_risk | 1787.2 | 1895.0 | 480.0 | 100.0% | 70.8 | 7.7 | 78.5 | 27.76 | 24.4% | 0.63 / 1.08 |
+| heatwave_low_humidity | optimised_rh | 824.8 | 1609.7 | 408.7 | 66.7% | 51.6 | 6.0 | 57.6 | 33.57 | 72.2% | 48.76 / 55.09 |
+| second_spot_fire | B0_no_intervention | 1847.5 | 1873.7 | 480.0 | 100.0% | 0.0 | 0.0 | 0.0 | 0.00 | 16.2% | 0.02 / 0.04 |
+| second_spot_fire | B1_greedy_nearest | 1648.1 | 1823.0 | 480.0 | 100.0% | 71.1 | 9.3 | 80.4 | 26.62 | 27.1% | 0.39 / 0.73 |
+| second_spot_fire | B2_static_risk | 1683.1 | 1829.3 | 480.0 | 100.0% | 70.6 | 8.2 | 78.8 | 28.44 | 27.7% | 0.58 / 0.95 |
+| second_spot_fire | optimised_rh | 1238.8 | 1625.3 | 480.0 | 100.0% | 55.3 | 2.5 | 57.8 | 42.33 | 46.8% | 51.04 / 60.49 |
 
 ### Planner Ablations (`data_provenance: "dev"`, `n=20` paired seeds, burned area ha)
 
 | Scenario | `full` | `no_delay_discount` | `no_ensemble` | `no_wind_uncertainty` | `greedy_assignment` | `direct_attack_only` |
 |---|---:|---:|---:|---:|---:|---:|
-| `wind_shift` | 124.3 | 983.2 | 149.9 | 111.7 | 174.3 | 91.8 |
-| `second_spot_fire` | 1029.2 | 1683.1 | 1101.5 | 1075.8 | 1071.1 | 1147.5 |
+| `wind_shift` | 135.2 | 1160.5 | 184.8 | 107.7 | 236.9 | 148.4 |
+| `second_spot_fire` | 1352.0 | 1667.5 | 1249.5 | 1326.2 | 1233.8 | 1252.2 |
 
-### Resource Sensitivity (`wind_shift`, `n=12`, runtime `256.22s`)
+### Resource Sensitivity (`wind_shift`, `n=12`, runtime `268.3s`)
 
-Each value changes one factor. Negative differences favor forecast dispatch. Crossings are limited to sampled values.
+Each value changes one factor. Negative differences favor forecast dispatch. Crossings are limited to sampled values. The water-strength sweep includes wetting. Mechanical firebreaks remain available.
 
 | Factor | Value | B1 ha | B2 ha | Planner ha | Difference vs best ha |
 |---|---:|---:|---:|---:|---:|
-| unit_count | 0 | 1787.5 | 1787.5 | 1787.5 | +0.0 |
-| unit_count | 1 | 1780.3 | 1780.2 | 1728.8 | -51.3 |
-| unit_count | 2 | 1732.3 | 1737.9 | 1458.9 | -273.4 |
-| unit_count | 3 | 1693.3 | 1678.8 | 659.2 | -1019.6 |
-| unit_count | 5 | 1511.1 | 1546.2 | 87.6 | -1423.5 |
-| unit_count | 7 | 1063.3 | 1083.4 | 52.5 | -1010.8 |
-| speed_multiplier | 0.5 | 1693.4 | 1682.9 | 1522.2 | -160.8 |
-| speed_multiplier | 0.75 | 1640.9 | 1651.0 | 1006.4 | -634.5 |
-| speed_multiplier | 1.0 | 1511.1 | 1546.2 | 87.6 | -1423.5 |
-| speed_multiplier | 1.5 | 948.7 | 1199.4 | 38.8 | -909.8 |
-| strength_multiplier | 0.0 | 1719.5 | 1709.5 | 580.8 | -1128.8 |
-| strength_multiplier | 0.25 | 1719.5 | 1714.3 | 563.6 | -1150.8 |
-| strength_multiplier | 0.5 | 1708.5 | 1686.2 | 293.1 | -1393.2 |
-| strength_multiplier | 0.75 | 1616.9 | 1657.8 | 93.8 | -1523.1 |
-| strength_multiplier | 1.0 | 1511.1 | 1546.2 | 87.6 | -1423.5 |
-| capacity_multiplier | 0.25 | 1597.3 | 1583.6 | 699.6 | -884.0 |
-| capacity_multiplier | 0.5 | 1521.8 | 1569.5 | 163.0 | -1358.8 |
-| capacity_multiplier | 1.0 | 1511.1 | 1546.2 | 87.6 | -1423.5 |
-| capacity_multiplier | 2.0 | 1512.2 | 1544.9 | 87.7 | -1424.5 |
+| unit_count | 0 | 1793.8 | 1793.8 | 1793.8 | +0.0 |
+| unit_count | 1 | 1787.9 | 1790.5 | 1729.3 | -58.6 |
+| unit_count | 2 | 1736.2 | 1723.4 | 1397.6 | -325.8 |
+| unit_count | 3 | 1670.8 | 1630.2 | 495.2 | -1135.0 |
+| unit_count | 5 | 1562.0 | 1600.3 | 96.5 | -1465.5 |
+| unit_count | 7 | 1177.7 | 1310.2 | 51.4 | -1126.2 |
+| speed_multiplier | 0.5 | 1715.5 | 1713.7 | 1546.2 | -167.4 |
+| speed_multiplier | 0.75 | 1665.2 | 1690.8 | 880.2 | -785.0 |
+| speed_multiplier | 1.0 | 1562.0 | 1600.3 | 96.5 | -1465.5 |
+| speed_multiplier | 1.5 | 1338.8 | 1340.0 | 41.4 | -1297.4 |
+| strength_multiplier | 0.0 | 1788.6 | 1783.4 | 1781.8 | -1.7 |
+| strength_multiplier | 0.25 | 1780.2 | 1780.7 | 1714.7 | -65.6 |
+| strength_multiplier | 0.5 | 1747.8 | 1748.7 | 1615.6 | -132.2 |
+| strength_multiplier | 0.75 | 1718.3 | 1686.9 | 1030.6 | -656.3 |
+| strength_multiplier | 1.0 | 1562.0 | 1600.3 | 96.5 | -1465.5 |
+| capacity_multiplier | 0.25 | 1626.8 | 1629.4 | 867.2 | -759.6 |
+| capacity_multiplier | 0.5 | 1599.3 | 1610.2 | 337.2 | -1262.2 |
+| capacity_multiplier | 1.0 | 1562.0 | 1600.3 | 96.5 | -1465.5 |
+| capacity_multiplier | 2.0 | 1559.8 | 1595.2 | 96.2 | -1463.7 |
 
 - unit_count ties or losses at 0
 - speed_multiplier ties or losses at no tested value
@@ -184,17 +136,24 @@ Offline simulation topic retrieval on 15 author-written queries scored 93.3% wit
 - logistic_regression adapted minus raw on frozen validation = `{'roc_auc': 0.0, 'pr_auc': 0.0, 'brier': 0.0001}`. Paired 95% intervals = `{'roc_auc': [0.0, 0.0], 'pr_auc': [0.0, 0.0], 'brier': [5.468620326367496e-05, 0.00023780902099822197]}`. Maximum change vs serialization control = 0.
 - gradient_boosting adapted minus raw on frozen validation = `{'roc_auc': 0.0, 'pr_auc': 0.0, 'brier': 0.0}`. Paired 95% intervals = `{'roc_auc': [0.0, 0.0], 'pr_auc': [0.0, 0.0], 'brier': [0.0, 0.0]}`. Maximum change vs serialization control = 0.
 
+### Held-out Copilot diagnostic
+
+An offline random forest learned action types from 325 wind-shift orders. On 720 second-ignition orders it achieved 90.4% accuracy versus 34.6% for always holding. Macro F1 was 0.592. Classes absent from training were ['move']. This diagnostic does not select coordinates, control dispatch or generate explanations. No LLM was fine-tuned.
+
+### Wind-shape diagnostic
+
+The shape test uses a uniform fuel bed. Footprints are much rounder than the modified Anderson reference. This is a failed shape check. See [research notes](docs/RESEARCH_NOTES.md).
+
+| Wind m/s | Modified reference L/W | Simulated mean span ratio | Mean head advance m/min |
+|---:|---:|---:|---:|
+| 0 | 1.000 | 1.005 | 6.84 |
+| 2 | 1.505 | 1.011 | 7.75 |
+| 4 | 2.463 | 0.983 | 8.41 |
+| 6 | 4.149 | 0.962 | 9.05 |
+
 ### Data Quality & Chaos-Cleaning Report
 
 - Source report: `results/data_quality_report.json` (`data_provenance: "dev"`)
-- Chaos cleaning keys recorded: `clean_rows`, `messy_rows`, `cleaned_rows`, `row_recovery_rate`, `loader_meta`, `faults_injected`, `unit_inferences`, `header_renames`
+- Fault injection converted 120 source rows to 130. Cleaning returned 120. Row count recovery alone does not guarantee value recovery.
+- Mock swap repairs = `{'duplicates': 1, 'weather_imputations': 2, 'missing_elevation': 1}`. [Rehearsal instructions](docs/CORE_DATA_SWAP.md).
 <!-- END:EVIDENCE -->
-
----
-
-## Key Limitations & Honest Findings
-- **Development data only:** Core organiser datasets arrive at Hour 12 (`data_provenance: "dev"`). All results must be re-run after swapping into `data/raw/core/`.
-- **Placeholder parameters:** All firefighting unit parameters (`configs/units.yaml`) and spread coefficients (`configs/sim.yaml`) are flagged as assumptions.
-- The delayed spot fire remains difficult to contain. Travel increases under heat and secondary ignition. See [results audit](docs/RESULTS_AUDIT.md).
-- Forecasts use simulated reference footprints. The weather-only model estimates fire-day occurrence on the historical dataset.
-- Live Adaption evidence and current limitations are in [integration notes](ADAPTION_INTEGRATION.md).

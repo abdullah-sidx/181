@@ -4,16 +4,12 @@
 
 ---
 
-﻿# Lane A handoff
+# Simulation handoff
 
-Full development evaluation completed with travel-delay discount, static risk dispatch, per-seed records, sensitivity and ablations. See README for generated results and docs/RESULTS_AUDIT.md for tradeoffs. Earlier sweep logs are archived separately. The core dataset and unit specifications remain outstanding.
-Offline replay controls tested in Edge. Strict final verification rejects development-only comparison data.
-Overnight fairness correction and pilot completed. Holdout regeneration follows.
+Corrected causal dispatch, pilot confirmation, single-dose water regression, held-out evaluation and interactive replay completed. See docs/FAIRNESS.md and docs/RESULTS_AUDIT.md. Spot containment and ellipse geometry remain weak.
 
 ---
 
-﻿# Lane B handoff
+# Data and AI handoff
 
-Development ignition and forecast evidence is available. Cached Adaption prompts support an offline topic retrieval ablation. The ignition and synthetic jobs were running at last poll. AutoScientist has no verified quote. Run the profile task on incoming files and follow docs/CORE_DATA_SWAP.md before claiming core results.
-The remaining organizer integration and release checklist is in docs/FINAL_SHIFT.md. Read-only watch stages results under scratch/adaption.
-Adaption ignition job completed. Numeric predictors matched serialized control after ordering by source ID. Satellite evaluation added.
+Completed cached ignition ablation and mock integration. See docs/OVERNIGHT_LOG.md, docs/NEEDS_FROM_HUMAN.md and docs/SELF_AUDIT.md. Synthetic generation pending at last check. No paid training authorized. Organizer adapter still required.

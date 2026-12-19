@@ -1,0 +1,20 @@
+﻿# Test fixture only. Names and dimensions below are deliberate synthetic choices.
+fixture_only: true
+shape: [128, 128]
+cell_m: 50
+south_first: true
+rasters:
+  elevation: altitude
+  fuel_type: class_code
+  moisture: wet_pct
+  fuel_load: fuel_mass
+  flammable: burnable
+  asset_value: exposed
+  road_mask: roads
+  water_mask: lakes
+weather:
+  minute: tick
+  wind_speed_ms: breeze_kmh
+  wind_dir_deg: from_deg
+  temp_c: air_f
+  rel_humidity: humidity_pct

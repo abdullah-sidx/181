@@ -1,4 +1,4 @@
-﻿from fireline.agents.units import instantiate_fleet
+from fireline.agents.units import instantiate_fleet
 from fireline.evaluation.stats import paired_wilcoxon
 from fireline.planner.assign import build_score_matrix
 from fireline.planner.threat import CandidateTarget
@@ -29,5 +29,6 @@ def test_replay_matches_full_fleet_paired_results():
     for name, frames in runs[max(runs, key=int)].items():
         assert [f["step"] for f in frames] == list(range(len(frames)))
         matches = [row for row in rows if row["seed"] == payload["seed"] and row["policy"] == name]
-        if matches:
+        if payload["seed"] in comparison["seed_info"]["seeds"]:
+            assert len(matches) == 1
             assert matches[0]["burned_area_ha"] == frames[-1]["area"]
