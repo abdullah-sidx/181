@@ -1,0 +1,7 @@
+# Lane A dependencies (Simulation, Agents, Planner, Evaluation, Visualization)
+numpy>=1.24
+scipy>=1.11
+pyyaml>=6.0
+matplotlib>=3.8
+pillow>=10.0
+pytest>=7.4

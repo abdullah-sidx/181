@@ -26,8 +26,8 @@ RNG streams are keyed by `(scenario, seed, step)` so policies never perturb fire
 ## Checklist
 
 ### A-0 Joint scaffold (0:00-0:30, with Person B)
-- [ ] Split: A creates `pyproject.toml`, `requirements*.txt`, `Makefile`, `scripts/tasks.py` (targets: setup, data, train, simulate, evaluate, test, verify, all), `src/fireline/**/__init__.py`. B creates `.gitignore`, `.env.example`, `CLAUDE.md`/`AGENTS.md`, data inventory.
-- [ ] Create branch `lane-a`; confirm push access
+- [x] Split: A creates `pyproject.toml`, `requirements*.txt`, `Makefile`, `scripts/tasks.py` (targets: setup, data, train, simulate, evaluate, test, verify, all), `src/fireline/**/__init__.py`. B creates `.gitignore`, `.env.example`, `CLAUDE.md`/`AGENTS.md`, data inventory.
+- [x] Create branch `lane-a`; confirm push access
 - [ ] Review S0 contracts together
 - Commit: `chore(scaffold): project skeleton, task runner and dependency files`
 

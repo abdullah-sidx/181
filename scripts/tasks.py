@@ -1,0 +1,191 @@
+"""Cross-platform task runner for FIRELINE (mirrors Makefile targets).
+
+Usage:
+    python scripts/tasks.py <target> [options]
+
+Targets:
+    setup     Install dependencies and editable package
+    data      Run Lane B data audit, cleaning, alignment, and world export
+    train     Run Lane B ignition / propagation ML training
+    simulate  Run Lane A fire simulation smoke / scenario rollouts
+    evaluate  Run Lane A evaluation, ablations, sensitivity, and figures
+    test      Run pytest test suite
+    verify    Run submission self-audit (scripts/verify_submission.py)
+    profile   Profile raw dataset directory (--path <dir>)
+    all       Run end-to-end pipeline: data -> train -> simulate -> evaluate -> test
+"""
+
+from __future__ import annotations
+
+import argparse
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SRC = ROOT / "src"
+
+
+def _env() -> dict[str, str]:
+    env = os.environ.copy()
+    existing = env.get("PYTHONPATH", "")
+    src_str = str(SRC)
+    if existing:
+        parts = existing.split(os.pathsep)
+        if src_str not in parts:
+            env["PYTHONPATH"] = f"{src_str}{os.pathsep}{existing}"
+    else:
+        env["PYTHONPATH"] = src_str
+    return env
+
+
+def _run(cmd: list[str]) -> int:
+    print(f"[tasks] running: {' '.join(cmd)}", flush=True)
+    proc = subprocess.run(cmd, cwd=str(ROOT), env=_env())
+    return proc.returncode
+
+
+def _run_module_or_script(
+    module: str | None = None,
+    script: str | None = None,
+    extra_args: list[str] | None = None,
+    fallback_note: str = "",
+) -> int:
+    args = extra_args or []
+    if script:
+        script_path = ROOT / script
+        if script_path.exists():
+            return _run([sys.executable, str(script_path), *args])
+    if module:
+        mod_rel = Path("src", *module.split(".")).with_suffix(".py")
+        if (ROOT / mod_rel).exists():
+            return _run([sys.executable, "-m", module, *args])
+    msg = fallback_note or f"Neither {script} nor {module} is implemented yet."
+    print(f"[tasks] ERROR: {msg}", file=sys.stderr)
+    return 1
+
+
+def cmd_setup(_args: argparse.Namespace) -> int:
+    rc = _run([sys.executable, "-m", "pip", "install", "-r", "requirements.txt"])
+    if rc != 0:
+        return rc
+    return _run([sys.executable, "-m", "pip", "install", "-e", ".", "--no-deps"])
+
+
+def cmd_data(_args: argparse.Namespace) -> int:
+    return _run_module_or_script(
+        module="fireline.data.pipeline",
+        script="scripts/run_data.py",
+        fallback_note="Lane B data pipeline (fireline.data.pipeline) not yet implemented.",
+    )
+
+
+def cmd_train(_args: argparse.Namespace) -> int:
+    return _run_module_or_script(
+        module="fireline.ml.train",
+        script="scripts/run_train.py",
+        fallback_note="Lane B ML training pipeline (fireline.ml.train) not yet implemented.",
+    )
+
+
+def cmd_simulate(_args: argparse.Namespace) -> int:
+    return _run_module_or_script(
+        module="fireline.sim.smoke",
+        script="scripts/run_simulate.py",
+        fallback_note="Lane A simulation runner (fireline.sim.smoke) not yet implemented.",
+    )
+
+
+def cmd_evaluate(_args: argparse.Namespace) -> int:
+    return _run_module_or_script(
+        module="fireline.evaluation.run_eval",
+        script="scripts/run_evaluate.py",
+        fallback_note="Lane A evaluation runner (fireline.evaluation.run_eval) not yet implemented.",
+    )
+
+
+def cmd_test(args: argparse.Namespace) -> int:
+    pytest_args = [sys.executable, "-m", "pytest"]
+    if args.extra:
+        pytest_args.extend(args.extra)
+    return _run(pytest_args)
+
+
+def cmd_verify(_args: argparse.Namespace) -> int:
+    return _run_module_or_script(
+        script="scripts/verify_submission.py",
+        fallback_note="Lane B verification script (scripts/verify_submission.py) not yet implemented.",
+    )
+
+
+def cmd_profile(args: argparse.Namespace) -> int:
+    target_path = args.path or "data/raw/core"
+    return _run_module_or_script(
+        module="fireline.data.audit",
+        script="scripts/profile_data.py",
+        extra_args=["--path", target_path],
+        fallback_note="Lane B data profiler (fireline.data.audit) not yet implemented.",
+    )
+
+
+def cmd_all(args: argparse.Namespace) -> int:
+    steps = [
+        ("data", cmd_data),
+        ("train", cmd_train),
+        ("simulate", cmd_simulate),
+        ("evaluate", cmd_evaluate),
+        ("test", cmd_test),
+    ]
+    for name, fn in steps:
+        print(f"[tasks] === step: {name} ===", flush=True)
+        rc = fn(args)
+        if rc != 0:
+            print(f"[tasks] step '{name}' failed with exit code {rc}", file=sys.stderr)
+            return rc
+    evidence_script = ROOT / "scripts" / "build_evidence.py"
+    if evidence_script.exists():
+        print("[tasks] === step: build_evidence ===", flush=True)
+        rc = _run([sys.executable, str(evidence_script)])
+        if rc != 0:
+            return rc
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description="FIRELINE cross-platform task runner")
+    sub = parser.add_subparsers(dest="target", required=True)
+
+    for name in ("setup", "data", "train", "simulate", "evaluate", "verify", "all"):
+        sub.add_parser(name)
+
+    p_test = sub.add_parser("test")
+    p_test.add_argument("extra", nargs=argparse.REMAINDER, help="Extra arguments passed to pytest")
+
+    p_prof = sub.add_parser("profile")
+    p_prof.add_argument("--path", default="data/raw/core", help="Directory to profile")
+
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    if not hasattr(args, "extra"):
+        args.extra = []
+    dispatch = {
+        "setup": cmd_setup,
+        "data": cmd_data,
+        "train": cmd_train,
+        "simulate": cmd_simulate,
+        "evaluate": cmd_evaluate,
+        "test": cmd_test,
+        "verify": cmd_verify,
+        "profile": cmd_profile,
+        "all": cmd_all,
+    }
+    return dispatch[args.target](args)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
