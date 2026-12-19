@@ -47,11 +47,11 @@ RNG streams are keyed by `(scenario, seed, step)` so policies never perturb fire
 - Commit: `feat(sim): vectorised physics-based fire spread engine with invariant tests`
 
 ### A-3 Agents and baselines (3:45-5:00)
-- [ ] Read B's `docs/DATA_INVENTORY.md`; write `configs/units.yaml` strictly from dataset specs, flagging any gap as an assumption
-- [ ] `agents/{units,policies,runner}.py`: movement limits, capacity, cooldowns, suppression effect, range, resource and travel accounting
-- [ ] Baselines: B0 no intervention, B1 greedy nearest-active-fire
-- [ ] Identical-initial-condition runner (same world, same ignition, same CRN seed)
-- [ ] `tests/test_agents.py`: constraints never violated (speed, cooldown, capacity)
+- [x] Read B's `docs/DATA_INVENTORY.md`; write `configs/units.yaml` strictly from dataset specs, flagging any gap as an assumption *(core specs arrive at hour 12; 3 generic dummy types flagged `assumption: true` per ADDENDUM)*
+- [x] `agents/{units,policies,runner}.py`: movement limits, capacity, cooldowns, suppression effect, range, resource and travel accounting
+- [x] Baselines: B0 no intervention, B1 greedy nearest-active-fire
+- [x] Identical-initial-condition runner (same world, same ignition, same CRN seed)
+- [x] `tests/test_agents.py`: constraints never violated (speed, cooldown, capacity)
 - Commit: `feat(agents): multi-agent firefighting units, constraints and baseline policies`
 
 ### A-4 Receding-horizon planner (5:00-7:15) [reasoning model]
