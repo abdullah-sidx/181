@@ -32,3 +32,8 @@ Every Adaption API run (estimate, IDs, parameters, latency, credits, evaluation 
 - **output_dataset_id:** `a39c8d75-5914-4deb-a669-685e1a768246` | **run_id:** `dataset-a39c8d75-5914-4deb-a669-685e1a768246-1797702611055`
 - **estimated_credits:** `2.0` (dev-phase cap `495.0`, <= 55% of Use A total cap `900`)
 - **estimate_minutes:** `13.0`
+
+## 2026-12-19T18:09:40.970128+00:00 — Use B (`fireline-use-b-copilot`) PROBE (0 credits)
+- **datasets.invent estimate (100 rows):** `10.0` credits
+- **autoscientist models available:** `17` (preferred: `['google/gemma-3-4b-pt', 'Qwen/Qwen3.5-2B', 'Qwen/Qwen3.5-4B']`)
+- **fine_tune_status:** deferred to Person A's API key (COORDINATION.md §7) / Hours 12–24 post-core-swap.
