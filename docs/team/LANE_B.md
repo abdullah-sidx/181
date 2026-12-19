@@ -18,9 +18,9 @@ Model use: strongest reasoning model for B-2 (alignment logic), B-3 and B-5; fas
 ## Checklist
 
 ### B-0 Joint scaffold (0:00-0:30, with Person A)
-- [ ] B creates `.gitignore` (block `.env`, keys, caches, scratch; keep evidence JSON/figures/adapted data), `.env.example`, `CLAUDE.md` + identical `AGENTS.md`, `DECISIONS.md`
-- [ ] Place the problem statement in `docs/problem/` and raw datasets in `data/raw/`; write `docs/DATA_INVENTORY.md` (every file: size, schema, units, hash, row counts)
-- [ ] Create branch `lane-b`; review contracts together (**S0**)
+- [x] B creates `.gitignore` (block `.env`, keys, caches, scratch; keep evidence JSON/figures/adapted data), `.env.example`, `CLAUDE.md` + identical `AGENTS.md`, `DECISIONS.md`
+- [ ] Place the problem statement in `docs/problem/` and raw datasets in `data/raw/`; write `docs/DATA_INVENTORY.md` (every file: size, schema, units, hash, row counts) *(inventory file created; waiting on problem statement file)*
+- [ ] Create branch `lane-b`; review contracts together (**S0**) *(branch `lane-b` created; waiting on Person A's `contracts.py` for joint S0 review)*
 - Commit: `chore(scaffold): gitignore, memory files and verbatim data inventory`
 
 ### B-1 Adaption probe and smoke test (0:30-1:30) **do early, runs are async**
