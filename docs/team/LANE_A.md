@@ -55,12 +55,12 @@ RNG streams are keyed by `(scenario, seed, step)` so policies never perturb fire
 - Commit: `feat(agents): multi-agent firefighting units, constraints and baseline policies`
 
 ### A-4 Receding-horizon planner (5:00-7:15) [reasoning model]
-- [ ] `planner/threat.py`: each step run K perturbed rollouts (wind and moisture uncertainty) -> per-cell P(burn), arrival time
-- [ ] `planner/assign.py`: score = `P(burn) * value * urgency - travel_cost`; assignment via `scipy.optimize.linear_sum_assignment`; respect speed, capacity, cooldown
-- [ ] `planner/policy.py`: actions = direct attack on head/flank, or pre-emptive wet line/firebreak on predicted corridors; hysteresis against target thrashing; replan every step with live weather
-- [ ] Write decision logs to `results/decision_logs/` in the contract schema. **Push the first rough logs by ~6:30 (S3) so B can start the Copilot converter**
-- [ ] 10-seed sweep vs B1; honest delta reported even if mixed
-- [ ] `tests/test_planner.py`: determinism, constraint compliance, log schema validity
+- [x] `planner/threat.py`: each step run K perturbed rollouts (wind and moisture uncertainty) -> per-cell P(burn), arrival time
+- [x] `planner/assign.py`: score = `P(burn) * value * urgency - travel_cost`; assignment via `scipy.optimize.linear_sum_assignment`; respect speed, capacity, cooldown
+- [x] `planner/policy.py`: actions = direct attack on head/flank, or pre-emptive wet line/firebreak on predicted corridors; hysteresis against target thrashing; replan every step with live weather
+- [x] Write decision logs to `results/decision_logs/` in the contract schema. **Push the first rough logs by ~6:30 (S3) so B can start the Copilot converter** *(committed locally; push pending 403)*
+- [x] 10-seed sweep vs B1; honest delta reported even if mixed *(B0=944.3 ha, B1=14.7 ha, optimised_rh=16.9 ha, containment 132 min vs 126 min)*
+- [x] `tests/test_planner.py`: determinism, constraint compliance, log schema validity
 - Commit: `feat(planner): receding-horizon threat-weighted optimiser with Hungarian assignment`
 
 ### A-5 Evaluation harness and ablations (7:15-9:15)
