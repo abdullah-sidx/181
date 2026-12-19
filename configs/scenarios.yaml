@@ -6,7 +6,7 @@ schema_version: "1.0.0"
 
 evaluation:
   n_steps: 48
-  seed_start: 1000
+  seed_start: 2000
   pilot_seeds: [100, 101, 102, 103, 104, 105]
   n_seeds: 30
   ablation_seeds: 20

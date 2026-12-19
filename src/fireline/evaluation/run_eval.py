@@ -508,11 +508,17 @@ def _evaluate(pool: ProcessPoolExecutor, scenarios_path: Path, quick: bool) -> d
             else:
                 scale = factor.split("_")[0] + "_mult"
                 fleet = _scale_fleet(base, **{scale: float(value)})
+            trial_cfg = sim_cfg
+            if factor == "strength_multipliers":
+                # Scale wetting and knockdown together. Firebreaks remain available.
+                trial_cfg = replace(sim_cfg,
+                    wet_moisture_boost=sim_cfg.wet_moisture_boost * value,
+                    wet_ignition_multiplier=1 - value * (1 - sim_cfg.wet_ignition_multiplier))
             row = {"value": value}
             for pol in sens_pols:
                 jobs = [pool.submit(run_episode, world=sens_world, weather=sens_weather, ignitions=sens_ign,
                                     policy=pol, seed=s, n_steps=n_steps, scenario=sens_sc_name, units=fleet,
-                                    cfg=sim_cfg, landscape=sens_land, spot_ignitions=sens_spot)
+                                    cfg=trial_cfg, landscape=sens_land, spot_ignitions=sens_spot)
                         for s in sens_seed_list]
                 row[pol.name] = _collect_policy_summary([job.result() for job in jobs])
             means = {pol.name: row[pol.name]["burned_area_ha"]["mean"] for pol in sens_pols}

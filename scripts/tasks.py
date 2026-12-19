@@ -188,7 +188,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("watch").add_argument("--polls", type=int, default=1)
     replay = sub.add_parser("replay")
     replay.add_argument("--scenario", default="second_spot_fire")
-    replay.add_argument("--seed", type=int, default=1000)
+    replay.add_argument("--seed", type=int, default=2000)
     sub.add_parser("topic").add_argument("query")
     p_test = sub.add_parser("test")
     p_test.add_argument("extra", nargs=argparse.REMAINDER, help="Extra arguments passed to pytest")

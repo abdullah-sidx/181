@@ -298,6 +298,8 @@ def apply_suppression(
             falloff = 1.0 if rad <= 0.0 else max(0.35, 1.0 - 0.5 * (dist_sq**0.5) / rad)
             cell_p_ext = p_ext * falloff
 
+            # Snapshot eligibility before extinction to avoid a second moisture dose.
+            is_unb = (sim_state.state[:, r, c] == UNBURNED) | (sim_state.state[:, r, c] == SUPPRESSED)
             # Direct attack on burning cells
             is_burn = sim_state.state[:, r, c] == BURNING
             if np.any(is_burn):
@@ -315,10 +317,7 @@ def apply_suppression(
                     extinguished += int(put_out.sum())
 
             # Pre-emptive wetting on unburned / already suppressed cells
-            is_unb = (sim_state.state[:, r, c] == UNBURNED) | (
-                sim_state.state[:, r, c] == SUPPRESSED
-            )
-            if np.any(is_unb):
+            if cfg.wet_moisture_boost > 0 and np.any(is_unb):
                 sim_state.state[is_unb, r, c] = SUPPRESSED
                 sim_state.wet_timer[is_unb, r, c] = np.int16(cfg.wet_decay_steps)
                 sim_state.moisture[is_unb, r, c] = np.clip(
