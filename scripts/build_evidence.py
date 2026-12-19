@@ -1,0 +1,245 @@
+"""Generate README.md evidence tables from results/*.json and build root STATUS.md.
+
+Rule: ZERO hand-typed metrics. Every reported number in README.md is rendered
+programmatically between <!-- BEGIN:EVIDENCE --> and <!-- END:EVIDENCE -->.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+RESULTS = ROOT / "results"
+README_PATH = ROOT / "README.md"
+STATUS_PATH = ROOT / "STATUS.md"
+
+BEGIN_MARKER = "<!-- BEGIN:EVIDENCE -->"
+END_MARKER = "<!-- END:EVIDENCE -->"
+
+
+def _load(name: str) -> dict[str, Any] | None:
+    p = RESULTS / name
+    if not p.exists():
+        return None
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
+def _fmt_num(val: Any, nd: int = 1) -> str:
+    if val is None:
+        return "—"
+    try:
+        return f"{float(val):.{nd}f}"
+    except (TypeError, ValueError):
+        return str(val)
+
+
+def _fmt_p(val: Any) -> str:
+    if val is None:
+        return "—"
+    p = float(val)
+    if p < 1e-4:
+        return f"{p:.2e}"
+    return f"{p:.4f}"
+
+
+def render_evidence_markdown() -> str:
+    lines: list[str] = []
+
+    comp = _load("comparison.json")
+    if comp:
+        prov = comp.get("data_provenance", "unknown")
+        world_src = comp.get("world_source", "unknown")
+        n_seeds = comp.get("seed_info", {}).get("n_seeds", "?")
+        lines.extend([
+            f"### Planner vs Baselines (`data_provenance: \"{prov}\"`, `{world_src}`, `n={n_seeds}` paired CRN seeds)",
+            "",
+            "| Scenario | B0 Burned (ha) | B1 Burned (ha) | RH Burned (ha) | p (RH vs B1) | B1 Assets Prot. | RH Assets Prot. | p (Assets) | RH Contain (min) |",
+            "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        ])
+        for sc, d in comp.get("scenarios", {}).items():
+            pols = d["policies"]
+            pt = d["paired_tests"]["optimised_vs_B1"]
+            lines.append(
+                f"| `{sc}` "
+                f"| {_fmt_num(pols['B0_no_intervention']['burned_area_ha']['mean'])} "
+                f"| {_fmt_num(pols['B1_greedy_nearest']['burned_area_ha']['mean'])} "
+                f"| {_fmt_num(pols['optimised_rh']['burned_area_ha']['mean'])} "
+                f"| {_fmt_p(pt['burned_area_ha']['p_value'])} "
+                f"| {_fmt_num(pols['B1_greedy_nearest']['assets_protected_ratio']['mean'], 3)} "
+                f"| {_fmt_num(pols['optimised_rh']['assets_protected_ratio']['mean'], 3)} "
+                f"| {_fmt_p(pt['assets_protected_ratio']['p_value'])} "
+                f"| {_fmt_num(pols['optimised_rh']['containment_time_min']['mean'])} |"
+            )
+        lines.append("")
+
+    abl = _load("ablations.json")
+    if abl:
+        n_ab = abl.get("seed_info", {}).get("n_seeds", "?")
+        lines.extend([
+            f"### Planner Ablations (`data_provenance: \"{abl.get('data_provenance', '?')}\"`, `n={n_ab}` paired seeds, burned area ha)",
+            "",
+            "| Scenario | `full` | `no_ensemble` | `no_wind_forecast` | `greedy_assignment` | `direct_attack_only` |",
+            "|---|---:|---:|---:|---:|---:|",
+        ])
+        for sc, d in abl.get("scenarios", {}).items():
+            vs = d["variants"]
+            lines.append(
+                f"| `{sc}` "
+                f"| {_fmt_num(vs['full']['burned_area_ha']['mean'])} "
+                f"| {_fmt_num(vs['no_ensemble']['burned_area_ha']['mean'])} "
+                f"| {_fmt_num(vs['no_wind_forecast']['burned_area_ha']['mean'])} "
+                f"| {_fmt_num(vs['greedy_assignment']['burned_area_ha']['mean'])} "
+                f"| {_fmt_num(vs['direct_attack_only']['burned_area_ha']['mean'])} |"
+            )
+        lines.append("")
+
+    sens = _load("sensitivity.json")
+    if sens:
+        lines.extend([
+            f"### Resource Sensitivity (`{sens.get('scenario', '?')}`, `n={sens.get('seed_info', {}).get('n_seeds', '?')}`, runtime `{sens.get('runtime_seconds', '?')}s`)",
+            "",
+            "| Unit Count | B1 Burned (ha) | RH Burned (ha) | B1 Assets Prot. | RH Assets Prot. |",
+            "|---:|---:|---:|---:|---:|",
+        ])
+        for row in sens.get("sweeps", {}).get("unit_count", []):
+            lines.append(
+                f"| {row['value']} "
+                f"| {_fmt_num(row['B1_greedy_nearest']['burned_area_ha']['mean'])} "
+                f"| {_fmt_num(row['optimised_rh']['burned_area_ha']['mean'])} "
+                f"| {_fmt_num(row['B1_greedy_nearest']['assets_protected_ratio']['mean'], 3)} "
+                f"| {_fmt_num(row['optimised_rh']['assets_protected_ratio']['mean'], 3)} |"
+            )
+        lines.append("")
+
+    ml = _load("ml_metrics.json")
+    if ml:
+        lines.extend([
+            f"### Ignition Risk Model (`data_provenance: \"{ml.get('data_provenance', '?')}\"`, frozen spatial-block val `n={ml.get('dataset', {}).get('val_rows', '?')}`)",
+            "",
+            "| Feature Set | Model | Val ROC-AUC | Val PR-AUC | Val Brier |",
+            "|---|---|---:|---:|---:|",
+        ])
+        for fset, models in ml.get("experiments", {}).items():
+            for mname, mdata in models.items():
+                hv = mdata["frozen_val_holdout"]
+                lines.append(
+                    f"| `{fset}` | `{mname}` "
+                    f"| {_fmt_num(hv['roc_auc'], 4)} "
+                    f"| {_fmt_num(hv['pr_auc'], 4)} "
+                    f"| {_fmt_num(hv['brier'], 4)} |"
+                )
+        lines.append("")
+
+    prop = _load("ml_propagation.json")
+    if prop:
+        lines.extend([
+            f"### Ensemble Burn-Probability Validation (`data_provenance: \"{prop.get('data_provenance', '?')}\"`, simulated truth caveat)",
+            "",
+            "| Horizon | Steps | IoU (mean) | F1 (mean) | Brier (mean) |",
+            "|---|---:|---:|---:|---:|",
+        ])
+        for h_lbl, d in prop.get("summary_by_horizon", {}).items():
+            lines.append(
+                f"| `{h_lbl}` | {d['steps']} "
+                f"| {_fmt_num(d['iou_mean'], 4)} "
+                f"| {_fmt_num(d['f1_mean'], 4)} "
+                f"| {_fmt_num(d['brier_mean'], 4)} |"
+            )
+        lines.append("")
+
+    smoke = _load("adaption_smoke.json")
+    use_a = _load("adaption_ignition.json")
+    copilot = _load("adaption_copilot.json")
+    lines.extend([
+        "### Adaption AI Evidence Summary",
+        "",
+        "| Use Case | Status | ID / Artifact | Measured Result |",
+        "|---|---|---|---|",
+    ])
+    if smoke:
+        ev = smoke.get("run", {}).get("evaluation_response", {})
+        q = ev.get("quality", {})
+        rid = smoke.get("run", {}).get("adapt_response", {}).get("dataset_id", "—")
+        lines.append(
+            f"| Smoke test (B-1) | `{ev.get('status', 'unknown')}` | `{rid}` "
+            f"| score {_fmt_num(q.get('score_before'), 1)} -> {_fmt_num(q.get('score_after'), 1)} "
+            f"(+{_fmt_num(q.get('improvement_percent'), 1)}%, grade {q.get('grade_before', '?')}->{q.get('grade_after', '?')}) |"
+        )
+    if use_a:
+        ar = use_a.get("adaption_run", {})
+        st = ar.get("status_response", {}).get("status", "unknown")
+        lines.append(
+            f"| Use A: Ignition (B-4) | `{st}` | `{ar.get('output_dataset_id', '—')}` "
+            f"| est. {_fmt_num(ar.get('estimated_credits'), 1)} credits; awaiting poll on Person B key for raw-vs-adapted delta |"
+        )
+    if copilot:
+        ob = copilot.get("offline_benchmark", {}).get("template_fallback", {})
+        lf = copilot.get("live_finetune", {})
+        lines.append(
+            f"| Use B: Copilot (B-6) | `offline ready / live {lf.get('status', 'pending')}` "
+            f"| `results/adaption_copilot.json` "
+            f"| fallback agreement {_fmt_num(ob.get('action_agreement'), 2)}, "
+            f"validity {_fmt_num(ob.get('constraint_validity'), 2)}, "
+            f"grounding {_fmt_num(ob.get('grounding_score'), 2)} |"
+        )
+    lines.append("")
+
+    dqr = _load("data_quality_report.json")
+    if dqr:
+        cr = dqr.get("chaos_cleaning_report", {})
+        lines.extend([
+            "### Data Quality & Chaos-Cleaning Report",
+            "",
+            f"- Source report: `results/data_quality_report.json` (`data_provenance: \"{dqr.get('data_provenance', '?')}\"`)",
+            f"- Chaos cleaning keys recorded: {', '.join(f'`{k}`' for k in list(cr.keys())[:8]) or 'none'}",
+            "",
+        ])
+
+    return "\n".join(lines).rstrip() + "\n"
+
+
+def update_readme() -> None:
+    if not README_PATH.exists():
+        raise FileNotFoundError(f"{README_PATH} does not exist")
+    text = README_PATH.read_text(encoding="utf-8")
+    if BEGIN_MARKER not in text or END_MARKER not in text:
+        raise ValueError(f"{README_PATH} must contain {BEGIN_MARKER} and {END_MARKER}")
+    block = f"{BEGIN_MARKER}\n{render_evidence_markdown()}{END_MARKER}"
+    pattern = re.compile(re.escape(BEGIN_MARKER) + r".*?" + re.escape(END_MARKER), re.DOTALL)
+    new_text = pattern.sub(block, text, count=1)
+    README_PATH.write_text(new_text, encoding="utf-8")
+    print(f"[build_evidence] injected evidence tables into {README_PATH}")
+
+
+def build_root_status() -> None:
+    status_a = ROOT / "status" / "A.md"
+    status_b = ROOT / "status" / "B.md"
+    parts = [
+        "# FIRELINE — Consolidated Handoff Status (`STATUS.md`)",
+        "",
+        "> Auto-generated by `python scripts/build_evidence.py` from `status/A.md` and `status/B.md`.",
+        "",
+        "---",
+        "",
+        status_a.read_text(encoding="utf-8").strip() if status_a.exists() else "_`status/A.md` missing._",
+        "",
+        "---",
+        "",
+        status_b.read_text(encoding="utf-8").strip() if status_b.exists() else "_`status/B.md` missing._",
+        "",
+    ]
+    STATUS_PATH.write_text("\n".join(parts), encoding="utf-8")
+    print(f"[build_evidence] rebuilt {STATUS_PATH}")
+
+
+def main() -> int:
+    update_readme()
+    build_root_status()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

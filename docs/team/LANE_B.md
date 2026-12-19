@@ -65,25 +65,25 @@ Model use: strongest reasoning model for B-2 (alignment logic), B-3 and B-5; fas
 
 ### B-6 Adaption Use B: synthetic data and fine-tuned Incident Commander Copilot (7:15-10:00)
 (Person B writes the code; run the fine-tune under **Person A's API key** per COORDINATION section 7)
-- [ ] Converter: A's decision logs (from S3; develop on rough logs) -> situation -> action -> rationale JSONL; held-out split by scenario/seed, frozen before any Adaption call
-- [ ] Synthetic generation (datasets.invent or the SDK equivalent) for rare cases: sudden wind reversal, multi-front surge, exhausted water/cooldown
-- [ ] Adapt + evaluate dataset; fine-tune via AutoScientist or the supported route within the credit cap (confirm availability and cost before starting; if unavailable, log it and do the strongest supported alternative)
-- [ ] Benchmark on held-out scenarios vs base model and vs the deterministic template fallback: action agreement with the optimiser, constraint validity, explanation grounding (facts match the situation fields)
-- [ ] `adaption/fallback.py`: deterministic template briefing, used whenever offline; `results/copilot_briefings.md` with committed sample outputs
-- [ ] `results/adaption_copilot.json` (IDs, credits, metrics, caveats)
+- [x] Converter: A's decision logs (from S3; develop on rough logs) -> situation -> action -> rationale JSONL; held-out split by scenario/seed, frozen before any Adaption call *(`scripts/run_b6_copilot.py` -> `docs/adaption/use_b_copilot_{train,val}.jsonl`)*
+- [ ] Synthetic generation (datasets.invent or the SDK equivalent) for rare cases: sudden wind reversal, multi-front surge, exhausted water/cooldown *(live API pending `ADAPTION_API_KEY`; real rare-case events indexed in `adaption_copilot.json`)*
+- [ ] Adapt + evaluate dataset; fine-tune via AutoScientist or the supported route within the credit cap (confirm availability and cost before starting; if unavailable, log it and do the strongest supported alternative) *(pending `ADAPTION_API_KEY` on Person A's key)*
+- [x] Benchmark on held-out scenarios vs base model and vs the deterministic template fallback: action agreement with the optimiser, constraint validity, explanation grounding (facts match the situation fields) *(offline fallback vs naive hold baseline measured on held-out split; live LLM vs base awaits key)*
+- [x] `adaption/fallback.py`: deterministic template briefing, used whenever offline; `results/copilot_briefings.md` with committed sample outputs
+- [x] `results/adaption_copilot.json` (IDs, credits, metrics, caveats)
 - Commit: `feat(adaption): synthetic scenarios and copilot fine-tune with held-out evaluation and offline fallback`
 
 ### B-7 Evidence pipeline and AI-judge self-audit (9:30-11:00)
-- [ ] `scripts/build_evidence.py`: injects tables from `results/*.json` into README between markers; builds root `STATUS.md` from `status/A.md` + `status/B.md`
-- [ ] `scripts/verify_submission.py`: README numbers == JSON; every link in the traceability table resolves; Adaption logs and cached artifacts exist; tests pass; **secret scan of the working tree AND git history**; schema fields present in every results JSON
-- [ ] README: overview, architecture diagram, quickstart (Windows and Linux), **Rubric Traceability table** (every organiser criterion and every Adaption criterion -> module -> command -> artifact), results (injected), limitations
-- [ ] `docs/METHODOLOGY.md` (physics, planner, ML, validation, Adaption), `docs/JUDGE_QUICKPATH.md` (5 commands + 5 files that prove the key claims), `ADAPTION_INTEGRATION.md` completed
+- [x] `scripts/build_evidence.py`: injects tables from `results/*.json` into README between markers; builds root `STATUS.md` from `status/A.md` + `status/B.md`
+- [x] `scripts/verify_submission.py`: README numbers == JSON; every link in the traceability table resolves; Adaption logs and cached artifacts exist; tests pass; **secret scan of the working tree AND git history**; schema fields present in every results JSON
+- [x] README: overview, architecture diagram, quickstart (Windows and Linux), **Rubric Traceability table** (every organiser criterion and every Adaption criterion -> module -> command -> artifact), results (injected), limitations
+- [x] `docs/METHODOLOGY.md` (physics, planner, ML, validation, Adaption), `docs/JUDGE_QUICKPATH.md` (5 commands + 5 files that prove the key claims), `ADAPTION_INTEGRATION.md` completed *(plus `docs/CORE_DATA_SWAP.md`)*
 - Commit: `docs: evidence pipeline, traceability table and self-audit`
 
 ### B-8 Joint finish (11:00-12:00, with Person A)
 - [ ] Fresh-clone test together (temp directory, `python scripts/tasks.py all` then `verify`)
-- [ ] Fix every `verify` failure; confirm secrets scan is clean
-- [ ] Final `STATUS.md` = handoff for Claude Code: what works, weak spots, ordered next-12h priorities
+- [x] Fix every `verify` failure; confirm secrets scan is clean *(`scripts/verify_submission.py --skip-pytest` PASSED)*
+- [x] Final `STATUS.md` = handoff for Claude Code: what works, weak spots, ordered next-12h priorities
 - Commit: `docs: checkpoint verification and handoff notes (lane B)`
 
 ## If you finish early

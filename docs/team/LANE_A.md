@@ -87,7 +87,7 @@ RNG streams are keyed by `(scenario, seed, step)` so policies never perturb fire
 
 ### A-8 Joint finish (11:00-12:00, with Person B)
 - [ ] Fresh-clone test together (temp directory, `python scripts/tasks.py all` then `verify`)
-- [ ] Review README claims vs `results/*.json`
+- [x] Review README claims vs `results/*.json`
 - [x] Confirm `CLAUDE.md` == `AGENTS.md` and `STATUS.md` is the handoff
 - Commit: `docs: checkpoint verification and handoff notes (lane A)`
 

@@ -1,0 +1,200 @@
+"""AI-judge self-audit for FIRELINE (`scripts/verify_submission.py`).
+
+Checks:
+1. Required results/*.json files exist and contain metadata + data_provenance.
+2. No premature data_provenance="core" before core data exists in data/raw/core/.
+3. CLAUDE.md and AGENTS.md are byte-for-byte identical.
+4. All relative markdown links in README.md resolve on disk.
+5. Key injected numeric values from comparison.json and ml_metrics.json appear in README.md.
+6. Secret scan of tracked working-tree files AND git commit history.
+7. Optionally runs pytest (pass --skip-pytest to skip).
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+RESULTS = ROOT / "results"
+
+REQUIRED_META_KEYS = {
+    "schema_version",
+    "generated_at",
+    "git_commit",
+    "seed_info",
+    "config_hash",
+    "data_provenance",
+}
+
+REQUIRED_RESULTS = [
+    "comparison.json",
+    "ablations.json",
+    "sensitivity.json",
+    "data_quality_report.json",
+    "ml_metrics.json",
+    "ml_propagation.json",
+    "adaption_smoke.json",
+    "adaption_ignition.json",
+    "adaption_copilot.json",
+]
+
+SECRET_PATTERNS = [
+    re.compile(r"ADAPTION_API_KEY\s*=\s*['\"]?[A-Za-z0-9_\-]{16,}"),
+    re.compile(r"sk-[A-Za-z0-9]{20,}"),
+    re.compile(r"-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----"),
+    re.compile(r"ghp_[A-Za-z0-9]{20,}"),
+]
+
+
+def _check_results_metadata(errors: list[str]) -> bool:
+    core_dir = ROOT / "data" / "raw" / "core"
+    core_files = [p for p in core_dir.iterdir() if p.name != ".gitkeep"] if core_dir.exists() else []
+    has_core_data = len(core_files) > 0
+
+    ok = True
+    for fname in REQUIRED_RESULTS:
+        fpath = RESULTS / fname
+        if not fpath.exists():
+            errors.append(f"Missing required result artifact: results/{fname}")
+            ok = False
+            continue
+        payload = json.loads(fpath.read_text(encoding="utf-8"))
+        missing = REQUIRED_META_KEYS - set(payload.keys())
+        if missing:
+            errors.append(f"results/{fname} missing metadata keys: {sorted(missing)}")
+            ok = False
+        prov = payload.get("data_provenance")
+        if prov not in ("dev", "core", "core+dev"):
+            errors.append(f"results/{fname} invalid data_provenance={prov!r}")
+            ok = False
+        if prov in ("core", "core+dev") and not has_core_data:
+            errors.append(f"results/{fname} claims data_provenance={prov!r} but data/raw/core/ is empty")
+            ok = False
+    return ok
+
+
+def _check_claude_agents_identical(errors: list[str]) -> None:
+    c = ROOT / "CLAUDE.md"
+    a = ROOT / "AGENTS.md"
+    if not c.exists() or not a.exists():
+        errors.append("CLAUDE.md or AGENTS.md is missing")
+        return
+    hc = hashlib.sha256(c.read_bytes()).hexdigest()
+    ha = hashlib.sha256(a.read_bytes()).hexdigest()
+    if hc != ha:
+        errors.append("CLAUDE.md and AGENTS.md are NOT byte-for-byte identical")
+
+
+def _check_readme_links_and_numbers(errors: list[str]) -> None:
+    readme = ROOT / "README.md"
+    if not readme.exists():
+        errors.append("README.md is missing")
+        return
+    text = readme.read_text(encoding="utf-8")
+    if "dev" not in text.lower():
+        errors.append("README.md must explicitly disclose development-data provenance")
+
+    # Resolve local markdown links
+    for match in re.finditer(r"\]\(([^)]+)\)", text):
+        target = match.group(1).strip()
+        if target.startswith(("http://", "https://", "mailto:", "#")):
+            continue
+        rel = target.split("#")[0]
+        if rel and not (ROOT / rel).exists():
+            errors.append(f"Broken link in README.md: {target}")
+
+    # Verify key numbers from comparison.json and ml_metrics.json appear in README
+    comp_path = RESULTS / "comparison.json"
+    if comp_path.exists():
+        comp = json.loads(comp_path.read_text(encoding="utf-8"))
+        for sc, d in comp.get("scenarios", {}).items():
+            rh_mean = f"{float(d['policies']['optimised_rh']['burned_area_ha']['mean']):.1f}"
+            if rh_mean not in text:
+                errors.append(f"README.md missing comparison.json value {rh_mean} for scenario {sc}")
+
+    ml_path = RESULTS / "ml_metrics.json"
+    if ml_path.exists():
+        ml = json.loads(ml_path.read_text(encoding="utf-8"))
+        gb_auc = f"{float(ml['experiments']['weather_only']['gradient_boosting']['frozen_val_holdout']['roc_auc']):.4f}"
+        if gb_auc not in text:
+            errors.append(f"README.md missing ml_metrics.json value {gb_auc}")
+
+
+def _check_secrets(errors: list[str]) -> None:
+    # 1. Tracked files check
+    try:
+        tracked = subprocess.check_output(["git", "ls-files"], cwd=str(ROOT), text=True).splitlines()
+    except Exception as exc:
+        errors.append(f"git ls-files failed during secret scan: {exc}")
+        return
+
+    for rel in tracked:
+        if rel == ".env" or (rel.startswith(".env.") and rel != ".env.example"):
+            errors.append(f"Secret file tracked in git: {rel}")
+            continue
+        p = ROOT / rel
+        if not p.exists() or p.stat().st_size > 2_000_000:
+            continue
+        if p.suffix.lower() in (".png", ".gif", ".npz", ".npy", ".parquet", ".zip", ".pdf"):
+            continue
+        try:
+            content = p.read_text(encoding="utf-8", errors="ignore")
+        except Exception:
+            continue
+        for pat in SECRET_PATTERNS:
+            if pat.search(content):
+                errors.append(f"Potential secret detected in {rel} (pattern: {pat.pattern})")
+
+    # 2. Git history scan (exclude example placeholder)
+    try:
+        hist = subprocess.check_output(
+            ["git", "log", "--all", "-p", "--", ".", ":!.env.example"],
+            cwd=str(ROOT),
+            text=True,
+            errors="ignore",
+        )
+        for line in hist.splitlines():
+            if not line.startswith("+"):
+                continue
+            for pat in SECRET_PATTERNS:
+                if pat.search(line):
+                    errors.append(f"Potential secret detected in git history (pattern: {pat.pattern})")
+                    return
+    except Exception as exc:
+        errors.append(f"git log secret scan failed: {exc}")
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Verify FIRELINE submission integrity")
+    parser.add_argument("--skip-pytest", action="store_true", help="Skip running pytest")
+    args = parser.parse_args(argv)
+
+    errors: list[str] = []
+    _check_results_metadata(errors)
+    _check_claude_agents_identical(errors)
+    _check_readme_links_and_numbers(errors)
+    _check_secrets(errors)
+
+    if not args.skip_pytest:
+        rc = subprocess.call([sys.executable, "-m", "pytest", "-q"], cwd=str(ROOT))
+        if rc != 0:
+            errors.append(f"pytest failed with exit code {rc}")
+
+    if errors:
+        print("[verify] FAILED:")
+        for e in errors:
+            print(f"  - {e}")
+        return 1
+
+    print("[verify] PASSED: metadata, provenance, CLAUDE==AGENTS, README links/metrics, and secret scan are clean.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

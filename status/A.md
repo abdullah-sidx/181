@@ -13,7 +13,12 @@
 - [x] **A-5** Paired evaluation harness (`configs/scenarios.yaml`, `src/fireline/evaluation/{stats,run_eval}.py`), 30 paired CRN seeds × 4 scenarios + ablations + sensitivity study (unit count, speed, water capacity).
 - [x] **A-6** Side-by-side visual evidence (`src/fireline/viz/export_gif.py` -> `figures/b1_vs_optimised_strip.png`, `figures/b1_vs_optimised.gif`), `figures/CAPTIONS.md`, and optional cached-results Streamlit viewer (`src/fireline/viz/app.py`, `tests/test_eval_viz_app.py`).
 - [x] **A-7** Integrated Lane B's `data/processed/world_dev.npz`: fixed `rel_humidity` percent→fraction normalization & nested `grid` metadata in `contracts.py`; added `fuel_type: 4` in `configs/sim.yaml`; logged cross-lane requests in `docs/team/REQUESTS.md`; added edge-case & `world_dev` integration tests (`tests/test_eval_edge_cases.py`, 38/38 Lane A + adaption tests passing). Full evaluation runtime on `world_dev.npz`: **393.8 s (~6.6 min)** (under 15 min budget).
-- [x] **A-8 (Lane A side)** Verified `CLAUDE.md == AGENTS.md` (SHA-256 match). All Lane A commits pushed live to `origin/main` (base `1107dd0`), unblocking Lane B's **B-5** and **B-6**.
+- [x] **A-8 (Lane A side)** Verified `CLAUDE.md == AGENTS.md` (SHA-256 match). Completed B-6 offline Copilot + fallback, B-7 evidence pipeline/audit/docs (`README.md`, `scripts/build_evidence.py`, `scripts/verify_submission.py`, `docs/CORE_DATA_SWAP.md`, `docs/METHODOLOGY.md`, `docs/JUDGE_QUICKPATH.md`), wired `scripts/tasks.py`, and built root `STATUS.md`. `scripts/verify_submission.py --skip-pytest` PASSED and `40/40` tests pass.
+
+## Remaining Live API / Joint Items (Require `.env` Key)
+- **B-4 poll:** `results/adaption_ignition.json` run `dataset-a39c8d75-5914-4deb-a669-685e1a768246-1797702611055` is `running`; poll and evaluate raw-vs-adapted using Person B's `ADAPTION_API_KEY`.
+- **B-6 live fine-tune:** execute `invent`/AutoScientist using Person A's `ADAPTION_API_KEY` (offline fallback & converter already complete and benchmarked).
+- **Fresh-clone smoke:** run `python scripts/tasks.py all && python scripts/tasks.py verify` in a clean temp directory with full `requirements.txt` (incl. Lane B's pandas/pyarrow/sklearn deps).
 
 ## Measured Results on `data/processed/world_dev.npz` (`data_provenance: "dev"`, `n=30` paired seeds)
 Exact values generated into `results/comparison.json`, `results/ablations.json`, `results/sensitivity.json`:

@@ -9,10 +9,12 @@ Targets:
     train     Run Lane B ignition / propagation ML training
     simulate  Run Lane A fire simulation smoke / scenario rollouts
     evaluate  Run Lane A evaluation, ablations, sensitivity, and figures
+    copilot   Build Use B Copilot JSONL split, fallback briefings & metrics
+    evidence  Inject results/*.json metrics into README.md and rebuild STATUS.md
     test      Run pytest test suite
     verify    Run submission self-audit (scripts/verify_submission.py)
     profile   Profile raw dataset directory (--path <dir>)
-    all       Run end-to-end pipeline: data -> train -> simulate -> evaluate -> test
+    all       Run end-to-end pipeline: data -> train -> simulate -> evaluate -> copilot -> evidence -> test
 """
 
 from __future__ import annotations
@@ -75,18 +77,24 @@ def cmd_setup(_args: argparse.Namespace) -> int:
 
 def cmd_data(_args: argparse.Namespace) -> int:
     return _run_module_or_script(
+        script="scripts/run_b2_pipeline.py",
         module="fireline.data.pipeline",
-        script="scripts/run_data.py",
-        fallback_note="Lane B data pipeline (fireline.data.pipeline) not yet implemented.",
+        fallback_note="Lane B data pipeline (scripts/run_b2_pipeline.py) not yet implemented.",
     )
 
 
 def cmd_train(_args: argparse.Namespace) -> int:
-    return _run_module_or_script(
+    rc = _run_module_or_script(
+        script="scripts/run_b3_ignition.py",
         module="fireline.ml.train",
-        script="scripts/run_train.py",
-        fallback_note="Lane B ML training pipeline (fireline.ml.train) not yet implemented.",
+        fallback_note="Lane B ignition training (scripts/run_b3_ignition.py) not yet implemented.",
     )
+    if rc != 0:
+        return rc
+    prop_script = ROOT / "scripts" / "run_b5_propagation.py"
+    if prop_script.exists():
+        return _run([sys.executable, str(prop_script)])
+    return 0
 
 
 def cmd_simulate(_args: argparse.Namespace) -> int:
@@ -105,6 +113,20 @@ def cmd_evaluate(_args: argparse.Namespace) -> int:
     )
 
 
+def cmd_copilot(_args: argparse.Namespace) -> int:
+    return _run_module_or_script(
+        script="scripts/run_b6_copilot.py",
+        fallback_note="Use B Copilot script (scripts/run_b6_copilot.py) not yet implemented.",
+    )
+
+
+def cmd_evidence(_args: argparse.Namespace) -> int:
+    return _run_module_or_script(
+        script="scripts/build_evidence.py",
+        fallback_note="Evidence builder (scripts/build_evidence.py) not yet implemented.",
+    )
+
+
 def cmd_test(args: argparse.Namespace) -> int:
     pytest_args = [sys.executable, "-m", "pytest"]
     if args.extra:
@@ -112,10 +134,11 @@ def cmd_test(args: argparse.Namespace) -> int:
     return _run(pytest_args)
 
 
-def cmd_verify(_args: argparse.Namespace) -> int:
+def cmd_verify(args: argparse.Namespace) -> int:
     return _run_module_or_script(
         script="scripts/verify_submission.py",
-        fallback_note="Lane B verification script (scripts/verify_submission.py) not yet implemented.",
+        extra_args=args.extra,
+        fallback_note="Verification script (scripts/verify_submission.py) not yet implemented.",
     )
 
 
@@ -125,7 +148,7 @@ def cmd_profile(args: argparse.Namespace) -> int:
         module="fireline.data.audit",
         script="scripts/profile_data.py",
         extra_args=["--path", target_path],
-        fallback_note="Lane B data profiler (fireline.data.audit) not yet implemented.",
+        fallback_note="Data profiler (fireline.data.audit) not yet implemented.",
     )
 
 
@@ -135,6 +158,8 @@ def cmd_all(args: argparse.Namespace) -> int:
         ("train", cmd_train),
         ("simulate", cmd_simulate),
         ("evaluate", cmd_evaluate),
+        ("copilot", cmd_copilot),
+        ("evidence", cmd_evidence),
         ("test", cmd_test),
     ]
     for name, fn in steps:
@@ -143,12 +168,6 @@ def cmd_all(args: argparse.Namespace) -> int:
         if rc != 0:
             print(f"[tasks] step '{name}' failed with exit code {rc}", file=sys.stderr)
             return rc
-    evidence_script = ROOT / "scripts" / "build_evidence.py"
-    if evidence_script.exists():
-        print("[tasks] === step: build_evidence ===", flush=True)
-        rc = _run([sys.executable, str(evidence_script)])
-        if rc != 0:
-            return rc
     return 0
 
 
@@ -156,11 +175,14 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="FIRELINE cross-platform task runner")
     sub = parser.add_subparsers(dest="target", required=True)
 
-    for name in ("setup", "data", "train", "simulate", "evaluate", "verify", "all"):
+    for name in ("setup", "data", "train", "simulate", "evaluate", "copilot", "evidence", "all"):
         sub.add_parser(name)
 
     p_test = sub.add_parser("test")
     p_test.add_argument("extra", nargs=argparse.REMAINDER, help="Extra arguments passed to pytest")
+
+    p_ver = sub.add_parser("verify")
+    p_ver.add_argument("extra", nargs=argparse.REMAINDER, help="Extra arguments passed to verify_submission.py")
 
     p_prof = sub.add_parser("profile")
     p_prof.add_argument("--path", default="data/raw/core", help="Directory to profile")
@@ -179,6 +201,8 @@ def main(argv: list[str] | None = None) -> int:
         "train": cmd_train,
         "simulate": cmd_simulate,
         "evaluate": cmd_evaluate,
+        "copilot": cmd_copilot,
+        "evidence": cmd_evidence,
         "test": cmd_test,
         "verify": cmd_verify,
         "profile": cmd_profile,
