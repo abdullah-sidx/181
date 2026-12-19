@@ -252,6 +252,12 @@ def run_ignition_benchmark(
 ) -> dict[str, Any]:
     """Run baseline + main models across `weather_only` and `weather_plus_fwi` feature sets."""
     df = pd.read_parquet(ignition_parquet)
+    def artifact_path(path):
+        try:
+            return path.resolve().relative_to(metrics_json.resolve().parents[1]).as_posix()
+        except ValueError:
+            return path.name
+
     feature_sets: dict[str, list[str]] = {
         "weather_only": WEATHER_FEATURES,
         "weather_plus_fwi": FULL_FEATURES,
@@ -289,7 +295,7 @@ def run_ignition_benchmark(
             config_obj={"feature_sets": feature_sets, "val_blocks": sorted(df.loc[df["split"] == "val", "block_id"].unique().tolist())},
         ),
         "dataset": {
-            "path": ignition_parquet.as_posix(),
+            "path": artifact_path(ignition_parquet),
             "total_rows": int(len(df)),
             "train_rows": int((df["split"] == "train").sum()),
             "val_rows": int((df["split"] == "val").sum()),
@@ -298,7 +304,7 @@ def run_ignition_benchmark(
             "blocking_note": "UCI Algerian Forest Fires lacks per-row lat/lon; blocked by region x month (see docs/LIMITATIONS.md).",
         },
         "experiments": experiments,
-        "calibration_figure": calibration_png.as_posix(),
+        "calibration_figure": artifact_path(calibration_png),
     }
     metrics_json.parent.mkdir(parents=True, exist_ok=True)
     metrics_json.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")

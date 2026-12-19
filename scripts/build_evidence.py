@@ -233,7 +233,7 @@ def render_evidence_markdown() -> str:
         ob = copilot.get("template_sanity_check", {}).get("template_fallback", {})
         lf = copilot.get("live_finetune", {})
         lines.append(
-            f"| Use B: Copilot (B-6) | `offline ready / live {lf.get('status', 'pending')}` "
+            f"| Use B: Copilot (B-6) | `offline ready / fine-tuning {lf.get('status', 'pending')}` "
             f"| `results/adaption_copilot.json` "
             f"| template consistency only, agreement {_fmt_num(ob.get('action_agreement'), 2)}, "
             f"validity {_fmt_num(ob.get('constraint_validity'), 2)}, "
@@ -271,6 +271,11 @@ def render_evidence_markdown() -> str:
     for r in physics["rows"]:
         lines.append(f"| {r['wind_ms']} | {r['reference_lb']:.3f} | {r['mean_axis_ratio']:.3f} | {r['head_m_min']:.2f} |")
     lines.append("")
+    rate = physics["rate_check"]
+    lines.extend([f"The grid permits at most {rate['axis_ceiling_m_min']:.1f} m/min along a cardinal axis. "
+                  f"Anderson's illustrative short-grass case at {rate['wind_mph']} mph and {rate['moisture_pct']}% moisture "
+                  f"reaches {rate['reference_m_min']:.1f} m/min. The engine cannot represent that regime. "
+                  "This illustrates a resolution limit. Fuel conditions differ between cases.", ""])
     dqr = _load("data_quality_report.json")
     if dqr:
         cr = dqr.get("chaos_cleaning_report", {})

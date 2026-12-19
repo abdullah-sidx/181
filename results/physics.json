@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-19T20:55:46.552233+00:00",
-  "git_commit": "c8d869c",
+  "generated_at": "2026-12-19T21:09:21.697622+00:00",
+  "git_commit": "d6c1884",
   "seed_info": {
     "key": "ellipse",
     "members": 32
@@ -33,5 +33,13 @@
       "mean_axis_ratio": 0.9622124976032888,
       "head_m_min": 9.046875
     }
-  ]
+  ],
+  "rate_check": {
+    "source": "Anderson 1982 INT-122, grass group, model 1",
+    "wind_mph": 5,
+    "moisture_pct": 8,
+    "reference_chains_hour": 78,
+    "reference_m_min": 26.15184,
+    "axis_ceiling_m_min": 10.0
+  }
 }

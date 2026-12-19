@@ -10,3 +10,7 @@
 - 02:30 · Mock swap passed mixed weather and terrain conversion, alignment, World serialization, risk and dispatch. Organizer directory still empty.
 - 02:32 · Reviewed spread, allocation, scoring, data and Adaption sources. Recorded the failed shape check. A local action classifier transferred poorly on minority classes. No credit quote available.
 - 02:35 · Fresh held-out comparison and browser checks completed. Quick results isolated. The manifest verifier caught an old sensitivity file while generation was pending and passed after regeneration. Added self-assessment and adversarial ingestion tests.
+- 02:37 · Confirmed AC power. Requested temporary system wakefulness while plugged in until 10:45 IST. No power plan changes.
+- 02:38 · Started an independent local clone rebuild with the installed dependencies and no project key file.
+- 02:42 · Compared every cloned episode with the committed run. All physical outcomes matched. Added a published grass spread rate alongside the grid speed limit and removed local machine paths from the ignition report.
+- 02:44 · Reordered rows and injected false confidence intervals, tail area and censoring into a temporary result. Verification accepted reordering and rejected each altered statistic. Fixed a missing import path for standalone verification. Final mode correctly fails on development data.

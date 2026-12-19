@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
   "data_provenance": "dev",
-  "generated_at": "2026-12-19T18:32:52.069213+00:00",
-  "git_commit": "26f2b3b",
+  "generated_at": "2026-12-19T21:10:27.372710+00:00",
+  "git_commit": "d6c1884",
   "seed_info": {
     "seed": 42,
     "cv": "GroupKFold_by_block_id"
   },
   "config_hash": "28db1e0bcc5c",
   "dataset": {
-    "path": "C:/Users/GUDA/Desktop/181/data/processed/ignition_table.parquet",
+    "path": "data/processed/ignition_table.parquet",
     "total_rows": 244,
     "train_rows": 183,
     "val_rows": 61,
@@ -335,5 +335,5 @@
       }
     }
   },
-  "calibration_figure": "C:/Users/GUDA/Desktop/181/figures/ml_calibration.png"
+  "calibration_figure": "figures/ml_calibration.png"
 }

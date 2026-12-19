@@ -6,6 +6,7 @@ Accessed 20 December 2026. These are method references. No external source code 
 
 - Rothermel, [A mathematical model for predicting fire spread in wildland fuels](https://research.fs.usda.gov/download/treesearch/32533.pdf). Surface spread model and moisture response.
 - Andrews, [The Rothermel surface fire spread model and associated developments](https://research.fs.usda.gov/download/treesearch/55928.pdf). Moisture polynomial and fuel-dependent wind and slope coefficients.
+- Anderson, [Aids to determining fuel models for estimating fire behavior](https://research.fs.usda.gov/download/treesearch/6447.pdf#page=8). Grass group rate table for the grid ceiling check.
 - Anderson, [Predicting wind-driven wild land fire size and shape](https://www.frames.gov/documents/behaveplus/publications/Anderson_1983_INT-RP-305.pdf). Original shape analysis.
 - Finney, [FARSITE, Fire Area Simulator model development and evaluation](https://research.fs.usda.gov/download/treesearch/4617.pdf). Wind and slope, modified ellipse.
 - ELMFIRE, [Mathematical background](https://www.elmfire.io/tech_ref.html). Capped axis ratio and effective midflame wind units.
@@ -29,3 +30,4 @@ Accessed 20 December 2026. These are method references. No external source code 
 - [MCP tool and estimate support](https://docs.adaptionlabs.ai/tools/mcp/) and [adaptive dataset estimates](https://docs.adaptionlabs.ai/api/python/resources/datasets/methods/adapt).
 - [Dataset evaluation results](https://docs.adaptionlabs.ai/api/resources/datasets/methods/get_evaluation) and [custom rubric evaluation](https://docs.adaptionlabs.ai/api/resources/datasets/subresources/custom_evals/methods/create).
 - [Synthetic Data Generation Without Seed Data](https://adaptionlabs.ai/blog/measuring-dataset-generation-abilities-with-zero-seed-data) and [Invent a Dataset](https://adaptionlabs.ai/invent-a-dataset).
+- Adaption [documentation index](https://docs.adaptionlabs.ai/llms.txt), [app walkthrough](https://docs.adaptionlabs.ai/runbooks/autoscientist-app-walkthrough/) and [training example](https://docs.adaptionlabs.ai/runbooks/train-with-autoscientist/).

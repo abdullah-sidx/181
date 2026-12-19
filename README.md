@@ -129,7 +129,7 @@ This coarse terrain-only experiment uses assumed weather and fuels. Cumulative i
 |---|---|---|---|
 | Smoke test (B-1) | `succeeded` | `7d60d803-e6b5-4b18-931b-8a5617e91551` | score 7.0 -> 8.4 (+20.0%, grade B->B) |
 | Use A: Ignition (B-4) | `succeeded` | `a39c8d75-5914-4deb-a669-685e1a768246` | est. 2.0 credits. Text quality 6.0 to 8.6 |
-| Use B: Copilot (B-6) | `offline ready / live not_launched` | `results/adaption_copilot.json` | template consistency only, agreement 1.00, validity 1.00, grounding 1.00 |
+| Use B: Copilot (B-6) | `offline ready / fine-tuning not_launched` | `results/adaption_copilot.json` | template consistency only, agreement 1.00, validity 1.00, grounding 1.00 |
 
 Offline simulation topic retrieval on 15 author-written queries scored 93.3% with original prompts and 86.7% after adding Adaption rewrites. Synthetic invent job status is `running`.
 
@@ -150,6 +150,8 @@ The shape test uses a uniform fuel bed. Footprints are much rounder than the mod
 | 2 | 1.505 | 1.011 | 7.75 |
 | 4 | 2.463 | 0.983 | 8.41 |
 | 6 | 4.149 | 0.962 | 9.05 |
+
+The grid permits at most 10.0 m/min along a cardinal axis. Anderson's illustrative short-grass case at 5 mph and 8% moisture reaches 26.2 m/min. The engine cannot represent that regime. This illustrates a resolution limit. Fuel conditions differ between cases.
 
 ### Data Quality & Chaos-Cleaning Report
 

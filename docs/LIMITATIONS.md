@@ -15,7 +15,7 @@ Per `docs/team/COORDINATION.md` §5 and `docs/team/ADDENDUM_DATA_PHASES.md`, not
 - **No per-row GPS coordinates:** The dataset provides region names and calendar dates, not cell-level `(lat, lon)`. Spatial-block CV in `B-3` must therefore block by `region × time-block` rather than geographic grid cells — this limitation will be stated again in `results/ml_metrics.json`.
 - **Small sample size:** Only ~244 rows total; variance on held-out metrics (ROC-AUC, PR-AUC, Brier) is non-trivial.
 - **Line 171 merged token repair:** Raw CSV line 171 has a missing comma (`14.6 9` merging `DC` and `ISI`). Our parser explicitly repairs this single-space numeric pair and logs it in `results/data_quality_report.json`.
-- **FWI near-proxy effect:** Canadian Fire Weather Index columns (`FFMC`, `DMC`, `DC`, `ISI`, `BUI`, `FWI`) yield near-ceiling AUC (`~0.98`) because they encode cumulative drying closely tied to fire days. We therefore report `weather_only` (forecast-deployable) and `weather_plus_fwi` separately in `results/ml_metrics.json`.
+- The Canadian Fire Weather Index columns encode cumulative drying closely tied to fire days. See the separate weather-only and index-assisted validation scores in [the model report](../results/ml_metrics.json). Neither classification experiment establishes prospective deployment accuracy.
 
 ## 3. Data Cleaning & Unit Inference Heuristics
 - **Missing-value imputation:** Numeric missing values and impossible outliers are replaced with the **in-bounds column median** — simple, deterministic, and outlier-robust, but ignores temporal autocorrelation and conditional relationships.
@@ -30,6 +30,10 @@ Per `docs/team/COORDINATION.md` §5 and `docs/team/ADDENDUM_DATA_PHASES.md`, not
 ## 5. Adaption AI Constraints (`adaption==0.21.0`)
 - `datasets.adapt()` expects text-structured `column_mapping` (`prompt`/`completion`/`chat`/`context`), not raw tabular CSV features. Use A (`B-4`) therefore uses a documented structured-text rendering.
 - Completed smoke rewrites support a small offline retrieval diagnostic. Training costs remain unquoted. See [results audit](RESULTS_AUDIT.md).
+
+## Simulation scope
+
 - Development weather scenarios affect spread via humidity and wind. Temperature is recorded but has no independent effect on the spread kernel.
 - Cell movement is geometrically bounded. Roads, safe access routes, evacuation and real crew tactics are outside this simulation.
-The independent observation test uses assumed fuel, humidity and calm wind from configs/transfer.yaml. See docs/OBSERVATIONS.md. The shape diagnostic shows substantial wind-axis mismatch. The initial overnight strength sweep varies direct knockdown only.
+- The [independent observation test](OBSERVATIONS.md) uses assumed fuel, humidity and calm wind from configs/transfer.yaml. The shape diagnostic shows substantial wind-axis mismatch. A single synchronous update cannot represent fires that travel several grid columns in a time step. See [the spread-rate comparison](../results/physics.json).
+- The archived strength sweep at checkpoint-before-moisture varied direct knockdown only. The current sweep also varies wetting. Crews can still build mechanical firebreaks.

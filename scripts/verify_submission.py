@@ -21,6 +21,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+if __name__ == "__main__":
+    sys.path.insert(0, str(ROOT / "src"))
 RESULTS = ROOT / "results"
 
 REQUIRED_META_KEYS = {
@@ -55,7 +57,7 @@ SECRET_PATTERNS = [
 
 def _check_results_metadata(errors: list[str]) -> bool:
     core_dir = ROOT / "data" / "raw" / "core"
-    core_files = [p for p in core_dir.iterdir() if p.name != ".gitkeep"] if core_dir.exists() else []
+    core_files = [p for p in core_dir.rglob("*") if p.is_file() and p.name != ".gitkeep" and p.stat().st_size]
     has_core_data = len(core_files) > 0
 
     ok = True
@@ -81,6 +83,8 @@ def _check_results_metadata(errors: list[str]) -> bool:
 
 
 def _check_paired_runs(errors: list[str], final: bool) -> None:
+    from fireline.evaluation.stats import bootstrap_ci
+
     path = RESULTS / "comparison.json"
     if not path.exists():
         return
@@ -93,7 +97,8 @@ def _check_paired_runs(errors: list[str], final: bool) -> None:
         errors.append("Duplicate or reused tuning seeds")
     for file in ("ablations.json", "sensitivity.json"):
         other = json.loads((RESULTS / file).read_text(encoding="utf8"))
-        if other["config_hash"] != comp["config_hash"] or not set(other["seed_info"]["seeds"]).issubset(seeds):
+        if (other["config_hash"] != comp["config_hash"] or other["data_provenance"] != comp["data_provenance"]
+                or not set(other["seed_info"]["seeds"]).issubset(seeds)):
             errors.append("Mismatched comparison settings in " + file)
     for scenario, block in comp["scenarios"].items():
         for name, summary in block["policies"].items():
@@ -101,10 +106,29 @@ def _check_paired_runs(errors: list[str], final: bool) -> None:
             if sorted(r["seed"] for r in rows) != sorted(seeds) or not rows:
                 errors.append(f"Unpaired seeds in {scenario}/{name}")
                 continue
-            for metric in ("burned_area_ha", "water_used", "firebreak_cells", "containment_time_min", "travel_m"):
+            if any(r["scenario"] != scenario or r["data_provenance"] != comp["data_provenance"] for r in rows):
+                errors.append(f"Cross-scenario or provenance mismatch in {scenario}/{name}")
+            tail = sorted((r["burned_area_ha"] for r in rows), reverse=True)[:(len(rows)+9)//10]
+            if abs(sum(tail)/len(tail) - summary["worst_decile_mean_ha"]) > .001:
+                errors.append(f"Tail risk mismatch in {scenario}/{name}")
+            if abs(sum(r["censored"] for r in rows)/len(rows)-summary["censored_fraction"]) > .0001:
+                errors.append(f"Censoring mismatch in {scenario}/{name}")
+            for metric in ("burned_area_ha", "water_used", "firebreak_cells", "containment_time_min",
+                           "travel_m", "resource_use", "assets_protected_ratio"):
                 mean = sum(r[metric] for r in rows) / len(rows)
                 if abs(mean - summary[metric]["mean"]) > 0.006:
                     errors.append(f"Inconsistent {metric} in {scenario}/{name}")
+        # Join by seed even if the serialized episode rows have been reordered.
+        area = {(r["policy"], r["seed"]): r["burned_area_ha"] for r in block["episodes"]}
+        for label, policy in (("B1", "B1_greedy_nearest"), ("B2", "B2_static_risk")):
+            reported = block["paired_tests"].get("optimised_vs_" + label, {}).get("burned_area_ha", {})
+            if any((p, s) not in area for s in seeds for p in ("optimised_rh", policy)):
+                errors.append(f"Missing comparison records in {scenario}/{label}")
+                continue
+            expected = bootstrap_ci([area["optimised_rh", s] - area[policy, s] for s in seeds])
+            if (reported.get("mean_diff") != round(expected["mean"], 4)
+                    or reported.get("ci95_diff") != [round(expected[k], 4) for k in ("ci_low", "ci_high")]):
+                errors.append(f"Paired area estimate mismatch in {scenario}/{label}")
     for log in (RESULTS / "decision_logs").glob("*.jsonl"):
         for line in log.read_text(encoding="utf8").splitlines():
             record = json.loads(line)

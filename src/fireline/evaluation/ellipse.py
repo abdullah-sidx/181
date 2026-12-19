@@ -1,4 +1,4 @@
-﻿"""Literature diagnostic, separate from the operational spread law."""
+"""Literature diagnostic, separate from the operational spread law."""
 import json
 import math
 from pathlib import Path
@@ -41,6 +41,14 @@ def main():
             rates.append((c.max() - 32) * world.cell_size_m / (steps * world.step_min))
         report["rows"].append(dict(wind_ms=wind, reference_lb=reference_ratio(wind),
                                    mean_axis_ratio=float(np.mean(widths)), head_m_min=float(np.mean(rates))))
+    # Anderson INT-122, grass model 1 table. A scale comparison only.
+    # A synchronous Moore update advances at most one column per interval.
+    report["rate_check"] = {
+        "source": "Anderson 1982 INT-122, grass group, model 1",
+        "wind_mph": 5, "moisture_pct": 8, "reference_chains_hour": 78,
+        "reference_m_min": 78 * 20.1168 / 60,
+        "axis_ceiling_m_min": world.cell_size_m / world.step_min,
+    }
     print(report["rows"])
     (ROOT / "results/physics.json").write_text(json.dumps(report, indent=2), encoding="utf8")
 
