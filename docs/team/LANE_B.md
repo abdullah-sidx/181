@@ -58,9 +58,9 @@ Model use: strongest reasoning model for B-2 (alignment logic), B-3 and B-5; fas
 - Commit: `feat(adaption): ignition data optimisation with leakage-safe raw-vs-adapted comparison`
 
 ### B-5 Propagation and vulnerability validation (6:15-7:15; needs the A-2 engine from S2)
-- [ ] `ml/propagation.py`: ensemble burn-probability maps via `burn_probability_map()`; vulnerability = P(burn) x asset value
-- [ ] Validate footprints at +1h, +3h, +6h (IoU, F1, Brier on the burn probability) against held-out simulation truth. State plainly that truth is simulated, not observed
-- [ ] Output `results/ml_propagation.json`, `figures/burn_probability_maps.png`
+- [x] `ml/propagation.py`: ensemble burn-probability maps via `burn_probability_map()`; vulnerability = P(burn) x asset value
+- [x] Validate footprints at +1h, +3h, +6h (IoU, F1, Brier on the burn probability) against held-out simulation truth. State plainly that truth is simulated, not observed *(caveat recorded in JSON, figure title, and docstring)*
+- [x] Output `results/ml_propagation.json`, `figures/burn_probability_maps.png`
 - Commit: `feat(ml): ensemble burn-probability and vulnerability maps with footprint validation`
 
 ### B-6 Adaption Use B: synthetic data and fine-tuned Incident Commander Copilot (7:15-10:00)

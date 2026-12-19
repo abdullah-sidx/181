@@ -51,7 +51,15 @@
       "multimodalPricingApplied": false
     },
     "status_response": {
-      "status": "submitted_async"
+      "dataset_id": "a39c8d75-5914-4deb-a669-685e1a768246",
+      "status": "running",
+      "row_count": 183,
+      "progress": {
+        "percent": 0,
+        "processed_rows": 0,
+        "total_rows": 183
+      },
+      "error_data": null
     },
     "evaluation_response": {}
   },
