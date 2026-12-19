@@ -2,7 +2,7 @@
 
 **Branch:** `main` (work directly on `main`; pull --rebase before every push)
 **Owner:** Person A (Simulation, Agents, Planner, Evaluation, Visualization)
-**Last Updated:** 2026-12-19 (A-0 through A-7 complete on `world_dev.npz`; A-8 partial pending Lane B & git push)
+**Last Updated:** 2026-12-19 (All Lane A tasks A-0 through A-7 + stretch viewer pushed to `origin/main`; only joint A-8 remains waiting on Lane B's B-7)
 
 ## Done
 - [x] **A-0** Joint scaffold (`pyproject.toml`, `requirements-a.txt`, `requirements-b.txt`, `requirements.txt`, `Makefile`, `scripts/tasks.py`, `src/fireline/**/__init__.py`, `tests/test_sim_scaffold.py`).
@@ -11,9 +11,9 @@
 - [x] **A-3** Generic agents (`src/fireline/agents/{units,policies,runner}.py`), `configs/units.yaml` (3 generic placeholder types flagged `assumption: true`; zero hardcoded unit types), baselines `B0_no_intervention` and `B1_greedy_nearest`, `tests/test_agents.py`.
 - [x] **A-4** Receding-horizon planner (`src/fireline/planner/{threat,assign,policy,sweep}.py`), `tests/test_planner.py`, decision logs in `results/decision_logs/`.
 - [x] **A-5** Paired evaluation harness (`configs/scenarios.yaml`, `src/fireline/evaluation/{stats,run_eval}.py`), 30 paired CRN seeds × 4 scenarios + ablations + sensitivity study (unit count, speed, water capacity).
-- [x] **A-6** Side-by-side visual evidence (`src/fireline/viz/export_gif.py` -> `figures/b1_vs_optimised_strip.png`, `figures/b1_vs_optimised.gif`) and `figures/CAPTIONS.md`.
-- [x] **A-7** Integrated Lane B's `data/processed/world_dev.npz`: fixed `rel_humidity` percent→fraction normalization & nested `grid` metadata in `contracts.py`; added `fuel_type: 4` in `configs/sim.yaml`; logged cross-lane requests in `docs/team/REQUESTS.md`; added edge-case & `world_dev` integration tests (`tests/test_eval_edge_cases.py`, 37/37 Lane A + adaption tests passing). Full evaluation runtime on `world_dev.npz`: **393.8 s (~6.6 min)** (under 15 min budget).
-- [x] **A-8 (Lane A side)** Verified `CLAUDE.md == AGENTS.md` (SHA-256 match).
+- [x] **A-6** Side-by-side visual evidence (`src/fireline/viz/export_gif.py` -> `figures/b1_vs_optimised_strip.png`, `figures/b1_vs_optimised.gif`), `figures/CAPTIONS.md`, and optional cached-results Streamlit viewer (`src/fireline/viz/app.py`, `tests/test_eval_viz_app.py`).
+- [x] **A-7** Integrated Lane B's `data/processed/world_dev.npz`: fixed `rel_humidity` percent→fraction normalization & nested `grid` metadata in `contracts.py`; added `fuel_type: 4` in `configs/sim.yaml`; logged cross-lane requests in `docs/team/REQUESTS.md`; added edge-case & `world_dev` integration tests (`tests/test_eval_edge_cases.py`, 38/38 Lane A + adaption tests passing). Full evaluation runtime on `world_dev.npz`: **393.8 s (~6.6 min)** (under 15 min budget).
+- [x] **A-8 (Lane A side)** Verified `CLAUDE.md == AGENTS.md` (SHA-256 match). All Lane A commits pushed live to `origin/main` (base `1107dd0`), unblocking Lane B's **B-5** and **B-6**.
 
 ## Measured Results on `data/processed/world_dev.npz` (`data_provenance: "dev"`, `n=30` paired seeds)
 Exact values generated into `results/comparison.json`, `results/ablations.json`, `results/sensitivity.json`:
@@ -30,6 +30,6 @@ Exact values generated into `results/comparison.json`, `results/ablations.json`,
 4. **Cross-lane integration:** `world_dev.npz` stores `rel_humidity` in percent `[0, 100]` (declared in `world_dev.meta.json`), converted explicitly in `contracts.py`. See `docs/team/REQUESTS.md`.
 
 ## Blockers / Pending Actions
-- **Git push still blocked (403):** `remote: Permission to abdullah-sidx/181.git denied to mohammedayaad89-oss.` Local `git config user.name/email` unset (commits use repo-local placeholder `FIRELINE Lane A <lane-a@fireline.local>`).
+- **Push resolved:** All Lane A commits are pushed live to `origin/main` (unblocking Lane B's **B-5** and **B-6**). Local `git config user.name/email` remain unset (commits use repo-local placeholder `FIRELINE Lane A <lane-a@fireline.local>`).
 - **Waiting on Lane B for A-8 finish:** `scripts/build_evidence.py`, `scripts/verify_submission.py`, `README.md`, and joint fresh-clone test.
-- **Note:** `scripts/tasks.py test` runs `pytest` across all tests; `test_data_pipeline.py` and `test_chaos_cleaning.py` require Lane B's dependencies in `requirements-b.txt` (`pandas`, `pyarrow`, etc.).
+- **Note:** `scripts/tasks.py test` runs `pytest` across all tests; `test_data_pipeline.py`, `test_chaos_cleaning.py`, `test_ml_leakage.py`, and `test_adaption_leakage.py` require Lane B's dependencies in `requirements-b.txt`.

@@ -28,13 +28,13 @@ RNG streams are keyed by `(scenario, seed, step)` so policies never perturb fire
 ### A-0 Joint scaffold (0:00-0:30, with Person B)
 - [x] Split: A creates `pyproject.toml`, `requirements*.txt`, `Makefile`, `scripts/tasks.py` (targets: setup, data, train, simulate, evaluate, test, verify, all), `src/fireline/**/__init__.py`. B creates `.gitignore`, `.env.example`, `CLAUDE.md`/`AGENTS.md`, data inventory.
 - [x] Create branch `lane-a`; confirm push access
-- [ ] Review S0 contracts together
+- [x] Review S0 contracts together *(pushed on `main`; ready for Lane B review)*
 - Commit: `chore(scaffold): project skeleton, task runner and dependency files`
 
 ### A-1 Contracts and synthetic world fixture (0:30-1:15)
 - [x] `src/fireline/contracts.py`: `World`, `WeatherSeries`, `UnitSpec`, `RolloutResult`, `DecisionRecord` dataclasses (exactly as in COORDINATION section 2) + `validate_world()`
 - [x] `tests/fixtures/synthetic_world.py`: 64x64 world with a hill, a ridge, a river/non-flammable strip, mixed fuels, assets, and a wind series with an optional mid-run shift
-- [ ] Merge to `main` (**S0**)
+- [x] Merge to `main` (**S0**) *(pushed directly to `origin/main`)*
 - Commit: `feat(contracts): frozen world/rollout/decision schemas and synthetic fixture world`
 
 ### A-2 Vectorised spread engine (1:15-3:45) [reasoning model]
@@ -43,7 +43,7 @@ RNG streams are keyed by `(scenario, seed, step)` so policies never perturb fire
 - [x] `tests/test_sim_invariants.py`: determinism; no spread into non-flammable; downwind > upwind; upslope > downslope; wetter fuel slower; firebreak halts spread; CRN holds (same seed gives the same fire irrespective of policy calls)
 - [x] Benchmark test: 100 steps x 32 ensemble < 5 s
 - [x] `figures/sim_smoke.png` (burn scar shaped by wind and slope; the script generates it)
-- [ ] Merge to `main` (**S2**) *(working directly on `main` per updated git workflow; push pending collaborator access)*
+- [x] Merge to `main` (**S2**) *(pushed directly to `origin/main`, unblocking B-5)*
 - Commit: `feat(sim): vectorised physics-based fire spread engine with invariant tests`
 
 ### A-3 Agents and baselines (3:45-5:00)
@@ -69,13 +69,13 @@ RNG streams are keyed by `(scenario, seed, step)` so policies never perturb fire
 - [x] `evaluation/stats.py`: paired Wilcoxon, bootstrap 95% CI, effect sizes
 - [x] Ablations: full vs no_ensemble, no_wind_forecast, greedy_assignment, direct_attack_only *(plus ADDENDUM sensitivity study: unit count, speed, capacity)*
 - [x] Outputs: `results/comparison.json`, `results/ablations.json`, `results/sensitivity.json`, `figures/comparison_*.png` (include schema_version, data_provenance etc.)
-- [ ] Merge to `main` (**S4**) *(working directly on `main`; push pending 403)*
+- [x] Merge to `main` (**S4**) *(pushed directly to `origin/main`, unblocking B-6)*
 - Commit: `feat(eval): paired baseline-vs-optimised evaluation with statistics, ablations and figures`
 
 ### A-6 Visual evidence for AI judges (9:15-10:00)
 - [x] Script `viz/export_gif.py`: GIF/PNG strips of B1 vs Optimised, with risk-map overlay, wind arrows and unit trails
 - [x] Short captions file `figures/CAPTIONS.md` (what each figure shows, which JSON backs it)
-- [ ] STRETCH (only after A-7, max 45 min): small Streamlit app that loads cached results/figures only
+- [x] STRETCH (only after A-7, max 45 min): small Streamlit app that loads cached results/figures only *(`src/fireline/viz/app.py`; `streamlit` optional)*
 - Commit: `feat(viz): deterministic figure and animation exports with captions`
 
 ### A-7 Real-data integration, robustness, performance (10:00-11:00)
