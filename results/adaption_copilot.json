@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-19T18:13:09.195186+00:00",
+  "git_commit": "9966df5",
+  "seed_info": {
+    "split_rule": "val_seeds=[2]",
+    "train_rows": 204,
+    "val_rows": 93
+  },
+  "config_hash": "674411457c285654",
+  "data_provenance": "dev",
+  "input_logs_count": 297,
+  "train_jsonl": "docs/adaption/use_b_copilot_train.jsonl",
+  "val_jsonl": "docs/adaption/use_b_copilot_val.jsonl",
+  "rare_case_events_detected": 148,
+  "rare_case_sample": [
+    {
+      "tag": "wind_shift_ahead",
+      "scenario": "second_spot_fire",
+      "seed": 0,
+      "step": 15
+    },
+    {
+      "tag": "wind_shift_ahead",
+      "scenario": "second_spot_fire",
+      "seed": 0,
+      "step": 16
+    },
+    {
+      "tag": "wind_shift_ahead",
+      "scenario": "second_spot_fire",
+      "seed": 0,
+      "step": 17
+    },
+    {
+      "tag": "wind_shift_ahead",
+      "scenario": "second_spot_fire",
+      "seed": 0,
+      "step": 18
+    },
+    {
+      "tag": "wind_shift_ahead",
+      "scenario": "second_spot_fire",
+      "seed": 0,
+      "step": 19
+    },
+    {
+      "tag": "low_water",
+      "scenario": "second_spot_fire",
+      "seed": 0,
+      "step": 28
+    },
+    {
+      "tag": "low_water",
+      "scenario": "second_spot_fire",
+      "seed": 0,
+      "step": 29
+    },
+    {
+      "tag": "low_water",
+      "scenario": "second_spot_fire",
+      "seed": 0,
+      "step": 30
+    },
+    {
+      "tag": "low_water",
+      "scenario": "second_spot_fire",
+      "seed": 0,
+      "step": 31
+    },
+    {
+      "tag": "low_water",
+      "scenario": "second_spot_fire",
+      "seed": 0,
+      "step": 32
+    }
+  ],
+  "offline_benchmark": {
+    "n_records": 93,
+    "template_fallback": {
+      "action_agreement": 1.0,
+      "constraint_validity": 1.0,
+      "grounding_score": 1.0
+    },
+    "naive_hold_baseline": {
+      "action_agreement": 0.2624,
+      "constraint_validity": 1.0,
+      "grounding_score": 0.0
+    },
+    "note": "Template fallback deterministically formats planner outputs (1.0 agreement by construction); live fine-tuned LLM vs base-model benchmark requires ADAPTION_API_KEY."
+  },
+  "live_finetune": {
+    "status": "pending_api_key",
+    "dataset_id": null,
+    "run_id": null,
+    "credits_used": null,
+    "caveat": "No local .env / ADAPTION_API_KEY present in this environment. Live AutoScientist/invent run for Use B must be executed using Person A's key after setting ADAPTION_API_KEY in local .env."
+  },
+  "sample_briefings_path": "results/copilot_briefings.md"
+}

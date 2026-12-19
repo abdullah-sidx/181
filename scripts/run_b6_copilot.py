@@ -1,0 +1,100 @@
+"""Build Use B Copilot dataset, sample briefings, and honest offline benchmark (B-6).
+
+Usage:
+    python scripts/run_b6_copilot.py
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from fireline.adaption.copilot import (
+    build_rare_case_templates,
+    evaluate_fallback_on_holdout,
+    load_decision_logs,
+    record_to_sft_pair,
+    split_by_scenario_seed,
+)
+from fireline.adaption.fallback import generate_fallback_briefing
+from fireline.contracts import build_results_metadata
+
+ROOT = Path(__file__).resolve().parents[1]
+LOG_DIR = ROOT / "results" / "decision_logs"
+OUT_ADAPTION_DIR = ROOT / "docs" / "adaption"
+RESULTS_DIR = ROOT / "results"
+
+
+def _write_jsonl(rows: list[dict], path: Path) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(json.dumps(r) for r in rows) + ("\n" if rows else ""), encoding="utf-8")
+
+
+def main() -> int:
+    records = load_decision_logs(LOG_DIR)
+    train_recs, val_recs = split_by_scenario_seed(records, val_seeds=(2,))
+
+    train_sft = [record_to_sft_pair(r) for r in train_recs]
+    val_sft = [record_to_sft_pair(r) for r in val_recs]
+
+    _write_jsonl(train_sft, OUT_ADAPTION_DIR / "use_b_copilot_train.jsonl")
+    _write_jsonl(val_sft, OUT_ADAPTION_DIR / "use_b_copilot_val.jsonl")
+
+    rare_cases = build_rare_case_templates(records)
+    bench = evaluate_fallback_on_holdout(val_recs)
+
+    # Generate committed sample briefings from real held-out decision log records
+    sample_recs = []
+    seen_sc: set[str] = set()
+    for r in val_recs:
+        sc = str(r.get("scenario", ""))
+        if sc not in seen_sc and int(r.get("step", 0)) >= 2:
+            sample_recs.append(r)
+            seen_sc.add(sc)
+    if not sample_recs:
+        sample_recs = val_recs[:3]
+    briefing_lines = [
+        "# Incident Commander Copilot — Sample Offline Briefings",
+        "",
+        "> **Mode:** Deterministic template fallback (`src/fireline/adaption/fallback.py`). "
+        "Provenance: `dev`. All facts are extracted verbatim from `results/decision_logs/*.jsonl`.",
+        "",
+    ]
+    for r in sample_recs[:6]:
+        briefing_lines.append(generate_fallback_briefing(r))
+        briefing_lines.append("")
+    (RESULTS_DIR / "copilot_briefings.md").write_text("\n".join(briefing_lines), encoding="utf-8")
+
+    payload = {
+        **build_results_metadata(
+            data_provenance="dev",
+            seed_info={"split_rule": "val_seeds=[2]", "train_rows": len(train_sft), "val_rows": len(val_sft)},
+            config_paths=[ROOT / "configs" / "adaption.yaml", ROOT / "configs" / "scenarios.yaml"],
+        ),
+        "input_logs_count": len(records),
+        "train_jsonl": "docs/adaption/use_b_copilot_train.jsonl",
+        "val_jsonl": "docs/adaption/use_b_copilot_val.jsonl",
+        "rare_case_events_detected": len(rare_cases),
+        "rare_case_sample": rare_cases[:10],
+        "offline_benchmark": bench,
+        "live_finetune": {
+            "status": "pending_api_key",
+            "dataset_id": None,
+            "run_id": None,
+            "credits_used": None,
+            "caveat": (
+                "No local .env / ADAPTION_API_KEY present in this environment. "
+                "Live AutoScientist/invent run for Use B must be executed using Person A's key "
+                "after setting ADAPTION_API_KEY in local .env."
+            ),
+        },
+        "sample_briefings_path": "results/copilot_briefings.md",
+    }
+    (RESULTS_DIR / "adaption_copilot.json").write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    print(f"[b6] converted {len(records)} records (train={len(train_sft)}, val={len(val_sft)})")
+    print(f"[b6] offline benchmark: {bench['template_fallback']}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
