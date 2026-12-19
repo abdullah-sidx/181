@@ -54,6 +54,8 @@ class EpisodeResult:
     assets_protected_ratio: float
     assets_burned_value: float
     timeline_burning: list[int]
+    water_used: float = 0.0
+    firebreak_cells: int = 0
     unit_trails: dict[str, list[list[int]]] = field(default_factory=dict)
     decision_records: list[DecisionRecord] = field(default_factory=list)
     final_state: SimState | None = None
@@ -67,6 +69,8 @@ class EpisodeResult:
             "burned_area_ha": round(float(self.burned_area_ha), 3),
             "containment_time_min": round(float(self.containment_time_min), 2),
             "censored": bool(self.censored),
+            "water_used": self.water_used,
+            "firebreak_cells": self.firebreak_cells,
             "resource_use": round(float(self.resource_use), 3),
             "suppression_actions": int(self.suppression_actions),
             "travel_m": round(float(self.travel_m), 2),
@@ -369,6 +373,8 @@ def run_episode(
         burned_area_ha=burned_area_ha,
         containment_time_min=containment_time_min,
         censored=censored,
+        water_used=float(sum(u.water_used for u in fleet)),
+        firebreak_cells=int(sum(u.firebreaks_built for u in fleet)),
         resource_use=resource_use,
         suppression_actions=suppression_actions,
         travel_m=travel_m,

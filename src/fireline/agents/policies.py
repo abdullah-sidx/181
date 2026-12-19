@@ -64,6 +64,7 @@ class GreedyNearestPolicy:
     """B1: Each available unit targets the nearest active burning cell."""
 
     name = "B1_greedy_nearest"
+    static_priority = False
 
     def plan_actions(
         self,
@@ -102,7 +103,12 @@ class GreedyNearestPolicy:
                 continue
 
             dists = np.hypot(burning_rc[:, 0] - u.rc[0], burning_rc[:, 1] - u.rc[1])
-            order = np.argsort(dists)
+            priorities = 1.0 / (1.0 + dists)
+            if self.static_priority:
+                rows, cols = burning_rc.T
+                for raster in (world.asset_value, world.fuel_load):
+                    priorities *= 1 + raster[rows, cols] / max(float(raster.max()), 1e-9)
+            order = np.argsort(-priorities)
             chosen_idx = int(order[0])
             for idx in order:
                 cand = (int(burning_rc[idx, 0]), int(burning_rc[idx, 1]))
@@ -112,7 +118,7 @@ class GreedyNearestPolicy:
             tr, tc = int(burning_rc[chosen_idx, 0]), int(burning_rc[chosen_idx, 1])
             claimed.add((tr, tc))
             dist = float(dists[chosen_idx])
-            score = 1.0 / (1.0 + dist)
+            score = float(priorities[chosen_idx])
 
             # Action type strictly gated by unit capability & remaining water
             act = "suppress" if u.water_left >= 1.0 else "firebreak"
@@ -123,7 +129,7 @@ class GreedyNearestPolicy:
                     action=act,
                     target_rc=(tr, tc),
                     score=score,
-                    reason_code=reason,
+                    reason_code="STATIC_RISK" if self.static_priority else reason,
                 )
             )
 
@@ -132,3 +138,10 @@ class GreedyNearestPolicy:
             for i in range(min(5, len(burning_rc)))
         ]
         return actions, {"top_threat_cells": top_threat}
+
+
+class StaticRiskPolicy(GreedyNearestPolicy):
+    """Rank active cells by distance-discounted fuel and asset value without forecasts."""
+
+    name = "B2_static_risk"
+    static_priority = True

@@ -6,6 +6,7 @@ import math
 from typing import Any, Sequence
 
 import numpy as np
+from scipy.stats import rankdata
 from scipy.stats import wilcoxon
 
 
@@ -78,7 +79,7 @@ def paired_wilcoxon(
         # Paired rank-biserial correlation: r = (W+ - W-) / (n*(n+1)/2)
         total_rank_sum = n_nonzero * (n_nonzero + 1) / 2.0
         # Compute W+ directly
-        abs_ranks = np.argsort(np.argsort(np.abs(nonzero))) + 1.0
+        abs_ranks = rankdata(np.abs(nonzero))
         w_plus = float(abs_ranks[nonzero > 0].sum())
         w_minus = total_rank_sum - w_plus
         rank_biserial = (w_plus - w_minus) / total_rank_sum

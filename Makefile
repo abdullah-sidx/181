@@ -1,6 +1,6 @@
 PYTHON ?= python
 
-.PHONY: setup data train simulate evaluate test verify all profile
+.PHONY: setup data train simulate evaluate test verify all profile copilot evidence quick
 
 setup:
 	$(PYTHON) scripts/tasks.py setup
@@ -13,6 +13,12 @@ train:
 
 simulate:
 	$(PYTHON) scripts/tasks.py simulate
+
+quick:
+	$(PYTHON) scripts/tasks.py evaluate --quick
+
+copilot evidence:
+	$(PYTHON) scripts/tasks.py $@
 
 evaluate:
 	$(PYTHON) scripts/tasks.py evaluate

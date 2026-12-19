@@ -26,12 +26,14 @@ class RecedingHorizonPolicy:
         use_wind_forecast: bool = True,
         use_hungarian: bool = True,
         allow_preemptive: bool = True,
+        discount_delay: bool = True,
         travel_cost_weight: float = 0.45,
         hysteresis_bonus: float = 0.65,
         asset_weight: float = 4.0,
         preempt_min_prob: float = 0.25,
     ) -> None:
         self.name = name
+        self.discount_delay = discount_delay
         self.horizon_steps = int(horizon_steps)
         self.ensemble_k = int(ensemble_k)
         self.use_ensemble = bool(use_ensemble)
@@ -99,6 +101,7 @@ class RecedingHorizonPolicy:
         actions = assign_units(
             units,
             candidates,
+            discount_delay=self.discount_delay,
             use_hungarian=self.use_hungarian,
             travel_cost_weight=self.travel_cost_weight,
             hysteresis_bonus=self.hysteresis_bonus,

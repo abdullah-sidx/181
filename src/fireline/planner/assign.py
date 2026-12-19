@@ -19,6 +19,7 @@ def build_score_matrix(
     units: list[UnitState],
     candidates: list[CandidateTarget],
     *,
+    discount_delay: bool = True,
     travel_cost_weight: float = 0.45,
     hysteresis_bonus: float = 0.65,
     hysteresis_radius_cells: float = 2.5,
@@ -60,7 +61,11 @@ def build_score_matrix(
                 if prev_d <= hysteresis_radius_cells:
                     bonus = hysteresis_bonus
 
-            scores[i, j] = cand.score * cap_mult - travel_cost + bonus
+            # A hot perimeter cell may burn out before a distant unit arrives.
+            # Prefer immediate local coverage, even on a less valuable front.
+            reach = max(1.0, float(u.spec.suppression_radius_cells))
+            delay = max(0.0, (dist - reach) / spd - 1.0) if discount_delay else 0.0
+            scores[i, j] = cand.score * cap_mult / (1.0 + delay) - travel_cost + bonus
     return scores
 
 
@@ -84,6 +89,7 @@ def assign_units(
     candidates: list[CandidateTarget],
     *,
     use_hungarian: bool = True,
+    discount_delay: bool = True,
     travel_cost_weight: float = 0.45,
     hysteresis_bonus: float = 0.65,
 ) -> list[UnitAction]:
@@ -113,6 +119,7 @@ def assign_units(
     score_mat = build_score_matrix(
         avail_units,
         candidates,
+        discount_delay=discount_delay,
         travel_cost_weight=travel_cost_weight,
         hysteresis_bonus=hysteresis_bonus,
     )

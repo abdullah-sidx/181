@@ -14,6 +14,9 @@ Outputs:
 
 from __future__ import annotations
 
+import argparse
+import os
+from concurrent.futures import ProcessPoolExecutor
 import json
 import time
 from dataclasses import replace
@@ -27,7 +30,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import yaml
 
-from fireline.agents.policies import GreedyNearestPolicy, NoInterventionPolicy
+from fireline.agents.policies import GreedyNearestPolicy, NoInterventionPolicy, StaticRiskPolicy
 from fireline.agents.runner import EpisodeResult, run_episode, write_decision_log
 from fireline.agents.units import UnitState, instantiate_fleet
 from fireline.contracts import WeatherSeries, World, build_results_metadata, load_world
@@ -143,6 +146,11 @@ def _scale_fleet(
 def _collect_policy_summary(episodes: list[EpisodeResult]) -> dict[str, Any]:
     return {
         "n_seeds": len(episodes),
+        "worst_decile_mean_ha": float(np.mean(sorted(
+            (e.burned_area_ha for e in episodes), reverse=True
+        )[:int(np.ceil(len(episodes) / 10))])),
+        "water_used": summarize_metric([e.water_used for e in episodes]),
+        "firebreak_cells": summarize_metric([e.firebreak_cells for e in episodes]),
         "burned_area_ha": summarize_metric([e.burned_area_ha for e in episodes]),
         "assets_protected_ratio": summarize_metric([e.assets_protected_ratio for e in episodes]),
         "containment_time_min": summarize_metric([e.containment_time_min for e in episodes]),
@@ -154,19 +162,19 @@ def _collect_policy_summary(episodes: list[EpisodeResult]) -> dict[str, Any]:
 
 def _plot_comparison_burned(comparison: dict[str, Any], out_path: Path) -> None:
     scenarios = list(comparison["scenarios"].keys())
-    policies = ["B0_no_intervention", "B1_greedy_nearest", "optimised_rh"]
-    labels = ["B0 (No Action)", "B1 (Greedy Nearest)", "Optimised (RH)"]
-    colors = ["#7f8c8d", "#e67e22", "#1f77b4"]
+    policies = ["B0_no_intervention", "B1_greedy_nearest", "B2_static_risk", "optimised_rh"]
+    labels = ["B0 (No Action)", "B1 (Greedy Nearest)", "B2 (Static Risk)", "Optimised (RH)"]
+    colors = ["#7f8c8d", "#e67e22", "#168076", "#1f77b4"]
 
     x = np.arange(len(scenarios))
-    width = 0.26
+    width = 0.21
     fig, ax = plt.subplots(figsize=(10.5, 4.8), constrained_layout=True)
 
     for i, (pol, lbl, col) in enumerate(zip(policies, labels, colors)):
         means = [comparison["scenarios"][sc]["policies"][pol]["burned_area_ha"]["mean"] for sc in scenarios]
         lo = [means[j] - comparison["scenarios"][sc]["policies"][pol]["burned_area_ha"]["ci_low"] for j, sc in enumerate(scenarios)]
         hi = [comparison["scenarios"][sc]["policies"][pol]["burned_area_ha"]["ci_high"] - means[j] for j, sc in enumerate(scenarios)]
-        ax.bar(x + (i - 1) * width, means, width, yerr=[lo, hi], capsize=3, label=lbl, color=col, alpha=0.92)
+        ax.bar(x + (i - 1.5) * width, means, width, yerr=[lo, hi], capsize=3, label=lbl, color=col, alpha=0.92)
 
     ax.set_xticks(x)
     ax.set_xticklabels([s.replace("_", "\n") for s in scenarios])
@@ -184,11 +192,11 @@ def _plot_comparison_burned(comparison: dict[str, Any], out_path: Path) -> None:
 
 def _plot_comparison_assets(comparison: dict[str, Any], out_path: Path) -> None:
     scenarios = list(comparison["scenarios"].keys())
-    policies = ["B0_no_intervention", "B1_greedy_nearest", "optimised_rh"]
-    labels = ["B0 (No Action)", "B1 (Greedy Nearest)", "Optimised (RH)"]
-    colors = ["#7f8c8d", "#e67e22", "#1f77b4"]
+    policies = ["B0_no_intervention", "B1_greedy_nearest", "B2_static_risk", "optimised_rh"]
+    labels = ["B0 (No Action)", "B1 (Greedy Nearest)", "B2 (Static Risk)", "Optimised (RH)"]
+    colors = ["#7f8c8d", "#e67e22", "#168076", "#1f77b4"]
     x = np.arange(len(scenarios))
-    width = 0.26
+    width = 0.21
 
     fig, axes = plt.subplots(1, 2, figsize=(12.5, 4.6), constrained_layout=True)
 
@@ -198,7 +206,7 @@ def _plot_comparison_assets(comparison: dict[str, Any], out_path: Path) -> None:
         means = [comparison["scenarios"][sc]["policies"][pol]["assets_protected_ratio"]["mean"] for sc in scenarios]
         lo = [means[j] - comparison["scenarios"][sc]["policies"][pol]["assets_protected_ratio"]["ci_low"] for j, sc in enumerate(scenarios)]
         hi = [comparison["scenarios"][sc]["policies"][pol]["assets_protected_ratio"]["ci_high"] - means[j] for j, sc in enumerate(scenarios)]
-        ax.bar(x + (i - 1) * width, means, width, yerr=[lo, hi], capsize=3, label=lbl, color=col, alpha=0.92)
+        ax.bar(x + (i - 1.5) * width, means, width, yerr=[lo, hi], capsize=3, label=lbl, color=col, alpha=0.92)
     ax.set_xticks(x)
     ax.set_xticklabels([s.replace("_", "\n") for s in scenarios])
     ax.set_ylabel("Assets Protected Ratio [higher is better]")
@@ -213,7 +221,7 @@ def _plot_comparison_assets(comparison: dict[str, Any], out_path: Path) -> None:
         means = [comparison["scenarios"][sc]["policies"][pol]["containment_time_min"]["mean"] for sc in scenarios]
         lo = [means[j] - comparison["scenarios"][sc]["policies"][pol]["containment_time_min"]["ci_low"] for j, sc in enumerate(scenarios)]
         hi = [comparison["scenarios"][sc]["policies"][pol]["containment_time_min"]["ci_high"] - means[j] for j, sc in enumerate(scenarios)]
-        ax.bar(x + (i - 1) * width, means, width, yerr=[lo, hi], capsize=3, label=lbl, color=col, alpha=0.92)
+        ax.bar(x + (i - 1.5) * width, means, width, yerr=[lo, hi], capsize=3, label=lbl, color=col, alpha=0.92)
     ax.set_xticks(x)
     ax.set_xticklabels([s.replace("_", "\n") for s in scenarios])
     ax.set_ylabel("Containment Time (min) [lower is better]")
@@ -227,7 +235,7 @@ def _plot_comparison_assets(comparison: dict[str, Any], out_path: Path) -> None:
 
 def _plot_ablations(ablations: dict[str, Any], out_path: Path) -> None:
     scenarios = list(ablations["scenarios"].keys())
-    variants = ["full", "no_ensemble", "no_wind_forecast", "greedy_assignment", "direct_attack_only"]
+    variants = ["full", "no_delay_discount", "no_ensemble", "no_wind_forecast", "greedy_assignment", "direct_attack_only"]
     fig, axes = plt.subplots(1, len(scenarios), figsize=(6.2 * len(scenarios), 4.4), constrained_layout=True)
     if len(scenarios) == 1:
         axes = [axes]
@@ -291,6 +299,15 @@ def run_evaluation(
     scenarios_path: Path = SCENARIOS_PATH,
     quick: bool = False,
 ) -> dict[str, Any]:
+    workers = min(5, os.cpu_count() or 1)
+    with ProcessPoolExecutor(max_workers=workers) as pool:
+        return _evaluate(pool, scenarios_path, quick)
+
+
+def _evaluate(pool: ProcessPoolExecutor, scenarios_path: Path, quick: bool) -> dict[str, Any]:
+    results = ROOT / "scratch" / "quick" if quick else RESULTS_DIR
+    figures = results / "figures" if quick else FIGURES_DIR
+    logs = results / "decision_logs"
     t0 = time.perf_counter()
     raw_cfg = yaml.safe_load(scenarios_path.read_text(encoding="utf-8"))
     eval_cfg = raw_cfg["evaluation"]
@@ -300,9 +317,9 @@ def run_evaluation(
     base_world, world_source = load_base_world()
     n_steps = int(eval_cfg["n_steps"])
     seed_start = int(eval_cfg["seed_start"])
-    n_seeds = 6 if quick else int(eval_cfg["n_seeds"])
-    ab_seeds = 4 if quick else int(eval_cfg["ablation_seeds"])
-    sens_seeds = 4 if quick else int(eval_cfg["sensitivity_seeds"])
+    n_seeds = 3 if quick else int(eval_cfg["n_seeds"])
+    ab_seeds = 2 if quick else int(eval_cfg["ablation_seeds"])
+    sens_seeds = 2 if quick else int(eval_cfg["sensitivity_seeds"])
 
     seeds = list(range(seed_start, seed_start + n_seeds))
     cfg_files = [SIM_CONFIG_PATH, UNITS_CONFIG_PATH, scenarios_path]
@@ -320,11 +337,11 @@ def run_evaluation(
         return RecedingHorizonPolicy(**params)
 
     # ---- 1. Main paired comparison (all scenarios x 30 seeds x 3 policies) ----
-    main_policies = [NoInterventionPolicy(), GreedyNearestPolicy(), make_rh("optimised_rh")]
+    main_policies = [NoInterventionPolicy(), GreedyNearestPolicy(), StaticRiskPolicy(), make_rh("optimised_rh")]
     comparison_scenarios: dict[str, Any] = {}
-    DECISION_LOG_DIR.mkdir(parents=True, exist_ok=True)
-    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-    FIGURES_DIR.mkdir(parents=True, exist_ok=True)
+    logs.mkdir(parents=True, exist_ok=True)
+    results.mkdir(parents=True, exist_ok=True)
+    figures.mkdir(parents=True, exist_ok=True)
 
     for sc_name, sc_cfg in raw_cfg["scenarios"].items():
         sc_world, weather, ignitions, spot_map = build_scenario_inputs(base_world, sc_cfg, n_steps)
@@ -333,10 +350,10 @@ def run_evaluation(
 
         eps_by_pol: dict[str, list[EpisodeResult]] = {}
         for pol in main_policies:
-            eps: list[EpisodeResult] = []
+            jobs = []
             for s in seeds:
                 save_log = (pol.name == "optimised_rh" and sc_name in ("wind_shift", "second_spot_fire") and s in (0, 1, 2))
-                ep = run_episode(
+                jobs.append(pool.submit(run_episode,
                     world=sc_world,
                     weather=weather,
                     ignitions=ignitions,
@@ -349,14 +366,16 @@ def run_evaluation(
                     landscape=land,
                     spot_ignitions=spot_map,
                     log_decisions=save_log,
-                )
-                eps.append(ep)
-                if save_log:
-                    write_decision_log(ep.decision_records, DECISION_LOG_DIR / f"{sc_name}_{s}.jsonl")
+                ))
+            eps = [job.result() for job in jobs]
+            for s, ep in zip(seeds, eps):
+                if ep.decision_records:
+                    write_decision_log(ep.decision_records, logs / f"{sc_name}_{s}.jsonl")
             eps_by_pol[pol.name] = eps
 
         stats_block: dict[str, Any] = {}
         for pair_name, a_pol, b_pol in (
+            ("optimised_vs_B2", "optimised_rh", "B2_static_risk"),
             ("optimised_vs_B1", "optimised_rh", "B1_greedy_nearest"),
             ("optimised_vs_B0", "optimised_rh", "B0_no_intervention"),
             ("B1_vs_B0", "B1_greedy_nearest", "B0_no_intervention"),
@@ -370,6 +389,7 @@ def run_evaluation(
                 "containment_time_min": paired_wilcoxon(
                     [e.containment_time_min for e in ea], [e.containment_time_min for e in eb]
                 ),
+                "resource_use": paired_wilcoxon([e.resource_use for e in ea], [e.resource_use for e in eb]),
                 "travel_m": paired_wilcoxon([e.travel_m for e in ea], [e.travel_m for e in eb]),
             }
 
@@ -377,6 +397,7 @@ def run_evaluation(
             "description": sc_cfg["description"],
             "policies": {p: _collect_policy_summary(eps) for p, eps in eps_by_pol.items()},
             "paired_tests": stats_block,
+            "episodes": [e.metrics_dict() for group in eps_by_pol.values() for e in group],
         }
         b0_m = comparison_scenarios[sc_name]["policies"]["B0_no_intervention"]["burned_area_ha"]["mean"]
         b1_m = comparison_scenarios[sc_name]["policies"]["B1_greedy_nearest"]["burned_area_ha"]["mean"]
@@ -394,11 +415,12 @@ def run_evaluation(
         "n_steps": n_steps,
         "scenarios": comparison_scenarios,
     }
-    (RESULTS_DIR / "comparison.json").write_text(json.dumps(comparison, indent=2), encoding="utf-8")
+    (results / "comparison.json").write_text(json.dumps(comparison, indent=2), encoding="utf-8")
 
     # ---- 2. Ablations ----
     ab_variants = [
         make_rh("full"),
+        make_rh("no_delay_discount", discount_delay=False),
         make_rh("no_ensemble", use_ensemble=False),
         make_rh("no_wind_forecast", use_wind_forecast=False),
         make_rh("greedy_assignment", use_hungarian=False),
@@ -414,8 +436,8 @@ def run_evaluation(
 
         eps_by_v: dict[str, list[EpisodeResult]] = {}
         for pol in ab_variants:
-            eps_by_v[pol.name] = [
-                run_episode(
+            jobs = [
+                pool.submit(run_episode,
                     world=sc_world,
                     weather=weather,
                     ignitions=ignitions,
@@ -430,6 +452,7 @@ def run_evaluation(
                 )
                 for s in ab_seed_list
             ]
+            eps_by_v[pol.name] = [job.result() for job in jobs]
         full_eps = eps_by_v["full"]
         paired_vs_full = {
             v.name: {
@@ -456,7 +479,7 @@ def run_evaluation(
         "world_source": world_source,
         "scenarios": ab_out,
     }
-    (RESULTS_DIR / "ablations.json").write_text(json.dumps(ablations, indent=2), encoding="utf-8")
+    (results / "ablations.json").write_text(json.dumps(ablations, indent=2), encoding="utf-8")
 
     # ---- 3. Sensitivity study (survives hour-12 core data swap!) ----
     sens_sc_name = str(eval_cfg["sensitivity_scenario"])
@@ -473,8 +496,8 @@ def run_evaluation(
         fleet = instantiate_fleet(sens_world.shape, units_path=UNITS_CONFIG_PATH, max_units=int(u_cnt))
         row: dict[str, Any] = {"value": int(u_cnt)}
         for pol in sens_pols:
-            eps = [
-                run_episode(
+            jobs = [
+                pool.submit(run_episode,
                     world=sens_world,
                     weather=sens_weather,
                     ignitions=sens_ign,
@@ -489,6 +512,7 @@ def run_evaluation(
                 )
                 for s in sens_seed_list
             ]
+            eps = [job.result() for job in jobs]
             row[pol.name] = _collect_policy_summary(eps)
         sweeps_out["unit_count"].append(row)
 
@@ -497,8 +521,8 @@ def run_evaluation(
         fleet = _scale_fleet(base_fleet_sens, speed_mult=float(sm))
         row = {"value": float(sm)}
         for pol in sens_pols:
-            eps = [
-                run_episode(
+            jobs = [
+                pool.submit(run_episode,
                     world=sens_world,
                     weather=sens_weather,
                     ignitions=sens_ign,
@@ -513,6 +537,7 @@ def run_evaluation(
                 )
                 for s in sens_seed_list
             ]
+            eps = [job.result() for job in jobs]
             row[pol.name] = _collect_policy_summary(eps)
         sweeps_out["speed_multiplier"].append(row)
 
@@ -520,8 +545,8 @@ def run_evaluation(
         fleet = _scale_fleet(base_fleet_sens, capacity_mult=float(cm))
         row = {"value": float(cm)}
         for pol in sens_pols:
-            eps = [
-                run_episode(
+            jobs = [
+                pool.submit(run_episode,
                     world=sens_world,
                     weather=sens_weather,
                     ignitions=sens_ign,
@@ -536,6 +561,7 @@ def run_evaluation(
                 )
                 for s in sens_seed_list
             ]
+            eps = [job.result() for job in jobs]
             row[pol.name] = _collect_policy_summary(eps)
         sweeps_out["capacity_multiplier"].append(row)
 
@@ -551,20 +577,22 @@ def run_evaluation(
         "runtime_seconds": round(elapsed_s, 2),
         "sweeps": sweeps_out,
     }
-    (RESULTS_DIR / "sensitivity.json").write_text(json.dumps(sensitivity, indent=2), encoding="utf-8")
+    (results / "sensitivity.json").write_text(json.dumps(sensitivity, indent=2), encoding="utf-8")
 
     # ---- 4. Figures ----
-    _plot_comparison_burned(comparison, FIGURES_DIR / "comparison_burned_area.png")
-    _plot_comparison_assets(comparison, FIGURES_DIR / "comparison_assets_protected.png")
-    _plot_ablations(ablations, FIGURES_DIR / "comparison_ablations.png")
-    _plot_sensitivity(sensitivity, FIGURES_DIR / "comparison_sensitivity.png")
+    _plot_comparison_burned(comparison, figures / "comparison_burned_area.png")
+    _plot_comparison_assets(comparison, figures / "comparison_assets_protected.png")
+    _plot_ablations(ablations, figures / "comparison_ablations.png")
+    _plot_sensitivity(sensitivity, figures / "comparison_sensitivity.png")
 
-    print(f"[eval] completed full evaluation in {elapsed_s:.1f}s -> results/{{comparison,ablations,sensitivity}}.json")
+    print(f"[eval] completed evaluation in {elapsed_s:.1f}s -> {results}/{{comparison,ablations,sensitivity}}.json")
     return {"comparison": comparison, "ablations": ablations, "sensitivity": sensitivity, "runtime_seconds": elapsed_s}
 
 
 def main() -> int:
-    run_evaluation()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--quick", action="store_true")
+    run_evaluation(quick=parser.parse_args().quick)
     return 0
 
 

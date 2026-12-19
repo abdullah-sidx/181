@@ -106,6 +106,8 @@ def cmd_simulate(_args: argparse.Namespace) -> int:
 
 
 def cmd_evaluate(_args: argparse.Namespace) -> int:
+    if getattr(_args, "quick", False):
+        return _run([sys.executable, "-m", "fireline.evaluation.run_eval", "--quick"])
     return _run_module_or_script(
         module="fireline.evaluation.run_eval",
         script="scripts/run_evaluate.py",
@@ -176,7 +178,9 @@ def build_parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="target", required=True)
 
     for name in ("setup", "data", "train", "simulate", "evaluate", "copilot", "evidence", "all"):
-        sub.add_parser(name)
+        target = sub.add_parser(name)
+        if name == "evaluate":
+            target.add_argument("--quick", action="store_true")
 
     p_test = sub.add_parser("test")
     p_test.add_argument("extra", nargs=argparse.REMAINDER, help="Extra arguments passed to pytest")

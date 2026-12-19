@@ -56,3 +56,5 @@ Chronological log of significant decisions, trade-offs, and verified mismatches 
 - **Consequence:** Simpler sync points; strict ownership boundaries in `COORDINATION.md` §1 prevent conflicts.
 
 
+## D-008 Dispatch and evaluation
+Quick paired trials on the development scenarios supported discounting threat by travel time beyond first-step reach. Retain the original score as no_delay_discount. Use static fuel and asset priorities as B2. Report mean of the worst ceiling-decile episodes and keep all seed outcomes. Scenarios and seeds were inspected during development, so these comparisons are exploratory.

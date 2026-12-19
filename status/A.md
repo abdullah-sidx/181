@@ -38,3 +38,4 @@ Exact values generated into `results/comparison.json`, `results/ablations.json`,
 - **Push resolved:** All Lane A commits are pushed live to `origin/main` (Lane B already landed **B-5** at `714f835`). Global and local git identity are now configured as `mohammedayaad89-oss <mohammedayaad89@gmail.com>`.
 - **Waiting on Lane B for A-8 finish:** `scripts/build_evidence.py`, `scripts/verify_submission.py`, `README.md`, and joint fresh-clone test.
 - **Note:** `scripts/tasks.py test` runs `pytest` across all tests; `test_data_pipeline.py`, `test_chaos_cleaning.py`, `test_ml_leakage.py`, and `test_adaption_leakage.py` require Lane B's dependencies in `requirements-b.txt`.
+Single-PC update. Quick run passed with isolated outputs. Added B2, travel-delay ablation, paired episode audit and separate resource counts. Full evaluation pending.
