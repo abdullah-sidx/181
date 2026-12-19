@@ -28,7 +28,7 @@
    - Keep offline fallbacks so core simulation works without network access.
 5. **Cross-platform commands.** Windows has no `make`. Every target must work via `python scripts/tasks.py <target>` and mirror in `Makefile`.
 6. **Honest reporting.** Weak, negative, or mixed results are reported as-is. Limitations go in `docs/LIMITATIONS.md`.
-7. **Git discipline.** Never force-push. Never leave `main` with failing tests. Rebase on `origin/main` before pushing lane branches.
+7. **Git discipline.** Work directly on `main` (no lane branches). Always run `git pull --rebase origin main` before `git push origin main`. If rejected, pull-rebase and re-push. If a rebase conflict appears, stop and ask the user (never resolve conflicts in the other lane's files without asking). Never force-push. Never leave `main` with failing tests.
 
 ## Frozen Data & Raster Contracts (Summary — full spec in `docs/team/COORDINATION.md`)
 - Grid: `64 × 64`, `100 m` cells (`1 cell = 1 ha`), `10 min` steps, `[row, col] = [y, x]`, row `0` = north, col `0` = west, SI units.

@@ -1,8 +1,8 @@
 # Lane B Status (`status/B.md`)
 
-**Branch:** `lane-b`  
+**Branch:** `main` (work on `main` per updated `docs/team/COORDINATION.md` §3)  
 **Owner:** Person B (Data, ML, Adaption AI, Evidence)  
-**Last Updated:** 2026-12-19 (B-1 live smoke submitted async)
+**Last Updated:** 2026-12-19 (switched to `main`; B-1 merged into `main`)
 
 ## Done
 - [x] **B-0** Joint scaffold (Lane B files): `.gitignore`, `.env.example`, `CLAUDE.md` + identical `AGENTS.md`, `DECISIONS.md`, `docs/DATA_INVENTORY.md`, placeholder dirs. Merged to `main` via PR #1 (`fe87af7`).

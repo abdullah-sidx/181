@@ -49,3 +49,10 @@ Chronological log of significant decisions, trade-offs, and verified mismatches 
   9. `client.datasets.adapt(input_id, estimate=False)` returns a **new output `dataset_id`** distinct from `input_id`; poll status/evaluation against the returned `dataset_id`.
 - **Consequence:** `src/fireline/adaption/client.py` wraps only verified v0.21.0 signatures with strict cost-estimate-first caps.
 
+## D-007 — Simplified git workflow: both lanes commit directly to `main`
+- **Date:** 2026-12-19
+- **Context:** Team chose to eliminate lane-branch merge overhead while keeping strict directory ownership.
+- **Decision:** Both lanes work on `main`. Always run `git pull --rebase origin main` before `git push origin main`. Never force-push; stop and ask on any rebase conflict in another lane's files.
+- **Consequence:** Simpler sync points; strict ownership boundaries in `COORDINATION.md` §1 prevent conflicts.
+
+

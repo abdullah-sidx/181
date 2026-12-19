@@ -38,9 +38,11 @@ If the real dataset lacks a field, Person B fills it with a documented, clearly 
 **Results JSON.** Every file in `results/` carries `schema_version`, `generated_at`, `git_commit`, `seed_info`, and `config_hash`.
 
 ## 3. Git workflow
-- Work on `lane-a` / `lane-b` branches. After each checklist item: tests pass, tick the box, update your `status/*.md`, then
-  `git add -A && git commit -m "<message in the lane file>" && git pull --rebase origin main && git push origin <your-branch>`.
-- Merge into `main` at every sync point (below) and any time the other person needs your work: `git checkout main && git pull && git merge <branch> && git push`, then `git checkout <branch>`.
+- **Work directly on `main`** (no feature/lane branches). Both lanes rely on strict folder ownership (section 1) to avoid conflicts.
+- After each checklist item: tests pass, tick the box, update your `status/*.md`, commit with the given message, then:
+  `git pull --rebase origin main && git push origin main`.
+- If the push is rejected, run `git pull --rebase origin main` again and re-push `origin main`.
+- If a rebase conflict appears, **stop and show the user the conflicting files**; never resolve a conflict in a file owned by the other lane without asking the user.
 - Never force-push. Never commit `.env`. Never leave `main` with failing tests.
 
 ## 4. Sync points (message each other; 2-minute check, not a meeting)

@@ -18,17 +18,17 @@ Model use: strongest reasoning model for B-2 (alignment logic), B-3 and B-5; fas
 ## Checklist
 
 ### B-0 Joint scaffold (0:00-0:30, with Person A)
-- [x] B creates `.gitignore` (block `.env`, keys, caches, scratch; keep evidence JSON/figures/adapted data), `.env.example`, `CLAUDE.md` + identical `AGENTS.md`, `DECISIONS.md`
-- [ ] Place the problem statement in `docs/problem/` and raw datasets in `data/raw/`; write `docs/DATA_INVENTORY.md` (every file: size, schema, units, hash, row counts) *(inventory file created; waiting on problem statement file)*
-- [ ] Create branch `lane-b`; review contracts together (**S0**) *(branch `lane-b` created; waiting on Person A's `contracts.py` for joint S0 review)*
+- [ ] B creates `.gitignore` (block `.env`, keys, caches, scratch; keep evidence JSON/figures/adapted data), `.env.example`, `CLAUDE.md` + identical `AGENTS.md`, `DECISIONS.md`
+- [ ] Place the problem statement in `docs/problem/` and raw datasets in `data/raw/`; write `docs/DATA_INVENTORY.md` (every file: size, schema, units, hash, row counts)
+- [ ] Create branch `lane-b`; review contracts together (**S0**)
 - Commit: `chore(scaffold): gitignore, memory files and verbatim data inventory`
 
 ### B-1 Adaption probe and smoke test (0:30-1:30) **do early, runs are async**
-- [x] `pip install adaption`; inspect actual SDK signatures; read current docs. Log any mismatch with the plan (e.g. adapt vs run endpoints, invent, evaluation methods) in `DECISIONS.md` (`adaption==0.21.0` verified live; logged in `DECISIONS.md` D-006)
-- [x] `src/fireline/adaption/client.py`: thin wrapper (key from env, cost estimate first, polling, retries, logging)
-- [ ] Live smoke test on a tiny dataset: create -> estimate -> run -> poll -> evaluation. Log IDs, parameters, estimated vs actual credits, latency, raw evaluation payload to `docs/adaption/run_log.md` and `results/adaption_smoke.json` *(uploaded `41c54c05-6e45-4956-8f1b-452013dce582`, estimated `1.0` credit / `11 min`, live run `dataset-7d60d803-e6b5-4b18-931b-8a5617e91551-1797690107978` submitted async; awaiting final evaluation poll)*
-- [x] Offline mock fixture for tests (no network in CI)
-- [x] `ADAPTION_INTEGRATION.md` skeleton: Use A, Use B, credit caps, offline-fallback policy
+- [ ] `pip install adaption`; inspect actual SDK signatures; read current docs. Log any mismatch with the plan (e.g. adapt vs run endpoints, invent, evaluation methods) in `DECISIONS.md`
+- [ ] `src/fireline/adaption/client.py`: thin wrapper (key from env, cost estimate first, polling, retries, logging)
+- [ ] Live smoke test on a tiny dataset: create -> estimate -> run -> poll -> evaluation. Log IDs, parameters, estimated vs actual credits, latency, raw evaluation payload to `docs/adaption/run_log.md` and `results/adaption_smoke.json`
+- [ ] Offline mock fixture for tests (no network in CI)
+- [ ] `ADAPTION_INTEGRATION.md` skeleton: Use A, Use B, credit caps, offline-fallback policy
 - Commit: `feat(adaption): verified SDK connectivity with logged smoke-test run`
 
 ### B-2 Data audit, cleaning, grid alignment (1:30-4:00) **deliver the world file by ~3:00 (S1)**
