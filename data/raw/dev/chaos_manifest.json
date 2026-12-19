@@ -1,0 +1,17 @@
+{
+  "seed": 1337,
+  "clean_rows": 120,
+  "messy_rows": 130,
+  "delimiter": ";",
+  "encoding": "cp1252",
+  "faults_injected": {
+    "missing_injected": 8,
+    "exact_duplicates_injected": 6,
+    "near_duplicates_injected": 4,
+    "temp_unit_f_or_k_injected": 16,
+    "wind_unit_kmh_or_mph_injected": 16,
+    "mixed_dates_injected": 18,
+    "swapped_lat_lon_injected": 10,
+    "outliers_injected": 8
+  }
+}

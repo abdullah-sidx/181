@@ -32,12 +32,12 @@ Model use: strongest reasoning model for B-2 (alignment logic), B-3 and B-5; fas
 - Commit: `feat(adaption): verified SDK connectivity with logged smoke-test run`
 
 ### B-2 Data audit, cleaning, grid alignment (1:30-4:00) **deliver the world file by ~3:00 (S1)**
-- [ ] `data/audit.py`: profile every file (missingness, duplicates, unit/format inconsistencies, outliers, CRS/grid mismatches) -> `results/data_quality_report.json` + `docs/DATA_QUALITY.md`
-- [ ] `data/clean.py`: explicit, reversible, documented rules (each rule has a test in `tests/test_data_pipeline.py`)
-- [ ] `data/align.py`: align everything to 64x64 / 100 m, row 0 = north; spatial-temporal integration
-- [ ] **PRIORITY ORDER:** (1) world rasters + weather series in the World contract format -> `data/processed/world_*.npz` + `.meta.json`; push and merge to `main`, ping Person A (S1); (2) then the ignition table
-- [ ] `features/build.py`: slope, aspect, curvature, fuel load, dryness index, wind u/v, distance-to-road/water only if the columns exist
-- [ ] `docs/LIMITATIONS.md` started: every default or assumption introduced here
+- [x] `data/audit.py`: profile every file (missingness, duplicates, unit/format inconsistencies, outliers, CRS/grid mismatches) -> `results/data_quality_report.json` + `docs/DATA_QUALITY.md`
+- [x] `data/clean.py`: explicit, reversible, documented rules (each rule has a test in `tests/test_data_pipeline.py` and `tests/test_chaos_cleaning.py`)
+- [x] `data/align.py`: align everything to 64x64 / 100 m, row 0 = north; spatial-temporal integration *(plus resample mean/mode & crop per ADDENDUM)*
+- [x] **PRIORITY ORDER:** (1) world rasters + weather series in the World contract format -> `data/processed/world_dev.npz` + `.meta.json`; push and merge to `main`, ping Person A (S1); (2) then the ignition table (`data/processed/algerian_cleaned.parquet`, 244 rows)
+- [x] `features/build.py`: slope, aspect, curvature, fuel load, dryness index, wind u/v, distance-to-road/water only if the columns exist
+- [x] `docs/LIMITATIONS.md` started: every default or assumption introduced here
 - Commit: `feat(data): reproducible cleaning, grid alignment and world/weather contract outputs`
 
 ### B-3 Ignition model and frozen splits (4:00-6:15) [reasoning model]

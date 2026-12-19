@@ -1,0 +1,37 @@
+{
+  "name": "dev",
+  "data_provenance": "dev",
+  "generated_at": "2026-12-19T14:36:14.660562+00:00",
+  "generator": "src/fireline/data/devworld.py",
+  "seed": 20261219,
+  "grid": {
+    "rows": 64,
+    "cols": 64,
+    "cell_size_m": 100.0,
+    "step_minutes": 10,
+    "row_zero_edge": "north",
+    "col_zero_edge": "west"
+  },
+  "units": {
+    "elevation": "m",
+    "slope_rad": "rad",
+    "aspect_rad": "rad (downslope clockwise from north)",
+    "fuel_type": "categorical int (0=non_flammable, 1=grass, 2=shrub, 3=timber_dry, 4=timber_wet)",
+    "fuel_load": "kg/m^2",
+    "moisture": "fraction [0, 1]",
+    "flammable": "bool",
+    "asset_value": "unitless priority weight >= 0",
+    "wind_speed_ms": "m/s",
+    "wind_dir_deg": "deg (meteorological FROM, clockwise from north)",
+    "temp_c": "C",
+    "rel_humidity": "percent [0, 100]"
+  },
+  "weather_steps": 72,
+  "wind_shift_step": 24,
+  "assumptions": [
+    "Procedural fractal elevation and correlated fuel/moisture patches (not a surveyed site).",
+    "Synthetic diurnal temperature/humidity cycle with a wind shift at step 24 (+4h).",
+    "Fuel loads (kg/m^2) are representative order-of-magnitude dev placeholders.",
+    "Asset clusters are synthetic value weights (0..100 scale, unitless)."
+  ]
+}

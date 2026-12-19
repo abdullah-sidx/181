@@ -1,0 +1,116 @@
+# Single source of truth for dataset paths, roles, column mappings, unit overrides,
+# nodata values, and target grid spec (per docs/team/ADDENDUM_DATA_PHASES.md).
+# Zero dataset-specific column names or units may be hardcoded in Python code.
+
+data_provenance: "dev"
+raw_root: "data/raw/dev"
+processed_root: "data/processed"
+
+grid:
+  rows: 64
+  cols: 64
+  cell_size_m: 100.0        # 1 cell = 1 ha
+  step_minutes: 10
+  row_zero_edge: "north"
+  col_zero_edge: "west"
+  wind_convention: "meteorological_from_deg_cw_north"
+
+devworld:
+  seed: 20261219
+  name: "dev"
+  weather_steps: 72         # 12 hours at 10-min steps
+  wind_shift_step: 24       # mid-run shift at +4h
+  base_elevation_m: 180.0
+  relief_m: 420.0
+  fuel_types:
+    0: "non_flammable"
+    1: "grass"
+    2: "shrub"
+    3: "timber_dry"
+    4: "timber_wet"
+  fuel_loads_kg_m2:
+    0: 0.0
+    1: 0.8
+    2: 2.1
+    3: 4.5
+    4: 3.6
+  # Explicit assumptions for hour-0..12 dev world (documented in docs/LIMITATIONS.md)
+  assumptions:
+    - "Procedural fractal elevation and correlated fuel/moisture patches (not a surveyed site)."
+    - "Synthetic diurnal temperature/humidity cycle with a wind shift at step 24 (+4h)."
+    - "Fuel loads (kg/m^2) are representative order-of-magnitude dev placeholders."
+    - "Asset clusters are synthetic value weights (0..100 scale, unitless)."
+
+# Mapping of tabular ignition dataset (dev = UCI Algerian Forest Fires, CC BY 4.0)
+ignition_source:
+  role: "ignition_tabular"
+  path: "data/raw/dev/algerian_forest_fires_raw.csv"
+  format: "csv"
+  parser_mode: "stacked_region_csv"
+  region_headers:
+    - "Bejaia Region Dataset"
+    - "Sidi-Bel Abbes Region Dataset"
+  known_merged_token_fix:
+    # Real data quirk at line 171: '14.6 9' missing comma between DC and ISI
+    enabled: true
+    expected_columns: 14
+  columns:
+    day: "day"
+    month: "month"
+    year: "year"
+    temperature: "temp_c"
+    rh: "rel_humidity_pct"
+    ws: "wind_speed_kmh"
+    rain: "rain_mm"
+    ffmc: "ffmc"
+    dmc: "dmc"
+    dc: "dc"
+    isi: "isi"
+    bui: "bui"
+    fwi: "fwi"
+    classes: "label_raw"
+  # Header drift aliases for messy/chaos ingestion
+  aliases:
+    temp_c: ["temperature", "temp", "temp_c", "temp_f", "temp_k", "t_air"]
+    rel_humidity_pct: ["rh", "rel_humidity", "rel_humidity_pct", "humidity", "rh_pct"]
+    wind_speed_ms: ["ws", "wind_speed", "wind_speed_ms", "wind_ms", "wind_kmh", "wind_mph", "wind"]
+    rain_mm: ["rain", "rain_mm", "precip", "precip_mm"]
+    date: ["date", "obs_date", "timestamp", "day_str"]
+    lat: ["lat", "latitude", "y_lat"]
+    lon: ["lon", "lng", "longitude", "x_lon"]
+    label_raw: ["classes", "class", "label", "fire", "ignition"]
+  units:
+    # "auto" infers from value ranges and logs the inference; set explicit unit to override.
+    temp_c: "C"
+    rel_humidity_pct: "pct"
+    wind_speed_kmh: "km/h"
+  nodata_values: ["", "NA", "N/A", "na", "null", "NULL", "nan", "NaN", "-999", "-9999", "none"]
+  # Physical plausibility bounds used by outlier detection / cleaning
+  bounds:
+    temp_c: [-20.0, 60.0]
+    rel_humidity_pct: [0.0, 100.0]
+    wind_speed_ms: [0.0, 60.0]
+    rain_mm: [0.0, 300.0]
+    lat: [30.0, 42.0]        # Algeria region rough envelope for swapped lat/lon chaos check
+    lon: [-5.0, 12.0]
+
+# Chaos-test recovery tolerances (scripts/make_messy_data.py + tests/test_chaos_cleaning.py)
+chaos_tolerances:
+  temp_c: 0.25
+  rel_humidity_pct: 1.0
+  wind_speed_ms: 0.25
+  rain_mm: 0.2
+  lat_lon_deg: 0.001
+  min_row_recovery_rate: 0.95
+
+# World raster role mapping (override these paths during the Hour-12 core-data swap)
+world_roles:
+  elevation: "data/raw/dev/elevation.npy"
+  fuel_type: "data/raw/dev/fuel_type.npy"
+  fuel_load: "data/raw/dev/fuel_load.npy"
+  moisture: "data/raw/dev/moisture.npy"
+  flammable: "data/raw/dev/flammable.npy"
+  asset_value: "data/raw/dev/asset_value.npy"
+  road_mask: "data/raw/dev/road_mask.npy"
+  water_mask: "data/raw/dev/water_mask.npy"
+  weather: "data/raw/dev/weather_dev.csv"
