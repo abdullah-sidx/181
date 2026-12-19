@@ -104,3 +104,16 @@ def test_adaption_topics_rebuild_offline():
     assert len(index_rows(True)) == 2 * len(index_rows(False))
     assert route([""]) == ["unknown"]
     assert all(row["query"] not in {text for _, text in index_rows()} for row in benchmark()["cases"])
+
+def test_actual_sdk_columns_use_enhancement_but_keep_source_label(tmp_path):
+    df = pd.read_parquet(FROZEN_PARQUET)
+    train = df[df.split == "train"]
+    path = tmp_path / "example.jsonl"
+    render_train_jsonl(FROZEN_PARQUET, path)
+    source = json.loads(path.read_text().splitlines()[0])
+    path.write_text(json.dumps({"prompt": source["prompt"], "enhanced_prompt": source["prompt"],
+                                "enhanced_completion": "untrusted", "label": 1 - source["label"]}))
+    parsed, stats = extract_features_from_adapted_jsonl(
+        path, forbidden_val_blocks=set(df[df.split == "val"].block_id), fallback_raw_train=train)
+    assert stats["parsed_from_enhanced_prompt"] == 1
+    assert parsed.iloc[0].label == source["label"]

@@ -49,3 +49,4 @@ The core wildfire simulator, planner, evaluation harness, and unit tests **never
 - Unit tests inject `tests/fixtures/adaption_mock.py`.
 - Adapted datasets and raw evaluation payloads are cached and committed under `data/processed/`, `docs/adaption/`, and `results/adaption_*.json`.
 - Incident Commander Copilot falls back to a deterministic template briefing (`src/fireline/adaption/fallback.py`, lands in `B-6`) whenever offline.
+Run python scripts/tasks.py watch for a read-only check of both existing jobs. Completed outputs and any traceable ignition comparison are staged under scratch/adaption for review. This command never submits training, rewrites committed evidence or adds synthetic records to validation.

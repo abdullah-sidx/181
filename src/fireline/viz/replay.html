@@ -1,0 +1,69 @@
+﻿<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FIRELINE · Incident replay</title>
+<style>
+*{box-sizing:border-box}body{margin:4vh auto;padding:0 4vw;max-width:1170px;background:#101e20;color:#f7f2db;font:16px/1.5 system-ui}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+small,footer{color:#b1c8bd;letter-spacing:.05em}h1{margin:8px 0 22px;font:500 clamp(28px,4vw,48px) Georgia}
+main{display:grid;grid-template-columns:1.35fr 1fr;gap:4vw}canvas{width:100%;display:block}aside{min-width:0}
+button,select{background:#203638;border:1px solid #627877;border-radius:6px;padding:10px;font:inherit;color:inherit}
+button{background:#ffc469;color:#172627;font-weight:bold;min-width:80px;cursor:pointer}
+input{accent-color:#ffc469}input[type=range]{width:100%}strong{font-size:29px;font-weight:500;color:#ffc469}
+table{width:100%;text-align:left;font-size:14px;border-collapse:collapse}td,th{padding:8px 0;border-bottom:1px solid #345052}
+section{margin:18px 0}footer{font-size:12px;border-top:1px solid #345052;margin-top:24px;padding-top:14px}
+@media(max-width:770px){main{grid-template-columns:1fr}body{margin-top:18px}}
+</style>
+<header><b>FIRELINE &nbsp; / &nbsp; INCIDENT REPLAY</b><small id="meta"></small></header>
+<h1 id="title"></h1>
+<main><div><canvas id="map" width="640" height="640" aria-label="Simulated fire perimeter and fleet"></canvas>
+<small>↑ North &nbsp; · &nbsp; <span style="color:#ff7752">Active</span> · Charcoal scar · Blue wet line · Cyan break · White trail</small></div>
+<aside><nav><select id="policy" aria-label="Dispatch"><option value="optimised_rh">Forecast dispatch</option><option value="B1_greedy_nearest">B1 · Nearest</option><option value="B2_static_risk">B2 · Static risk</option></select>
+<select id="fleet" aria-label="Fleet size"></select></nav>
+<section><nav><strong id="area"></strong><span id="time"></span></nav>
+<input type="range" min="0" value="0" id="slider" aria-label="Simulation step">
+<nav><button id="play">Play</button><small id="wind"></small></nav></section>
+<label><input type="checkbox" id="risk" checked> Show initial six-hour risk in amber</label>
+<p><small>Risk assumes no intervention and excludes future spot ignitions. Fleet choices replay the same seed with different resources.</small></p>
+<table><thead><tr><th>Unit</th><th>Charge</th><th>Cooldown</th><th>Order</th></tr></thead><tbody id="units"></tbody></table>
+<p><small>Orders include travel to target. Cooldown is measured in steps. The replay ends at containment or the simulation cutoff.</small></p></aside></main>
+<footer>HackHere · OOTY HACKS 2026 <span>Simulation only · No operational use</span></footer>
+<script>
+const data=/*DATA*/;
+const el=id=>document.getElementById(id), ctx=el('map').getContext('2d'), slider=el('slider'), fleet=el('fleet');
+el('meta').textContent=data.provenance.toUpperCase()+' DATA  /  SEED '+data.seed;
+el('title').textContent=data.scenario.replaceAll('_',' ').replace(/^./,c=>c.toUpperCase());
+for(const n of Object.keys(data.runs).reverse())fleet.add(new Option(n+' units',n));
+function draw(){
+ const frames=data.runs[fleet.value][el('policy').value];
+ slider.max=frames.length-1;
+ const t=Math.min(+slider.value,frames.length-1), f=frames[t], w=Math.min(t,data.speed.length-1);
+ el('area').textContent=f.area+' ha affected';
+ el('time').textContent='T + '+f.step*data.minutes+' min';
+ el('wind').textContent='Wind from '+data.wind[w]+'° · '+data.speed[w].toFixed(1)+' m/s';
+ const colors=['','#ff6034','#282123','#398beb','#3df3ec','#19383f'];
+ for(let i=0;i<f.cells.length;i++){
+  const x=i%64*10,y=Math.floor(i/64)*10,z=data.terrain[i],s=+f.cells[i];
+  ctx.fillStyle=colors[s]||'rgb('+(33+z)+','+(66+z*.8)+','+(58+z*.5)+')';
+  ctx.fillRect(x,y,10,10);
+  if(!s&&el('risk').checked){ctx.fillStyle='rgba(255,185,56,'+data.risk[i]/180+')';ctx.fillRect(x,y,10,10)}
+ }
+ el('units').replaceChildren();
+ f.units.forEach(([id,r,c,water,cd],j)=>{
+  ctx.beginPath();ctx.strokeStyle='#ffffffab';ctx.lineWidth=2;
+  for(let k=0;k<=t;k++){const u=frames[k].units[j];ctx.lineTo(10*u[2]+5,10*u[1]+5)}
+  ctx.stroke();ctx.fillStyle='white';ctx.strokeStyle='#102020';ctx.lineWidth=4;
+  ctx.font='bold 14px sans-serif';ctx.strokeText(id,c*10,r*10+8);ctx.fillText(id,c*10,r*10+8);
+  const tr=el('units').insertRow();
+  for(const value of [id,water,cd,f.actions?.[j]||'End'])tr.insertCell().textContent=value;
+ });
+}
+let timer;
+function stop(){clearInterval(timer);timer=null;el('play').textContent='Play'}
+el('play').onclick=()=>{
+ if(timer)return stop();
+ if(+slider.value>=+slider.max)slider.value=0;
+ draw();el('play').textContent='Pause';
+ timer=setInterval(()=>{slider.stepUp();draw();if(+slider.value>=+slider.max)stop()},370)
+};
+for(const id of ['policy','fleet','risk','slider'])el(id).oninput=()=>{stop();draw()};
+draw();
+</script></html>

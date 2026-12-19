@@ -14,3 +14,4 @@ The quick run writes only to scratch/quick. Compare its scenario structure with 
 Read the [results audit](RESULTS_AUDIT.md), inspect the [replay](../figures/b1_vs_optimised.gif), and compare [Adaption inputs and predictions](../results/adaption_copilot.json). The cached examples are sufficient for offline reproduction. No API key is needed.
 
 This checkpoint uses development data. The [swap runbook](CORE_DATA_SWAP.md) identifies the outstanding organizer integration.
+Open figures/replay.html locally to compare dispatch and fleet choices. The stricter python scripts/tasks.py verify --final check rejects development-only comparison results. It is expected to fail until the core swap.

@@ -117,13 +117,11 @@ def extract_features_from_adapted_jsonl(
         parse_stats["total_adapted_rows"] += 1
         obj = json.loads(line)
 
-        enhanced = str(obj.get("rephrased_prompt") or obj.get("prompt") or "")
+        enhanced = str(obj.get("enhanced_prompt") or obj.get("rephrased_prompt") or "")
         original = str(obj.get("original_prompt") or obj.get("prompt") or "")
-        completion = str(obj.get("final_completion") or obj.get("enhanced_completion") or obj.get("completion") or "").lower()
-
         # Check leakage against BOTH enhanced and original text + explicit block_id field
         blocks = {str(obj.get("block_id") or "")}
-        for field in ("original_prompt", "prompt", "enhanced_prompt", "completion", "enhanced_completion", "final_completion"):
+        for field in ("rephrased_prompt", "original_prompt", "prompt", "enhanced_prompt", "completion", "enhanced_completion", "final_completion"):
             blocks.update(_KV_PATTERNS["block_id"].findall(str(obj.get(field) or "")))
         if blocks & forbidden_val_blocks:
             raise RuntimeError("Leakage violation: validation block found in adapted output")
@@ -154,23 +152,17 @@ def extract_features_from_adapted_jsonl(
         else:
             parse_stats["parsed_from_original_prompt"] += 1
 
-        # Determine label from row_id reference or completion text
-        label: Optional[int] = None
-        rid_m = _KV_PATTERNS["row_id"].search(original) or _KV_PATTERNS["row_id"].search(enhanced)
-        if isinstance(obj.get("label"), (int, float)) and int(obj["label"]) in (0, 1):
-            label = int(obj["label"])
-        elif rid_m and rid_m.group(1) in raw_by_rowid:
-            label = int(raw_by_rowid[rid_m.group(1)]["label"])
-        elif "not fire" in completion or "not-fire" in completion or "no fire" in completion:
-            label = 0
-        elif "classification: fire" in completion or re.search(r"\bfire\b", completion):
-            label = 1
-
-        if label is None:
+        # Only a traceable source row supplies a training label.
+        ids = set(_KV_PATTERNS["row_id"].findall(original + " " + enhanced))
+        if obj.get("row_id"):
+            ids.add(str(obj["row_id"]))
+        if len(ids) != 1 or not ids.issubset(raw_by_rowid):
             parse_stats["dropped_missing_label"] += 1
             continue
-
-        rows.append({**extracted, "label": label, "block_id": block_val or "adapted_train"})
+        raw = raw_by_rowid[ids.pop()]
+        if block_val and block_val != str(raw["block_id"]):
+            raise ValueError("Source row and block disagree")
+        rows.append({**extracted, "label": int(raw["label"]), "block_id": str(raw["block_id"])})
 
     return pd.DataFrame(rows), parse_stats
 

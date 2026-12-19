@@ -11,7 +11,7 @@ import json
 import math
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Sequence
+from typing import Any, Callable, Sequence
 
 import numpy as np
 
@@ -228,6 +228,7 @@ def run_episode(
     landscape: StaticLandscape | None = None,
     spot_ignitions: dict[int, list[tuple[int, int]]] | None = None,
     log_decisions: bool = False,
+    observe: Callable[[int, SimState, list[UnitState]], None] | None = None,
 ) -> EpisodeResult:
     """Run one single-world episode with exact CRN seed_key = f'{scenario}|{seed}'."""
     sim_cfg = cfg if cfg is not None else load_sim_config()
@@ -253,6 +254,8 @@ def run_episode(
         if spot_ignitions and t in spot_ignitions:
             apply_ignition(sim_state, spot_ignitions[t], land)
 
+        if observe is not None:
+            observe(t, sim_state, fleet)
         burning_now = int(np.sum(sim_state.state[0] == BURNING))
         timeline_burning.append(burning_now)
 
@@ -339,6 +342,9 @@ def run_episode(
                 containment_step = t + 1
             timeline_burning.append(0)
             break
+
+    if observe is not None and n_steps > 0 and sim_state.step > t:
+        observe(sim_state.step, sim_state, fleet)
 
     # Pad timeline? Keep actual length up to n_steps
     if len(timeline_burning) > n_steps:

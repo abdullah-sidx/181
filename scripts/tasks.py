@@ -139,7 +139,7 @@ def cmd_test(args: argparse.Namespace) -> int:
 def cmd_verify(args: argparse.Namespace) -> int:
     return _run_module_or_script(
         script="scripts/verify_submission.py",
-        extra_args=args.extra,
+        extra_args=(["--final"] if args.final else []) + args.extra,
         fallback_note="Verification script (scripts/verify_submission.py) not yet implemented.",
     )
 
@@ -182,11 +182,16 @@ def build_parser() -> argparse.ArgumentParser:
         if name == "evaluate":
             target.add_argument("--quick", action="store_true")
 
+    sub.add_parser("watch").add_argument("--polls", type=int, default=1)
+    replay = sub.add_parser("replay")
+    replay.add_argument("--scenario", default="second_spot_fire")
+    replay.add_argument("--seed", type=int, default=0)
     sub.add_parser("topic").add_argument("query")
     p_test = sub.add_parser("test")
     p_test.add_argument("extra", nargs=argparse.REMAINDER, help="Extra arguments passed to pytest")
 
     p_ver = sub.add_parser("verify")
+    p_ver.add_argument("--final", action="store_true")
     p_ver.add_argument("extra", nargs=argparse.REMAINDER, help="Extra arguments passed to verify_submission.py")
 
     p_prof = sub.add_parser("profile")
@@ -200,6 +205,11 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if not hasattr(args, "extra"):
         args.extra = []
+    if args.target == "watch":
+        return _run([sys.executable, "scripts/watch_adaption.py", "--polls", str(args.polls)])
+    if args.target == "replay":
+        from_env = [sys.executable, "-m", "fireline.viz.replay", args.scenario, str(args.seed)]
+        return _run(from_env)
     if args.target == "topic":
         sys.path.insert(0, str(ROOT / "src"))
         from fireline.adaption.topics import route

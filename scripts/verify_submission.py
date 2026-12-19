@@ -79,6 +79,32 @@ def _check_results_metadata(errors: list[str]) -> bool:
     return ok
 
 
+def _check_paired_runs(errors: list[str], final: bool) -> None:
+    path = RESULTS / "comparison.json"
+    if not path.exists():
+        return
+    comp = json.loads(path.read_text(encoding="utf8"))
+    if final and comp.get("data_provenance") not in {"core", "core+dev"}:
+        errors.append("Organizer simulation data required. Comparison is development only.")
+    seeds = comp["seed_info"]["seeds"]
+    for scenario, block in comp["scenarios"].items():
+        for name, summary in block["policies"].items():
+            rows = [r for r in block["episodes"] if r["policy"] == name]
+            if sorted(r["seed"] for r in rows) != sorted(seeds) or not rows:
+                errors.append(f"Unpaired seeds in {scenario}/{name}")
+                continue
+            for metric in ("burned_area_ha", "water_used", "firebreak_cells", "containment_time_min", "travel_m"):
+                mean = sum(r[metric] for r in rows) / len(rows)
+                if abs(mean - summary[metric]["mean"]) > 0.006:
+                    errors.append(f"Inconsistent {metric} in {scenario}/{name}")
+    for log in (RESULTS / "decision_logs").glob("*.jsonl"):
+        for line in log.read_text(encoding="utf8").splitlines():
+            record = json.loads(line)
+            if any(record.get(k) != comp[k] for k in REQUIRED_META_KEYS):
+                errors.append(f"Stale or incomplete decision log {log.name}")
+                break
+
+
 def _check_claude_agents_identical(errors: list[str]) -> None:
     c = ROOT / "CLAUDE.md"
     a = ROOT / "AGENTS.md"
@@ -173,10 +199,12 @@ def _check_secrets(errors: list[str]) -> None:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Verify FIRELINE submission integrity")
     parser.add_argument("--skip-pytest", action="store_true", help="Skip running pytest")
+    parser.add_argument("--final", action="store_true", help="Require core simulation evidence")
     args = parser.parse_args(argv)
 
     errors: list[str] = []
     _check_results_metadata(errors)
+    _check_paired_runs(errors, args.final)
     _check_claude_agents_identical(errors)
     _check_readme_links_and_numbers(errors)
     _check_secrets(errors)

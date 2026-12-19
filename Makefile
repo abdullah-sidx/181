@@ -38,3 +38,14 @@ profile:
 .PHONY: topic
 topic:
 	$(PYTHON) scripts/tasks.py topic "$(QUERY)"
+.PHONY: replay
+replay:
+	$(PYTHON) scripts/tasks.py replay
+
+.PHONY: final
+final:
+	$(PYTHON) scripts/tasks.py verify --final
+
+.PHONY: watch
+watch:
+	$(PYTHON) scripts/tasks.py watch

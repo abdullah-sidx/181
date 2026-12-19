@@ -6,6 +6,10 @@
 
 ---
 
+## Replay the response offline
+
+Open [figures/replay.html](figures/replay.html) locally after cloning. Switch fleet size and policy, scrub to the spot ignition, then compare remaining water and affected area at the cutoff. Regenerate another incident with `python scripts/tasks.py replay --scenario wind_shift --seed 1`. The initial risk overlay excludes future spot fires.
+
 ## Review the evidence
 
 [Quick path](docs/JUDGE_QUICKPATH.md) | [Results audit](docs/RESULTS_AUDIT.md) | [Paired episodes](results/comparison.json)
