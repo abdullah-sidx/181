@@ -1,17 +1,25 @@
 # FIRELINE — Wildfire Simulation & Firefighting Decision-Support Platform
 
-> **IMPORTANT — Data Provenance (Hour-12 Checkpoint):** All metrics reported in this checkpoint were produced on **development data** (`data_provenance: "dev"`). Organiser core simulation datasets arrive at Hour 12 and are swapped in without code changes via [`docs/CORE_DATA_SWAP.md`](docs/CORE_DATA_SWAP.md). All unit types in [`configs/units.yaml`](configs/units.yaml) and spread constants in [`configs/sim.yaml`](configs/sim.yaml) are explicitly flagged as assumptions pending core specifications.
+> **IMPORTANT — Data Provenance (Hour-12 Checkpoint):** All metrics reported in this checkpoint were produced on **development data** (`data_provenance: "dev"`). Organiser files are absent. Final integration requires a source-specific adapter and validation per [`docs/CORE_DATA_SWAP.md`](docs/CORE_DATA_SWAP.md). All unit types in [`configs/units.yaml`](configs/units.yaml) and spread constants in [`configs/sim.yaml`](configs/sim.yaml) are explicitly flagged as assumptions pending core specifications.
 
 **Event:** OOTY HACKS 2026 (24h Hackathon · Team **HackHere**)
 
 ---
+
+## Review the evidence
+
+[Quick path](docs/JUDGE_QUICKPATH.md) | [Results audit](docs/RESULTS_AUDIT.md) | [Paired episodes](results/comparison.json)
+
+The planner discounts threats a unit cannot reach this step. On the development scenarios it reduces average burned area against nearest-fire and static risk dispatch. A second ignition often remains active at the horizon. Resource and travel tradeoffs appear below.
+
+![Paired area comparison](figures/comparison_burned_area.png)
 
 ## Architecture
 
 ```mermaid
 flowchart LR
     D["Data Ingest & Cleaning\n(data/, configs/data_mapping.yaml)"] --> W["World Contract\n(world_dev.npz + meta.json)"]
-    W --> ML["Ignition Risk & Burn Prob\n(ml/, spatial-block CV)"]
+    W --> ML["Ignition Risk & Burn Prob\n(ml/, region-month CV)"]
     W --> SIM["Vectorised Fire Engine\n(sim/, CRN, Rothermel-inspired)"]
     SIM --> PL["Receding-Horizon Planner\n(planner/, ensemble + Hungarian)"]
     PL --> AG["Generic Units & Baselines\n(agents/, configs/units.yaml)"]
@@ -68,39 +76,58 @@ make verify
 <!-- BEGIN:EVIDENCE -->
 ### Planner vs Baselines (`data_provenance: "dev"`, `data/processed/world_dev.npz`, `n=30` paired CRN seeds)
 
-| Scenario | B0 Burned (ha) | B1 Burned (ha) | RH Burned (ha) | p (RH vs B1) | B1 Assets Prot. | RH Assets Prot. | p (Assets) | RH Contain (min) |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `calm` | 1487.2 | 967.3 | 99.9 | 4.11e-06 | 0.407 | 0.948 | 5.59e-09 | 211.7 |
-| `wind_shift` | 1790.7 | 1530.0 | 1120.7 | 0.0002 | 0.239 | 0.582 | 2.05e-07 | 449.0 |
-| `heatwave_low_humidity` | 1920.8 | 1812.8 | 1667.1 | 0.0008 | 0.214 | 0.427 | 9.31e-09 | 480.0 |
-| `second_spot_fire` | 1849.7 | 1561.2 | 1685.8 | 0.5577 | 0.273 | 0.325 | 0.0040 | 480.0 |
+| Scenario | B0 Burned (ha) | B1 Burned (ha) | B2 Burned (ha) | RH Burned (ha) | p (RH vs B1) | B1 Assets Prot. | RH Assets Prot. | p (Assets) | RH Contain (min) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `calm` | 1487.2 | 967.3 | 1060.7 | 50.2 | 3.88e-06 | 0.407 | 0.965 | 3.73e-09 | 153.3 |
+| `wind_shift` | 1790.7 | 1530.0 | 1590.8 | 170.3 | 1.92e-06 | 0.239 | 0.921 | 1.86e-09 | 235.7 |
+| `heatwave_low_humidity` | 1920.8 | 1812.8 | 1789.1 | 598.3 | 1.86e-09 | 0.214 | 0.791 | 1.86e-09 | 365.0 |
+| `second_spot_fire` | 1849.7 | 1561.2 | 1664.3 | 1119.5 | 2.37e-05 | 0.273 | 0.510 | 1.86e-09 | 477.7 |
+
+### Operational tradeoffs
+
+Times include the horizon for censored episodes. Tail area averages the worst ceiling-decile of runs. Water is in simulated charges.
+
+| Scenario | Dispatch | Worst decile ha | Mean min | Censored | Water | Firebreak cells | Travel km |
+|---|---|---:|---:|---:|---:|---:|---:|
+| calm | B1_greedy_nearest | 1480.7 | 434.7 | 86.7% | 64.2 | 0.8 | 23.52 |
+| calm | B2_static_risk | 1476.3 | 446.0 | 90.0% | 65.7 | 0.7 | 24.54 |
+| calm | optimised_rh | 109.0 | 153.3 | 0.0% | 17.7 | 1.0 | 15.53 |
+| wind_shift | B1_greedy_nearest | 1760.3 | 469.0 | 96.7% | 69.7 | 0.7 | 23.86 |
+| wind_shift | B2_static_risk | 1772.3 | 480.0 | 100.0% | 70.7 | 0.7 | 26.40 |
+| wind_shift | optimised_rh | 734.7 | 235.7 | 13.3% | 29.6 | 1.5 | 21.88 |
+| heatwave_low_humidity | B1_greedy_nearest | 1925.7 | 480.0 | 100.0% | 71.1 | 0.4 | 26.13 |
+| heatwave_low_humidity | B2_static_risk | 1929.7 | 480.0 | 100.0% | 70.3 | 0.6 | 27.74 |
+| heatwave_low_humidity | optimised_rh | 1537.7 | 365.0 | 50.0% | 45.4 | 3.7 | 31.35 |
+| second_spot_fire | B1_greedy_nearest | 1840.7 | 480.0 | 100.0% | 70.1 | 0.7 | 27.63 |
+| second_spot_fire | B2_static_risk | 1829.0 | 480.0 | 100.0% | 70.9 | 1.0 | 27.19 |
+| second_spot_fire | optimised_rh | 1537.7 | 477.7 | 96.7% | 54.6 | 2.5 | 41.72 |
 
 ### Planner Ablations (`data_provenance: "dev"`, `n=20` paired seeds, burned area ha)
 
-| Scenario | `full` | `no_ensemble` | `no_wind_forecast` | `greedy_assignment` | `direct_attack_only` |
-|---|---:|---:|---:|---:|---:|
-| `wind_shift` | 1096.8 | 1207.5 | 1065.8 | 824.4 | 996.0 |
-| `second_spot_fire` | 1684.4 | 1657.8 | 1675.0 | 1646.8 | 1635.8 |
+| Scenario | `full` | `no_delay_discount` | `no_ensemble` | `no_wind_forecast` | `greedy_assignment` | `direct_attack_only` |
+|---|---:|---:|---:|---:|---:|---:|
+| `wind_shift` | 158.9 | 1096.8 | 238.8 | 162.7 | 134.7 | 156.0 |
+| `second_spot_fire` | 1151.6 | 1684.4 | 1141.3 | 1161.4 | 1205.3 | 1034.2 |
 
-### Resource Sensitivity (`wind_shift`, `n=12`, runtime `393.82s`)
+### Resource Sensitivity (`wind_shift`, `n=12`, runtime `98.52s`)
 
 | Unit Count | B1 Burned (ha) | RH Burned (ha) | B1 Assets Prot. | RH Assets Prot. |
 |---:|---:|---:|---:|---:|
 | 0 | 1790.4 | 1790.4 | 0.165 | 0.165 |
-| 1 | 1786.5 | 1747.6 | 0.166 | 0.185 |
-| 2 | 1748.0 | 1649.9 | 0.171 | 0.297 |
-| 3 | 1666.0 | 1393.1 | 0.199 | 0.438 |
-| 5 | 1588.1 | 987.5 | 0.205 | 0.617 |
-| 7 | 1095.0 | 74.4 | 0.411 | 0.945 |
+| 1 | 1786.5 | 1735.5 | 0.166 | 0.188 |
+| 2 | 1748.0 | 1350.2 | 0.171 | 0.407 |
+| 3 | 1666.0 | 664.6 | 0.199 | 0.760 |
+| 5 | 1588.1 | 200.1 | 0.205 | 0.899 |
+| 7 | 1095.0 | 58.3 | 0.411 | 0.956 |
 
-### Ignition Risk Model (`data_provenance: "dev"`, frozen spatial-block val `n=61`)
+### Ignition Risk Model (`data_provenance: "dev"`, frozen region-month val `n=61`)
 
-| Feature Set | Model | Val ROC-AUC | Val PR-AUC | Val Brier |
+| Feature Set | Model | Val ROC-AUC [95% CI] | Val PR-AUC | Val Brier [95% CI] |
 |---|---|---:|---:|---:|
-| `weather_only` | `logistic_regression` | 0.7634 | 0.7822 | 0.1971 |
-| `weather_only` | `gradient_boosting` | 0.8796 | 0.8062 | 0.1239 |
-| `weather_plus_fwi` | `logistic_regression` | 0.9828 | 0.9839 | 0.0539 |
-| `weather_plus_fwi` | `gradient_boosting` | 0.9806 | 0.9649 | 0.0329 |
+| `weather_only` | `logistic_regression` | 0.7634 [0.6299, 0.871] | 0.7822 | 0.1971 [0.1504, 0.2519] |
+| `weather_only` | `gradient_boosting` | 0.8796 [0.7725, 0.97] | 0.8062 | 0.1239 [0.0617, 0.1992] |
+| `weather_plus_fwi` | `logistic_regression` | 0.9828 [0.9548, 1.0] | 0.9839 | 0.0539 [0.0265, 0.0841] |
+| `weather_plus_fwi` | `gradient_boosting` | 0.9806 [0.9387, 1.0] | 0.9649 | 0.0329 [0.0001, 0.0818] |
 
 ### Ensemble Burn-Probability Validation (`data_provenance: "dev"`, simulated truth caveat)
 
@@ -115,8 +142,11 @@ make verify
 | Use Case | Status | ID / Artifact | Measured Result |
 |---|---|---|---|
 | Smoke test (B-1) | `succeeded` | `7d60d803-e6b5-4b18-931b-8a5617e91551` | score 7.0 -> 8.4 (+20.0%, grade B->B) |
-| Use A: Ignition (B-4) | `running` | `a39c8d75-5914-4deb-a669-685e1a768246` | est. 2.0 credits; awaiting poll on Person B key for raw-vs-adapted delta |
-| Use B: Copilot (B-6) | `offline ready / live invent_submitted` | `results/adaption_copilot.json` | fallback agreement 1.00, validity 1.00, grounding 1.00 |
+| Use A: Ignition (B-4) | `running` | `a39c8d75-5914-4deb-a669-685e1a768246` | est. 2.0 credits; raw vs adapted results in ignition JSON when available |
+| Use B: Copilot (B-6) | `offline ready / live not_launched` | `results/adaption_copilot.json` | template consistency only, agreement 1.00, validity 1.00, grounding 1.00 |
+
+Offline simulation topic retrieval on 15 author-written queries scored 93.3% with original prompts and 86.7% after adding Adaption rewrites. Synthetic invent job status is `running`.
+
 
 ### Data Quality & Chaos-Cleaning Report
 
@@ -129,6 +159,6 @@ make verify
 ## Key Limitations & Honest Findings
 - **Development data only:** Core organiser datasets arrive at Hour 12 (`data_provenance: "dev"`). All results must be re-run after swapping into `data/raw/core/`.
 - **Placeholder parameters:** All firefighting unit parameters (`configs/units.yaml`) and spread coefficients (`configs/sim.yaml`) are flagged as assumptions.
-- **Mixed planner findings:** On `world_dev.npz`, `optimised_rh` beats `B1_greedy_nearest` strongly on burned area in `calm`, `wind_shift`, and `heatwave_low_humidity` and protects significantly more assets across all 4 scenarios — but on `second_spot_fire` both fleets saturate (burned area difference not significant), and in `wind_shift` ablations `greedy_assignment` outperformed Hungarian 1-to-1 matching (see injected table above and [`results/ablations.json`](results/ablations.json)). See [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md) and [`STATUS.md`](STATUS.md).
-- **Simulated propagation ground truth:** `results/ml_propagation.json` validates ensemble burn-probability maps against held-out simulated rollouts, not observed satellite perimeters.
-- **Adaption AI pending items:** Live smoke test (B-1) succeeded (`7d60d803-e6b5-4b18-931b-8a5617e91551`). Use A (`dataset-a39c8d75-5914-4deb-a669-685e1a768246-1797702611055`) is submitted (`status: "running"`) and awaits polling with Person B's `ADAPTION_API_KEY`. Use B live fine-tune awaits Person A's `ADAPTION_API_KEY`; the deterministic template fallback is built, benchmarked, and committed.
+- The delayed spot fire remains difficult to contain. Travel increases under heat and secondary ignition. See [results audit](docs/RESULTS_AUDIT.md).
+- Forecasts use simulated reference footprints. The weather-only model estimates fire-day occurrence on the historical dataset.
+- Live Adaption evidence and current limitations are in [integration notes](ADAPTION_INTEGRATION.md).

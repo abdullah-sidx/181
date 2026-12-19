@@ -86,3 +86,21 @@ def test_compare_raw_vs_adapted_rejects_val_block_in_train() -> None:
     val_row = df.loc[df["split"] == "val"].iloc[[0]].copy()
     with pytest.raises(AssertionError, match="Leakage"):
         compare_raw_vs_adapted(FROZEN_PARQUET, val_row)
+
+def test_hidden_val_block_even_if_original_is_train(tmp_path):
+    data = pd.read_parquet(FROZEN_PARQUET)
+    train = data[data.split == "train"]
+    forbidden = set(data[data.split == "val"].block_id)
+    path = tmp_path / "output.jsonl"
+    path.write_text(json.dumps({"block_id": train.iloc[0].block_id,
+                                "original_prompt": "block_id=" + train.iloc[0].block_id,
+                                "enhanced_prompt": "block_id=" + sorted(forbidden)[0]}))
+    with pytest.raises(RuntimeError, match="Leakage"):
+        extract_features_from_adapted_jsonl(path, forbidden_val_blocks=forbidden, fallback_raw_train=train)
+
+
+def test_adaption_topics_rebuild_offline():
+    from fireline.adaption.topics import benchmark, index_rows, route
+    assert len(index_rows(True)) == 2 * len(index_rows(False))
+    assert route([""]) == ["unknown"]
+    assert all(row["query"] not in {text for _, text in index_rows()} for row in benchmark()["cases"])

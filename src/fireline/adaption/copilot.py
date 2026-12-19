@@ -133,6 +133,6 @@ def evaluate_fallback_on_holdout(val_records: list[dict[str, Any]]) -> dict[str,
         },
         "note": (
             "Template fallback deterministically formats planner outputs (1.0 agreement by construction); "
-            "live fine-tuned LLM vs base-model benchmark requires ADAPTION_API_KEY."
+            "No LLM benchmark was run."
         ),
     }

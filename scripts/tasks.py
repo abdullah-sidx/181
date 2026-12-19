@@ -182,6 +182,7 @@ def build_parser() -> argparse.ArgumentParser:
         if name == "evaluate":
             target.add_argument("--quick", action="store_true")
 
+    sub.add_parser("topic").add_argument("query")
     p_test = sub.add_parser("test")
     p_test.add_argument("extra", nargs=argparse.REMAINDER, help="Extra arguments passed to pytest")
 
@@ -199,6 +200,11 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if not hasattr(args, "extra"):
         args.extra = []
+    if args.target == "topic":
+        sys.path.insert(0, str(ROOT / "src"))
+        from fireline.adaption.topics import route
+        print("Simulation topic:", route([args.query])[0])
+        return 0
     dispatch = {
         "setup": cmd_setup,
         "data": cmd_data,

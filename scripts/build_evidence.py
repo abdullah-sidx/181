@@ -56,8 +56,8 @@ def render_evidence_markdown() -> str:
         lines.extend([
             f"### Planner vs Baselines (`data_provenance: \"{prov}\"`, `{world_src}`, `n={n_seeds}` paired CRN seeds)",
             "",
-            "| Scenario | B0 Burned (ha) | B1 Burned (ha) | RH Burned (ha) | p (RH vs B1) | B1 Assets Prot. | RH Assets Prot. | p (Assets) | RH Contain (min) |",
-            "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+            "| Scenario | B0 Burned (ha) | B1 Burned (ha) | B2 Burned (ha) | RH Burned (ha) | p (RH vs B1) | B1 Assets Prot. | RH Assets Prot. | p (Assets) | RH Contain (min) |",
+            "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         ])
         for sc, d in comp.get("scenarios", {}).items():
             pols = d["policies"]
@@ -66,6 +66,7 @@ def render_evidence_markdown() -> str:
                 f"| `{sc}` "
                 f"| {_fmt_num(pols['B0_no_intervention']['burned_area_ha']['mean'])} "
                 f"| {_fmt_num(pols['B1_greedy_nearest']['burned_area_ha']['mean'])} "
+                f"| {_fmt_num(pols['B2_static_risk']['burned_area_ha']['mean'])} "
                 f"| {_fmt_num(pols['optimised_rh']['burned_area_ha']['mean'])} "
                 f"| {_fmt_p(pt['burned_area_ha']['p_value'])} "
                 f"| {_fmt_num(pols['B1_greedy_nearest']['assets_protected_ratio']['mean'], 3)} "
@@ -75,20 +76,40 @@ def render_evidence_markdown() -> str:
             )
         lines.append("")
 
+        lines += [
+            "### Operational tradeoffs",
+            "",
+            "Times include the horizon for censored episodes. Tail area averages the worst ceiling-decile of runs. Water is in simulated charges.",
+            "",
+            "| Scenario | Dispatch | Worst decile ha | Mean min | Censored | Water | Firebreak cells | Travel km |",
+            "|---|---|---:|---:|---:|---:|---:|---:|",
+        ]
+        for sc, d in comp["scenarios"].items():
+            for policy, m in d["policies"].items():
+                if policy.startswith("B0"):
+                    continue
+                lines.append(
+                    f"| {sc} | {policy} | {m['worst_decile_mean_ha']:.1f} | {m['containment_time_min']['mean']:.1f} "
+                    f"| {m['censored_fraction']:.1%} | {m['water_used']['mean']:.1f} "
+                    f"| {m['firebreak_cells']['mean']:.1f} | {m['travel_m']['mean']/1000:.2f} |"
+                )
+        lines.append("")
+
     abl = _load("ablations.json")
     if abl:
         n_ab = abl.get("seed_info", {}).get("n_seeds", "?")
         lines.extend([
             f"### Planner Ablations (`data_provenance: \"{abl.get('data_provenance', '?')}\"`, `n={n_ab}` paired seeds, burned area ha)",
             "",
-            "| Scenario | `full` | `no_ensemble` | `no_wind_forecast` | `greedy_assignment` | `direct_attack_only` |",
-            "|---|---:|---:|---:|---:|---:|",
+            "| Scenario | `full` | `no_delay_discount` | `no_ensemble` | `no_wind_forecast` | `greedy_assignment` | `direct_attack_only` |",
+            "|---|---:|---:|---:|---:|---:|---:|",
         ])
         for sc, d in abl.get("scenarios", {}).items():
             vs = d["variants"]
             lines.append(
                 f"| `{sc}` "
                 f"| {_fmt_num(vs['full']['burned_area_ha']['mean'])} "
+                f"| {_fmt_num(vs['no_delay_discount']['burned_area_ha']['mean'])} "
                 f"| {_fmt_num(vs['no_ensemble']['burned_area_ha']['mean'])} "
                 f"| {_fmt_num(vs['no_wind_forecast']['burned_area_ha']['mean'])} "
                 f"| {_fmt_num(vs['greedy_assignment']['burned_area_ha']['mean'])} "
@@ -117,9 +138,9 @@ def render_evidence_markdown() -> str:
     ml = _load("ml_metrics.json")
     if ml:
         lines.extend([
-            f"### Ignition Risk Model (`data_provenance: \"{ml.get('data_provenance', '?')}\"`, frozen spatial-block val `n={ml.get('dataset', {}).get('val_rows', '?')}`)",
+            f"### Ignition Risk Model (`data_provenance: \"{ml.get('data_provenance', '?')}\"`, frozen region-month val `n={ml.get('dataset', {}).get('val_rows', '?')}`)",
             "",
-            "| Feature Set | Model | Val ROC-AUC | Val PR-AUC | Val Brier |",
+            "| Feature Set | Model | Val ROC-AUC [95% CI] | Val PR-AUC | Val Brier [95% CI] |",
             "|---|---|---:|---:|---:|",
         ])
         for fset, models in ml.get("experiments", {}).items():
@@ -127,9 +148,9 @@ def render_evidence_markdown() -> str:
                 hv = mdata["frozen_val_holdout"]
                 lines.append(
                     f"| `{fset}` | `{mname}` "
-                    f"| {_fmt_num(hv['roc_auc'], 4)} "
+                    f"| {_fmt_num(hv['roc_auc'], 4)} {hv['roc_auc_ci95']} "
                     f"| {_fmt_num(hv['pr_auc'], 4)} "
-                    f"| {_fmt_num(hv['brier'], 4)} |"
+                    f"| {_fmt_num(hv['brier'], 4)} {hv['brier_ci95']} |"
                 )
         lines.append("")
 
@@ -173,7 +194,7 @@ def render_evidence_markdown() -> str:
         st = ar.get("status_response", {}).get("status", "unknown")
         lines.append(
             f"| Use A: Ignition (B-4) | `{st}` | `{ar.get('output_dataset_id', '—')}` "
-            f"| est. {_fmt_num(ar.get('estimated_credits'), 1)} credits; awaiting poll on Person B key for raw-vs-adapted delta |"
+            f"| est. {_fmt_num(ar.get('estimated_credits'), 1)} credits; raw vs adapted results in ignition JSON when available |"
         )
     if copilot:
         ob = copilot.get("offline_benchmark", {}).get("template_fallback", {})
@@ -181,12 +202,24 @@ def render_evidence_markdown() -> str:
         lines.append(
             f"| Use B: Copilot (B-6) | `offline ready / live {lf.get('status', 'pending')}` "
             f"| `results/adaption_copilot.json` "
-            f"| fallback agreement {_fmt_num(ob.get('action_agreement'), 2)}, "
+            f"| template consistency only, agreement {_fmt_num(ob.get('action_agreement'), 2)}, "
             f"validity {_fmt_num(ob.get('constraint_validity'), 2)}, "
             f"grounding {_fmt_num(ob.get('grounding_score'), 2)} |"
         )
     lines.append("")
 
+    if copilot and "topic_retrieval" in copilot:
+        tr = copilot["topic_retrieval"]
+        lines += [
+            f"Offline simulation topic retrieval on {len(tr['cases'])} author-written queries scored "
+            f"{tr['original']['accuracy']:.1%} with original prompts and {tr['augmented']['accuracy']:.1%} "
+            f"after adding Adaption rewrites. Synthetic invent job status is "
+            f"`{copilot.get('live_invent_run', {}).get('status', 'unknown')}`.",
+            "",
+        ]
+    for model, scores in (use_a.get("raw_vs_adapted_eval") or {}).get("models", {}).items():
+        lines.append(f"- {model} adapted minus raw on frozen validation = `{scores['delta_adapted_minus_raw']}`")
+    lines.append("")
     dqr = _load("data_quality_report.json")
     if dqr:
         cr = dqr.get("chaos_cleaning_report", {})

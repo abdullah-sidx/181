@@ -58,3 +58,5 @@ Chronological log of significant decisions, trade-offs, and verified mismatches 
 
 ## D-008 Dispatch and evaluation
 Quick paired trials on the development scenarios supported discounting threat by travel time beyond first-step reach. Retain the original score as no_delay_discount. Use static fuel and asset priorities as B2. Report mean of the worst ceiling-decile episodes and keep all seed outcomes. Scenarios and seeds were inspected during development, so these comparisons are exploratory.
+## D-009 Adaption cost and evidence
+The installed SDK and https://docs.adaptionlabs.ai/autoscientist/overview/ support training. list_models succeeded. Unlike datasets.adapt, autoscientist.create exposes no estimate flag or hard credit limit in this version. No training submitted. Keep invent status separate from training and preserve it across offline rebuilds. Use real cached enhanced prompts for a retrieval ablation.

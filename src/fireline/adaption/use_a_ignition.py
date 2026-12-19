@@ -118,15 +118,19 @@ def extract_features_from_adapted_jsonl(
         obj = json.loads(line)
 
         enhanced = str(obj.get("rephrased_prompt") or obj.get("prompt") or "")
-        original = str(obj.get("original_prompt") or "")
-        completion = str(obj.get("final_completion") or obj.get("completion") or "").lower()
+        original = str(obj.get("original_prompt") or obj.get("prompt") or "")
+        completion = str(obj.get("final_completion") or obj.get("enhanced_completion") or obj.get("completion") or "").lower()
 
         # Check leakage against BOTH enhanced and original text + explicit block_id field
-        block_m = _KV_PATTERNS["block_id"].search(original) or _KV_PATTERNS["block_id"].search(enhanced)
-        block_val = str(obj.get("block_id") or (block_m.group(1) if block_m else ""))
-        if block_val in forbidden_val_blocks:
-            parse_stats["val_block_violations"] += 1
-            raise RuntimeError(f"Leakage violation: val block '{block_val}' found in adapted output!")
+        blocks = {str(obj.get("block_id") or "")}
+        for field in ("original_prompt", "prompt", "enhanced_prompt", "completion", "enhanced_completion", "final_completion"):
+            blocks.update(_KV_PATTERNS["block_id"].findall(str(obj.get(field) or "")))
+        if blocks & forbidden_val_blocks:
+            raise RuntimeError("Leakage violation: validation block found in adapted output")
+        blocks.discard("")
+        if len(blocks) > 1:
+            raise ValueError("Conflicting training block IDs")
+        block_val = next(iter(blocks), "")
 
         extracted: dict[str, float] = {}
         source_used: Optional[str] = None

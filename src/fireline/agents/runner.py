@@ -389,9 +389,9 @@ def run_episode(
 
 
 
-def write_decision_log(records: Sequence[DecisionRecord], path: str | Path) -> Path:
+def write_decision_log(records: Sequence[DecisionRecord], path: str | Path, *, metadata: dict | None = None) -> Path:
     dest = Path(path)
     dest.parent.mkdir(parents=True, exist_ok=True)
-    lines = [r.to_json() for r in records]
+    lines = [json.dumps({**(metadata or {}), **r.to_dict()}) for r in records]
     dest.write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
     return dest

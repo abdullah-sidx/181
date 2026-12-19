@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-19T14:46:44.914925+00:00",
-  "git_commit": "3c62bc9",
+  "generated_at": "2026-12-19T19:54:25.377960+00:00",
+  "git_commit": "61149f6",
   "seed_info": {
     "seed_start": 0,
     "n_seeds": 12,
@@ -24,13 +24,28 @@
   "data_provenance": "dev",
   "world_source": "data/processed/world_dev.npz",
   "scenario": "wind_shift",
-  "runtime_seconds": 393.82,
+  "runtime_seconds": 98.52,
   "sweeps": {
     "unit_count": [
       {
         "value": 0,
         "B1_greedy_nearest": {
           "n_seeds": 12,
+          "worst_decile_mean_ha": 1824.5,
+          "water_used": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0,
+            "median": 0.0
+          },
+          "firebreak_cells": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0,
+            "median": 0.0
+          },
           "burned_area_ha": {
             "mean": 1790.4167,
             "ci_low": 1778.4167,
@@ -70,6 +85,21 @@
         },
         "optimised_rh": {
           "n_seeds": 12,
+          "worst_decile_mean_ha": 1824.5,
+          "water_used": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0,
+            "median": 0.0
+          },
+          "firebreak_cells": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0,
+            "median": 0.0
+          },
           "burned_area_ha": {
             "mean": 1790.4167,
             "ci_low": 1778.4167,
@@ -112,6 +142,21 @@
         "value": 1,
         "B1_greedy_nearest": {
           "n_seeds": 12,
+          "worst_decile_mean_ha": 1820.5,
+          "water_used": {
+            "mean": 8.0,
+            "ci_low": 8.0,
+            "ci_high": 8.0,
+            "std": 0.0,
+            "median": 8.0
+          },
+          "firebreak_cells": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0,
+            "median": 0.0
+          },
           "burned_area_ha": {
             "mean": 1786.5,
             "ci_low": 1774.5,
@@ -151,19 +196,34 @@
         },
         "optimised_rh": {
           "n_seeds": 12,
+          "worst_decile_mean_ha": 1774.5,
+          "water_used": {
+            "mean": 8.0,
+            "ci_low": 8.0,
+            "ci_high": 8.0,
+            "std": 0.0,
+            "median": 8.0
+          },
+          "firebreak_cells": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0,
+            "median": 0.0
+          },
           "burned_area_ha": {
-            "mean": 1747.5833,
-            "ci_low": 1729.9167,
-            "ci_high": 1764.4208,
-            "std": 32.1034,
-            "median": 1754.5
+            "mean": 1735.5,
+            "ci_low": 1711.6667,
+            "ci_high": 1754.8354,
+            "std": 40.178,
+            "median": 1749.5
           },
           "assets_protected_ratio": {
-            "mean": 0.1846,
-            "ci_low": 0.1778,
-            "ci_high": 0.1914,
-            "std": 0.0127,
-            "median": 0.1848
+            "mean": 0.188,
+            "ci_low": 0.1786,
+            "ci_high": 0.1975,
+            "std": 0.0173,
+            "median": 0.1882
           },
           "containment_time_min": {
             "mean": 480.0,
@@ -181,11 +241,11 @@
             "median": 8.0
           },
           "travel_m": {
-            "mean": 8759.1877,
-            "ci_low": 8321.8947,
-            "ci_high": 9227.8506,
-            "std": 823.8591,
-            "median": 8635.396
+            "mean": 7537.3909,
+            "ci_low": 7047.4615,
+            "ci_high": 8042.6979,
+            "std": 948.8794,
+            "median": 7218.9341
           }
         }
       },
@@ -193,6 +253,21 @@
         "value": 2,
         "B1_greedy_nearest": {
           "n_seeds": 12,
+          "worst_decile_mean_ha": 1810.5,
+          "water_used": {
+            "mean": 27.75,
+            "ci_low": 27.25,
+            "ci_high": 28.0,
+            "std": 0.866,
+            "median": 28.0
+          },
+          "firebreak_cells": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0,
+            "median": 0.0
+          },
           "burned_area_ha": {
             "mean": 1748.0,
             "ci_low": 1716.9167,
@@ -232,41 +307,56 @@
         },
         "optimised_rh": {
           "n_seeds": 12,
+          "worst_decile_mean_ha": 1634.5,
+          "water_used": {
+            "mean": 22.9167,
+            "ci_low": 20.6667,
+            "ci_high": 24.5,
+            "std": 3.6045,
+            "median": 24.0
+          },
+          "firebreak_cells": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0,
+            "median": 0.0
+          },
           "burned_area_ha": {
-            "mean": 1649.9167,
-            "ci_low": 1573.7479,
-            "ci_high": 1709.1792,
-            "std": 123.9571,
-            "median": 1688.5
+            "mean": 1350.25,
+            "ci_low": 1088.4146,
+            "ci_high": 1529.25,
+            "std": 427.6554,
+            "median": 1474.0
           },
           "assets_protected_ratio": {
-            "mean": 0.2968,
-            "ci_low": 0.2652,
-            "ci_high": 0.327,
-            "std": 0.0588,
-            "median": 0.2873
+            "mean": 0.4069,
+            "ci_low": 0.3122,
+            "ci_high": 0.5356,
+            "std": 0.2067,
+            "median": 0.3333
           },
           "containment_time_min": {
-            "mean": 480.0,
-            "ci_low": 480.0,
+            "mean": 457.5,
+            "ci_low": 412.5,
             "ci_high": 480.0,
-            "std": 0.0,
+            "std": 77.9423,
             "median": 480.0
           },
-          "censored_fraction": 1.0,
+          "censored_fraction": 0.9167,
           "resource_use": {
-            "mean": 19.25,
-            "ci_low": 17.7479,
-            "ci_high": 20.5854,
-            "std": 2.6671,
-            "median": 19.5
+            "mean": 22.9167,
+            "ci_low": 20.6667,
+            "ci_high": 24.5,
+            "std": 3.6045,
+            "median": 24.0
           },
           "travel_m": {
-            "mean": 18743.2575,
-            "ci_low": 17726.3692,
-            "ci_high": 19766.5803,
-            "std": 1834.8207,
-            "median": 18884.3684
+            "mean": 16225.9939,
+            "ci_low": 14648.6884,
+            "ci_high": 17560.472,
+            "std": 2645.4546,
+            "median": 16387.2709
           }
         }
       },
@@ -274,6 +364,21 @@
         "value": 3,
         "B1_greedy_nearest": {
           "n_seeds": 12,
+          "worst_decile_mean_ha": 1760.0,
+          "water_used": {
+            "mean": 47.4167,
+            "ci_low": 46.9167,
+            "ci_high": 47.8333,
+            "std": 0.793,
+            "median": 48.0
+          },
+          "firebreak_cells": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0,
+            "median": 0.0
+          },
           "burned_area_ha": {
             "mean": 1666.0,
             "ci_low": 1619.0812,
@@ -313,41 +418,56 @@
         },
         "optimised_rh": {
           "n_seeds": 12,
+          "worst_decile_mean_ha": 1552.5,
+          "water_used": {
+            "mean": 31.0833,
+            "ci_low": 24.8313,
+            "ci_high": 36.3333,
+            "std": 10.2908,
+            "median": 36.0
+          },
+          "firebreak_cells": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0,
+            "median": 0.0
+          },
           "burned_area_ha": {
-            "mean": 1393.0833,
-            "ci_low": 1282.8813,
-            "ci_high": 1494.8375,
-            "std": 199.8215,
-            "median": 1376.5
+            "mean": 664.5833,
+            "ci_low": 383.6604,
+            "ci_high": 953.7042,
+            "std": 527.3597,
+            "median": 673.0
           },
           "assets_protected_ratio": {
-            "mean": 0.438,
-            "ci_low": 0.3503,
-            "ci_high": 0.5252,
-            "std": 0.1636,
-            "median": 0.4569
+            "mean": 0.7602,
+            "ci_low": 0.6325,
+            "ci_high": 0.8777,
+            "std": 0.2289,
+            "median": 0.7933
           },
           "containment_time_min": {
-            "mean": 480.0,
-            "ci_low": 480.0,
-            "ci_high": 480.0,
-            "std": 0.0,
+            "mean": 390.0,
+            "ci_low": 308.3333,
+            "ci_high": 458.3333,
+            "std": 135.0421,
             "median": 480.0
           },
-          "censored_fraction": 1.0,
+          "censored_fraction": 0.6667,
           "resource_use": {
-            "mean": 28.6667,
-            "ci_low": 27.0833,
-            "ci_high": 30.4167,
-            "std": 3.0551,
-            "median": 28.0
+            "mean": 31.0833,
+            "ci_low": 24.8313,
+            "ci_high": 36.3333,
+            "std": 10.2908,
+            "median": 36.0
           },
           "travel_m": {
-            "mean": 30108.7926,
-            "ci_low": 29108.2175,
-            "ci_high": 31146.2415,
-            "std": 1913.9095,
-            "median": 29674.4213
+            "mean": 22051.1169,
+            "ci_low": 18627.067,
+            "ci_high": 24991.9209,
+            "std": 5699.3472,
+            "median": 24618.4287
           }
         }
       },
@@ -355,6 +475,21 @@
         "value": 5,
         "B1_greedy_nearest": {
           "n_seeds": 12,
+          "worst_decile_mean_ha": 1770.0,
+          "water_used": {
+            "mean": 71.5,
+            "ci_low": 70.9167,
+            "ci_high": 71.9167,
+            "std": 0.9045,
+            "median": 72.0
+          },
+          "firebreak_cells": {
+            "mean": 0.8333,
+            "ci_low": 0.25,
+            "ci_high": 1.5,
+            "std": 1.1146,
+            "median": 0.0
+          },
           "burned_area_ha": {
             "mean": 1588.0833,
             "ci_low": 1496.4979,
@@ -394,41 +529,56 @@
         },
         "optimised_rh": {
           "n_seeds": 12,
+          "worst_decile_mean_ha": 762.0,
+          "water_used": {
+            "mean": 29.6667,
+            "ci_low": 22.5813,
+            "ci_high": 37.4187,
+            "std": 14.5123,
+            "median": 24.0
+          },
+          "firebreak_cells": {
+            "mean": 2.0,
+            "ci_low": 1.0,
+            "ci_high": 3.25,
+            "std": 2.132,
+            "median": 1.5
+          },
           "burned_area_ha": {
-            "mean": 987.5,
-            "ci_low": 646.4937,
-            "ci_high": 1273.9646,
-            "std": 560.658,
-            "median": 1140.0
+            "mean": 200.0833,
+            "ci_low": 76.9125,
+            "ci_high": 345.35,
+            "std": 266.4946,
+            "median": 64.5
           },
           "assets_protected_ratio": {
-            "mean": 0.6173,
-            "ci_low": 0.4991,
-            "ci_high": 0.749,
-            "std": 0.2281,
-            "median": 0.5465
+            "mean": 0.8994,
+            "ci_low": 0.8296,
+            "ci_high": 0.9529,
+            "std": 0.1252,
+            "median": 0.9484
           },
           "containment_time_min": {
-            "mean": 429.1667,
-            "ci_low": 371.6667,
-            "ci_high": 480.0,
-            "std": 93.6588,
-            "median": 480.0
+            "mean": 238.3333,
+            "ci_low": 176.6667,
+            "ci_high": 305.0,
+            "std": 125.4688,
+            "median": 175.0
           },
-          "censored_fraction": 0.75,
+          "censored_fraction": 0.1667,
           "resource_use": {
-            "mean": 41.9167,
-            "ci_low": 37.6667,
-            "ci_high": 46.0,
-            "std": 7.7279,
-            "median": 41.0
+            "mean": 31.6667,
+            "ci_low": 23.9146,
+            "ci_high": 40.4167,
+            "std": 16.0019,
+            "median": 24.5
           },
           "travel_m": {
-            "mean": 40659.5062,
-            "ci_low": 35410.999,
-            "ci_high": 44905.1928,
-            "std": 8630.8941,
-            "median": 44769.081
+            "mean": 21908.9428,
+            "ci_low": 17235.9291,
+            "ci_high": 26921.9493,
+            "std": 9396.6684,
+            "median": 17361.7946
           }
         }
       },
@@ -436,6 +586,21 @@
         "value": 7,
         "B1_greedy_nearest": {
           "n_seeds": 12,
+          "worst_decile_mean_ha": 1676.0,
+          "water_used": {
+            "mean": 85.75,
+            "ci_low": 67.2479,
+            "ci_high": 98.4167,
+            "std": 28.8795,
+            "median": 98.0
+          },
+          "firebreak_cells": {
+            "mean": 0.25,
+            "ci_low": 0.0,
+            "ci_high": 0.5833,
+            "std": 0.6216,
+            "median": 0.0
+          },
           "burned_area_ha": {
             "mean": 1095.0,
             "ci_low": 766.3333,
@@ -475,41 +640,56 @@
         },
         "optimised_rh": {
           "n_seeds": 12,
+          "worst_decile_mean_ha": 97.5,
+          "water_used": {
+            "mean": 23.5,
+            "ci_low": 20.5833,
+            "ci_high": 26.5833,
+            "std": 5.7128,
+            "median": 24.0
+          },
+          "firebreak_cells": {
+            "mean": 2.1667,
+            "ci_low": 1.3333,
+            "ci_high": 3.0833,
+            "std": 1.5859,
+            "median": 2.0
+          },
           "burned_area_ha": {
-            "mean": 74.4167,
-            "ci_low": 56.3313,
-            "ci_high": 94.9208,
-            "std": 36.4878,
-            "median": 76.5
+            "mean": 58.3333,
+            "ci_low": 47.4958,
+            "ci_high": 70.7521,
+            "std": 22.2602,
+            "median": 55.0
           },
           "assets_protected_ratio": {
-            "mean": 0.9446,
-            "ci_low": 0.9365,
-            "ci_high": 0.9527,
-            "std": 0.0148,
-            "median": 0.9464
+            "mean": 0.9557,
+            "ci_low": 0.9468,
+            "ci_high": 0.9637,
+            "std": 0.016,
+            "median": 0.9562
           },
           "containment_time_min": {
-            "mean": 170.0,
-            "ci_low": 151.6667,
-            "ci_high": 190.0,
-            "std": 35.162,
-            "median": 165.0
+            "mean": 148.3333,
+            "ci_low": 132.5,
+            "ci_high": 167.5,
+            "std": 33.2575,
+            "median": 140.0
           },
           "censored_fraction": 0.0,
           "resource_use": {
-            "mean": 27.5,
-            "ci_low": 24.0833,
-            "ci_high": 31.1687,
-            "std": 6.7487,
-            "median": 28.0
+            "mean": 25.6667,
+            "ci_low": 22.3333,
+            "ci_high": 29.5,
+            "std": 6.6788,
+            "median": 25.0
           },
           "travel_m": {
-            "mean": 26490.2822,
-            "ci_low": 23724.0738,
-            "ci_high": 29557.3896,
-            "std": 5378.31,
-            "median": 25677.2839
+            "mean": 23320.8023,
+            "ci_low": 20889.7931,
+            "ci_high": 26220.2007,
+            "std": 4983.2295,
+            "median": 22300.0338
           }
         }
       }
@@ -519,6 +699,21 @@
         "value": 0.5,
         "B1_greedy_nearest": {
           "n_seeds": 12,
+          "worst_decile_mean_ha": 1759.0,
+          "water_used": {
+            "mean": 48.8333,
+            "ci_low": 45.6646,
+            "ci_high": 52.0021,
+            "std": 5.7656,
+            "median": 47.0
+          },
+          "firebreak_cells": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0,
+            "median": 0.0
+          },
           "burned_area_ha": {
             "mean": 1674.1667,
             "ci_low": 1614.2375,
@@ -558,19 +753,34 @@
         },
         "optimised_rh": {
           "n_seeds": 12,
+          "worst_decile_mean_ha": 1752.5,
+          "water_used": {
+            "mean": 25.6667,
+            "ci_low": 24.25,
+            "ci_high": 27.1667,
+            "std": 2.7414,
+            "median": 25.0
+          },
+          "firebreak_cells": {
+            "mean": 1.75,
+            "ci_low": 1.1667,
+            "ci_high": 2.5,
+            "std": 1.2881,
+            "median": 1.5
+          },
           "burned_area_ha": {
-            "mean": 1729.8333,
-            "ci_low": 1707.6646,
-            "ci_high": 1752.0021,
-            "std": 40.8697,
-            "median": 1729.5
+            "mean": 1534.6667,
+            "ci_low": 1466.5812,
+            "ci_high": 1601.0021,
+            "std": 125.8891,
+            "median": 1485.5
           },
           "assets_protected_ratio": {
-            "mean": 0.1845,
-            "ci_low": 0.1748,
-            "ci_high": 0.1982,
-            "std": 0.0223,
-            "median": 0.1773
+            "mean": 0.254,
+            "ci_low": 0.2233,
+            "ci_high": 0.2879,
+            "std": 0.0609,
+            "median": 0.2412
           },
           "containment_time_min": {
             "mean": 480.0,
@@ -581,18 +791,18 @@
           },
           "censored_fraction": 1.0,
           "resource_use": {
-            "mean": 13.3333,
-            "ci_low": 11.9167,
-            "ci_high": 15.0,
-            "std": 2.871,
-            "median": 12.0
+            "mean": 27.4167,
+            "ci_low": 26.0833,
+            "ci_high": 28.75,
+            "std": 2.503,
+            "median": 27.5
           },
           "travel_m": {
-            "mean": 26634.2851,
-            "ci_low": 25986.9691,
-            "ci_high": 27344.5519,
-            "std": 1267.4308,
-            "median": 26349.9788
+            "mean": 24468.6899,
+            "ci_low": 23577.1813,
+            "ci_high": 25251.9148,
+            "std": 1569.5506,
+            "median": 25077.4651
           }
         }
       },
@@ -600,6 +810,21 @@
         "value": 0.75,
         "B1_greedy_nearest": {
           "n_seeds": 12,
+          "worst_decile_mean_ha": 1743.0,
+          "water_used": {
+            "mean": 67.5833,
+            "ci_low": 65.5833,
+            "ci_high": 69.3333,
+            "std": 3.4234,
+            "median": 69.0
+          },
+          "firebreak_cells": {
+            "mean": 0.0833,
+            "ci_low": 0.0,
+            "ci_high": 0.25,
+            "std": 0.2887,
+            "median": 0.0
+          },
           "burned_area_ha": {
             "mean": 1657.3333,
             "ci_low": 1599.3312,
@@ -639,19 +864,34 @@
         },
         "optimised_rh": {
           "n_seeds": 12,
+          "worst_decile_mean_ha": 1377.0,
+          "water_used": {
+            "mean": 43.5833,
+            "ci_low": 41.9167,
+            "ci_high": 45.1667,
+            "std": 3.1176,
+            "median": 44.0
+          },
+          "firebreak_cells": {
+            "mean": 1.0833,
+            "ci_low": 0.3333,
+            "ci_high": 1.8333,
+            "std": 1.379,
+            "median": 0.5
+          },
           "burned_area_ha": {
-            "mean": 1630.9167,
-            "ci_low": 1562.0,
-            "ci_high": 1693.4188,
-            "std": 117.623,
-            "median": 1649.5
+            "mean": 985.4167,
+            "ci_low": 830.0813,
+            "ci_high": 1139.1104,
+            "std": 284.911,
+            "median": 908.0
           },
           "assets_protected_ratio": {
-            "mean": 0.2854,
-            "ci_low": 0.2457,
-            "ci_high": 0.3229,
-            "std": 0.0703,
-            "median": 0.281
+            "mean": 0.5716,
+            "ci_low": 0.483,
+            "ci_high": 0.6609,
+            "std": 0.1633,
+            "median": 0.5626
           },
           "containment_time_min": {
             "mean": 480.0,
@@ -662,18 +902,18 @@
           },
           "censored_fraction": 1.0,
           "resource_use": {
-            "mean": 27.5833,
-            "ci_low": 23.25,
-            "ci_high": 32.25,
-            "std": 8.0955,
-            "median": 28.5
+            "mean": 44.6667,
+            "ci_low": 43.1667,
+            "ci_high": 46.0,
+            "std": 2.7414,
+            "median": 45.5
           },
           "travel_m": {
-            "mean": 36128.5872,
-            "ci_low": 35069.6214,
-            "ci_high": 37453.772,
-            "std": 2133.3423,
-            "median": 35759.5458
+            "mean": 32181.731,
+            "ci_low": 31279.6417,
+            "ci_high": 33049.5517,
+            "std": 1634.5211,
+            "median": 31552.6201
           }
         }
       },
@@ -681,6 +921,21 @@
         "value": 1.0,
         "B1_greedy_nearest": {
           "n_seeds": 12,
+          "worst_decile_mean_ha": 1770.0,
+          "water_used": {
+            "mean": 71.5,
+            "ci_low": 70.9167,
+            "ci_high": 71.9167,
+            "std": 0.9045,
+            "median": 72.0
+          },
+          "firebreak_cells": {
+            "mean": 0.8333,
+            "ci_low": 0.25,
+            "ci_high": 1.5,
+            "std": 1.1146,
+            "median": 0.0
+          },
           "burned_area_ha": {
             "mean": 1588.0833,
             "ci_low": 1496.4979,
@@ -720,41 +975,56 @@
         },
         "optimised_rh": {
           "n_seeds": 12,
+          "worst_decile_mean_ha": 762.0,
+          "water_used": {
+            "mean": 29.6667,
+            "ci_low": 22.5813,
+            "ci_high": 37.4187,
+            "std": 14.5123,
+            "median": 24.0
+          },
+          "firebreak_cells": {
+            "mean": 2.0,
+            "ci_low": 1.0,
+            "ci_high": 3.25,
+            "std": 2.132,
+            "median": 1.5
+          },
           "burned_area_ha": {
-            "mean": 987.5,
-            "ci_low": 646.4937,
-            "ci_high": 1273.9646,
-            "std": 560.658,
-            "median": 1140.0
+            "mean": 200.0833,
+            "ci_low": 76.9125,
+            "ci_high": 345.35,
+            "std": 266.4946,
+            "median": 64.5
           },
           "assets_protected_ratio": {
-            "mean": 0.6173,
-            "ci_low": 0.4991,
-            "ci_high": 0.749,
-            "std": 0.2281,
-            "median": 0.5465
+            "mean": 0.8994,
+            "ci_low": 0.8296,
+            "ci_high": 0.9529,
+            "std": 0.1252,
+            "median": 0.9484
           },
           "containment_time_min": {
-            "mean": 429.1667,
-            "ci_low": 371.6667,
-            "ci_high": 480.0,
-            "std": 93.6588,
-            "median": 480.0
+            "mean": 238.3333,
+            "ci_low": 176.6667,
+            "ci_high": 305.0,
+            "std": 125.4688,
+            "median": 175.0
           },
-          "censored_fraction": 0.75,
+          "censored_fraction": 0.1667,
           "resource_use": {
-            "mean": 41.9167,
-            "ci_low": 37.6667,
-            "ci_high": 46.0,
-            "std": 7.7279,
-            "median": 41.0
+            "mean": 31.6667,
+            "ci_low": 23.9146,
+            "ci_high": 40.4167,
+            "std": 16.0019,
+            "median": 24.5
           },
           "travel_m": {
-            "mean": 40659.5062,
-            "ci_low": 35410.999,
-            "ci_high": 44905.1928,
-            "std": 8630.8941,
-            "median": 44769.081
+            "mean": 21908.9428,
+            "ci_low": 17235.9291,
+            "ci_high": 26921.9493,
+            "std": 9396.6684,
+            "median": 17361.7946
           }
         }
       },
@@ -762,6 +1032,21 @@
         "value": 1.5,
         "B1_greedy_nearest": {
           "n_seeds": 12,
+          "worst_decile_mean_ha": 1784.0,
+          "water_used": {
+            "mean": 58.1667,
+            "ci_low": 43.75,
+            "ci_high": 72.0,
+            "std": 25.063,
+            "median": 72.0
+          },
+          "firebreak_cells": {
+            "mean": 0.5,
+            "ci_low": 0.0,
+            "ci_high": 1.25,
+            "std": 1.1677,
+            "median": 0.0
+          },
           "burned_area_ha": {
             "mean": 1168.3333,
             "ci_low": 739.4667,
@@ -801,41 +1086,56 @@
         },
         "optimised_rh": {
           "n_seeds": 12,
+          "worst_decile_mean_ha": 122.0,
+          "water_used": {
+            "mean": 21.6667,
+            "ci_low": 17.3333,
+            "ci_high": 26.8354,
+            "std": 8.8557,
+            "median": 19.5
+          },
+          "firebreak_cells": {
+            "mean": 1.5,
+            "ci_low": 0.8333,
+            "ci_high": 2.25,
+            "std": 1.3817,
+            "median": 1.5
+          },
           "burned_area_ha": {
-            "mean": 47.8333,
-            "ci_low": 36.3313,
-            "ci_high": 61.5021,
-            "std": 23.9387,
-            "median": 41.0
+            "mean": 51.9167,
+            "ci_low": 33.6667,
+            "ci_high": 72.9271,
+            "std": 36.931,
+            "median": 39.0
           },
           "assets_protected_ratio": {
-            "mean": 0.9642,
-            "ci_low": 0.9577,
-            "ci_high": 0.9701,
-            "std": 0.0115,
-            "median": 0.9666
+            "mean": 0.9659,
+            "ci_low": 0.9576,
+            "ci_high": 0.9737,
+            "std": 0.015,
+            "median": 0.9677
           },
           "containment_time_min": {
-            "mean": 145.8333,
-            "ci_low": 135.8333,
-            "ci_high": 157.5,
-            "std": 21.0878,
-            "median": 145.0
+            "mean": 145.0,
+            "ci_low": 116.6667,
+            "ci_high": 178.3333,
+            "std": 57.7613,
+            "median": 130.0
           },
           "censored_fraction": 0.0,
           "resource_use": {
-            "mean": 22.9167,
-            "ci_low": 20.4167,
-            "ci_high": 25.0833,
-            "std": 4.2095,
-            "median": 23.5
+            "mean": 23.1667,
+            "ci_low": 18.4167,
+            "ci_high": 28.7521,
+            "std": 9.7125,
+            "median": 20.0
           },
           "travel_m": {
-            "mean": 18456.3561,
-            "ci_low": 17266.6148,
-            "ci_high": 19966.3439,
-            "std": 2586.4442,
-            "median": 18033.3875
+            "mean": 18801.5296,
+            "ci_low": 15518.0663,
+            "ci_high": 22538.6271,
+            "std": 6608.2644,
+            "median": 16276.1561
           }
         }
       }
@@ -845,6 +1145,21 @@
         "value": 0.25,
         "B1_greedy_nearest": {
           "n_seeds": 12,
+          "worst_decile_mean_ha": 1784.0,
+          "water_used": {
+            "mean": 18.0,
+            "ci_low": 18.0,
+            "ci_high": 18.0,
+            "std": 0.0,
+            "median": 18.0
+          },
+          "firebreak_cells": {
+            "mean": 0.5,
+            "ci_low": 0.1667,
+            "ci_high": 0.9167,
+            "std": 0.6742,
+            "median": 0.0
+          },
           "burned_area_ha": {
             "mean": 1658.25,
             "ci_low": 1588.9146,
@@ -884,41 +1199,56 @@
         },
         "optimised_rh": {
           "n_seeds": 12,
+          "worst_decile_mean_ha": 1566.5,
+          "water_used": {
+            "mean": 17.5833,
+            "ci_low": 16.9146,
+            "ci_high": 18.0,
+            "std": 1.1645,
+            "median": 18.0
+          },
+          "firebreak_cells": {
+            "mean": 12.25,
+            "ci_low": 7.3312,
+            "ci_high": 17.2521,
+            "std": 9.2257,
+            "median": 14.0
+          },
           "burned_area_ha": {
-            "mean": 1622.0833,
-            "ci_low": 1559.8312,
-            "ci_high": 1679.0021,
-            "std": 113.2748,
-            "median": 1641.5
+            "mean": 826.3333,
+            "ci_low": 495.3167,
+            "ci_high": 1142.0021,
+            "std": 602.0547,
+            "median": 1008.0
           },
           "assets_protected_ratio": {
-            "mean": 0.2469,
-            "ci_low": 0.219,
-            "ci_high": 0.2787,
-            "std": 0.0562,
-            "median": 0.229
+            "mean": 0.5521,
+            "ci_low": 0.3918,
+            "ci_high": 0.7191,
+            "std": 0.3085,
+            "median": 0.4254
           },
           "containment_time_min": {
-            "mean": 480.0,
-            "ci_low": 480.0,
-            "ci_high": 480.0,
-            "std": 0.0,
+            "mean": 383.3333,
+            "ci_low": 303.3333,
+            "ci_high": 455.0,
+            "std": 143.9276,
             "median": 480.0
           },
-          "censored_fraction": 1.0,
+          "censored_fraction": 0.6667,
           "resource_use": {
-            "mean": 28.5833,
-            "ci_low": 25.8313,
-            "ci_high": 31.5,
-            "std": 5.4013,
-            "median": 27.5
+            "mean": 29.8333,
+            "ci_low": 24.5833,
+            "ci_high": 35.1687,
+            "std": 9.7592,
+            "median": 32.0
           },
           "travel_m": {
-            "mean": 30992.1807,
-            "ci_low": 29222.3705,
-            "ci_high": 32886.4429,
-            "std": 3224.4606,
-            "median": 30601.3154
+            "mean": 22475.6042,
+            "ci_low": 19897.4222,
+            "ci_high": 24852.3157,
+            "std": 4633.512,
+            "median": 24407.6635
           }
         }
       },
@@ -926,6 +1256,21 @@
         "value": 0.5,
         "B1_greedy_nearest": {
           "n_seeds": 12,
+          "worst_decile_mean_ha": 1784.0,
+          "water_used": {
+            "mean": 36.0,
+            "ci_low": 36.0,
+            "ci_high": 36.0,
+            "std": 0.0,
+            "median": 36.0
+          },
+          "firebreak_cells": {
+            "mean": 0.5,
+            "ci_low": 0.0833,
+            "ci_high": 1.0,
+            "std": 0.9045,
+            "median": 0.0
+          },
           "burned_area_ha": {
             "mean": 1613.25,
             "ci_low": 1523.2396,
@@ -965,41 +1310,56 @@
         },
         "optimised_rh": {
           "n_seeds": 12,
+          "worst_decile_mean_ha": 1319.0,
+          "water_used": {
+            "mean": 25.5833,
+            "ci_low": 21.6667,
+            "ci_high": 29.6667,
+            "std": 7.6093,
+            "median": 22.5
+          },
+          "firebreak_cells": {
+            "mean": 4.0833,
+            "ci_low": 1.3333,
+            "ci_high": 7.4167,
+            "std": 5.5996,
+            "median": 2.0
+          },
           "burned_area_ha": {
-            "mean": 1185.0,
-            "ci_low": 855.3271,
-            "ci_high": 1455.1042,
-            "std": 539.6147,
-            "median": 1283.5
+            "mean": 351.3333,
+            "ci_low": 86.4979,
+            "ci_high": 634.3542,
+            "std": 515.5666,
+            "median": 64.5
           },
           "assets_protected_ratio": {
-            "mean": 0.5003,
-            "ci_low": 0.3662,
-            "ci_high": 0.656,
-            "std": 0.2558,
-            "median": 0.4627
+            "mean": 0.8157,
+            "ci_low": 0.6779,
+            "ci_high": 0.9503,
+            "std": 0.2569,
+            "median": 0.9484
           },
           "containment_time_min": {
-            "mean": 450.0,
-            "ci_low": 400.0,
-            "ci_high": 480.0,
-            "std": 74.5898,
-            "median": 480.0
+            "mean": 259.1667,
+            "ci_low": 190.8333,
+            "ci_high": 336.6667,
+            "std": 140.1595,
+            "median": 175.0
           },
-          "censored_fraction": 0.8333,
+          "censored_fraction": 0.25,
           "resource_use": {
-            "mean": 39.3333,
-            "ci_low": 36.5833,
-            "ci_high": 41.8333,
-            "std": 4.9052,
-            "median": 39.0
+            "mean": 29.6667,
+            "ci_low": 23.75,
+            "ci_high": 36.3354,
+            "std": 12.2128,
+            "median": 23.0
           },
           "travel_m": {
-            "mean": 36356.0933,
-            "ci_low": 32665.0435,
-            "ci_high": 39130.0994,
-            "std": 5924.0452,
-            "median": 38495.3651
+            "mean": 20905.1551,
+            "ci_low": 17396.544,
+            "ci_high": 24674.0436,
+            "std": 7112.9701,
+            "median": 16840.2825
           }
         }
       },
@@ -1007,6 +1367,21 @@
         "value": 1.0,
         "B1_greedy_nearest": {
           "n_seeds": 12,
+          "worst_decile_mean_ha": 1770.0,
+          "water_used": {
+            "mean": 71.5,
+            "ci_low": 70.9167,
+            "ci_high": 71.9167,
+            "std": 0.9045,
+            "median": 72.0
+          },
+          "firebreak_cells": {
+            "mean": 0.8333,
+            "ci_low": 0.25,
+            "ci_high": 1.5,
+            "std": 1.1146,
+            "median": 0.0
+          },
           "burned_area_ha": {
             "mean": 1588.0833,
             "ci_low": 1496.4979,
@@ -1046,41 +1421,56 @@
         },
         "optimised_rh": {
           "n_seeds": 12,
+          "worst_decile_mean_ha": 762.0,
+          "water_used": {
+            "mean": 29.6667,
+            "ci_low": 22.5813,
+            "ci_high": 37.4187,
+            "std": 14.5123,
+            "median": 24.0
+          },
+          "firebreak_cells": {
+            "mean": 2.0,
+            "ci_low": 1.0,
+            "ci_high": 3.25,
+            "std": 2.132,
+            "median": 1.5
+          },
           "burned_area_ha": {
-            "mean": 987.5,
-            "ci_low": 646.4937,
-            "ci_high": 1273.9646,
-            "std": 560.658,
-            "median": 1140.0
+            "mean": 200.0833,
+            "ci_low": 76.9125,
+            "ci_high": 345.35,
+            "std": 266.4946,
+            "median": 64.5
           },
           "assets_protected_ratio": {
-            "mean": 0.6173,
-            "ci_low": 0.4991,
-            "ci_high": 0.749,
-            "std": 0.2281,
-            "median": 0.5465
+            "mean": 0.8994,
+            "ci_low": 0.8296,
+            "ci_high": 0.9529,
+            "std": 0.1252,
+            "median": 0.9484
           },
           "containment_time_min": {
-            "mean": 429.1667,
-            "ci_low": 371.6667,
-            "ci_high": 480.0,
-            "std": 93.6588,
-            "median": 480.0
+            "mean": 238.3333,
+            "ci_low": 176.6667,
+            "ci_high": 305.0,
+            "std": 125.4688,
+            "median": 175.0
           },
-          "censored_fraction": 0.75,
+          "censored_fraction": 0.1667,
           "resource_use": {
-            "mean": 41.9167,
-            "ci_low": 37.6667,
-            "ci_high": 46.0,
-            "std": 7.7279,
-            "median": 41.0
+            "mean": 31.6667,
+            "ci_low": 23.9146,
+            "ci_high": 40.4167,
+            "std": 16.0019,
+            "median": 24.5
           },
           "travel_m": {
-            "mean": 40659.5062,
-            "ci_low": 35410.999,
-            "ci_high": 44905.1928,
-            "std": 8630.8941,
-            "median": 44769.081
+            "mean": 21908.9428,
+            "ci_low": 17235.9291,
+            "ci_high": 26921.9493,
+            "std": 9396.6684,
+            "median": 17361.7946
           }
         }
       },
@@ -1088,6 +1478,21 @@
         "value": 2.0,
         "B1_greedy_nearest": {
           "n_seeds": 12,
+          "worst_decile_mean_ha": 1758.0,
+          "water_used": {
+            "mean": 91.9167,
+            "ci_low": 89.5833,
+            "ci_high": 94.0833,
+            "std": 4.231,
+            "median": 92.0
+          },
+          "firebreak_cells": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0,
+            "median": 0.0
+          },
           "burned_area_ha": {
             "mean": 1582.0833,
             "ci_low": 1491.9125,
@@ -1127,41 +1532,56 @@
         },
         "optimised_rh": {
           "n_seeds": 12,
+          "worst_decile_mean_ha": 710.5,
+          "water_used": {
+            "mean": 30.75,
+            "ci_low": 22.5833,
+            "ci_high": 39.8333,
+            "std": 16.7881,
+            "median": 24.0
+          },
+          "firebreak_cells": {
+            "mean": 2.25,
+            "ci_low": 1.0813,
+            "ci_high": 3.5833,
+            "std": 2.4168,
+            "median": 1.5
+          },
           "burned_area_ha": {
-            "mean": 971.3333,
-            "ci_low": 635.7292,
-            "ci_high": 1260.2,
-            "std": 561.5512,
-            "median": 1105.5
+            "mean": 191.5,
+            "ci_low": 76.9125,
+            "ci_high": 323.5104,
+            "std": 247.3755,
+            "median": 64.5
           },
           "assets_protected_ratio": {
-            "mean": 0.6478,
-            "ci_low": 0.528,
-            "ci_high": 0.7718,
-            "std": 0.2205,
-            "median": 0.6223
+            "mean": 0.9237,
+            "ci_low": 0.8876,
+            "ci_high": 0.953,
+            "std": 0.065,
+            "median": 0.9484
           },
           "containment_time_min": {
-            "mean": 429.1667,
-            "ci_low": 371.6667,
-            "ci_high": 480.0,
-            "std": 93.6588,
-            "median": 480.0
+            "mean": 237.5,
+            "ci_low": 176.6667,
+            "ci_high": 303.3333,
+            "std": 124.6905,
+            "median": 175.0
           },
-          "censored_fraction": 0.75,
+          "censored_fraction": 0.1667,
           "resource_use": {
-            "mean": 47.5833,
-            "ci_low": 41.25,
-            "ci_high": 53.0,
-            "std": 10.7065,
-            "median": 50.0
+            "mean": 33.0,
+            "ci_low": 23.9146,
+            "ci_high": 43.0,
+            "std": 18.7956,
+            "median": 24.5
           },
           "travel_m": {
-            "mean": 44664.8318,
-            "ci_low": 38102.2648,
-            "ci_high": 50129.7883,
-            "std": 10866.7634,
-            "median": 49587.9352
+            "mean": 22779.1353,
+            "ci_low": 17202.6617,
+            "ci_high": 28741.5786,
+            "std": 11226.5436,
+            "median": 17361.7946
           }
         }
       }

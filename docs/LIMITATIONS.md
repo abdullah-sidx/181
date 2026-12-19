@@ -29,4 +29,6 @@ Per `docs/team/COORDINATION.md` §5 and `docs/team/ADDENDUM_DATA_PHASES.md`, not
 
 ## 5. Adaption AI Constraints (`adaption==0.21.0`)
 - `datasets.adapt()` expects text-structured `column_mapping` (`prompt`/`completion`/`chat`/`context`), not raw tabular CSV features. Use A (`B-4`) therefore uses a documented structured-text rendering.
-- Async dataset runs take ~10+ minutes; live smoke run evaluation is pending completion as of `B-2`.
+- Completed smoke rewrites support a small offline retrieval diagnostic. Training costs remain unquoted. See [results audit](RESULTS_AUDIT.md).
+- Development weather scenarios affect spread via humidity and wind. Temperature is recorded but has no independent effect on the spread kernel.
+- Cell movement is geometrically bounded. Roads, safe access routes, evacuation and real crew tactics are outside this simulation.

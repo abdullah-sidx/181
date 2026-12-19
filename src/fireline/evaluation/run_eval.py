@@ -324,6 +324,12 @@ def _evaluate(pool: ProcessPoolExecutor, scenarios_path: Path, quick: bool) -> d
     seeds = list(range(seed_start, seed_start + n_seeds))
     cfg_files = [SIM_CONFIG_PATH, UNITS_CONFIG_PATH, scenarios_path]
 
+    manifest = build_results_metadata(
+        data_provenance=base_world.data_provenance,
+        seed_info={"seed_start": seed_start, "n_seeds": n_seeds, "seeds": seeds},
+        config_paths=cfg_files,
+    )
+
     def make_rh(name: str, **overrides: Any) -> RecedingHorizonPolicy:
         params: dict[str, Any] = {
             "name": name,
@@ -370,7 +376,7 @@ def _evaluate(pool: ProcessPoolExecutor, scenarios_path: Path, quick: bool) -> d
             eps = [job.result() for job in jobs]
             for s, ep in zip(seeds, eps):
                 if ep.decision_records:
-                    write_decision_log(ep.decision_records, logs / f"{sc_name}_{s}.jsonl")
+                    write_decision_log(ep.decision_records, logs / f"{sc_name}_{s}.jsonl", metadata=manifest)
             eps_by_pol[pol.name] = eps
 
         stats_block: dict[str, Any] = {}
@@ -406,11 +412,7 @@ def _evaluate(pool: ProcessPoolExecutor, scenarios_path: Path, quick: bool) -> d
         print(f"[eval] {sc_name:22s} | B0={b0_m:6.1f} | B1={b1_m:5.1f} | RH={rh_m:5.1f} ha | p(RH vs B1)={pval:.4f}")
 
     comparison = {
-        **build_results_metadata(
-            data_provenance=base_world.data_provenance,
-            seed_info={"seed_start": seed_start, "n_seeds": n_seeds, "seeds": seeds},
-            config_paths=cfg_files,
-        ),
+        **manifest,
         "world_source": world_source,
         "n_steps": n_steps,
         "scenarios": comparison_scenarios,

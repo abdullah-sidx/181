@@ -1,18 +1,18 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-19T18:32:57.890954+00:00",
-  "git_commit": "26f2b3b",
+  "generated_at": "2026-12-19T19:57:44.528846+00:00",
+  "git_commit": "61149f6",
   "seed_info": {
     "split_rule": "val_seeds=[2]",
-    "train_rows": 204,
-    "val_rows": 93
+    "train_rows": 129,
+    "val_rows": 63
   },
   "config_hash": "674411457c285654",
   "data_provenance": "dev",
-  "input_logs_count": 297,
+  "input_logs_count": 192,
   "train_jsonl": "docs/adaption/use_b_copilot_train.jsonl",
   "val_jsonl": "docs/adaption/use_b_copilot_val.jsonl",
-  "rare_case_events_detected": 148,
+  "rare_case_events_detected": 108,
   "rare_case_sample": [
     {
       "tag": "wind_shift_ahead",
@@ -48,53 +48,153 @@
       "tag": "low_water",
       "scenario": "second_spot_fire",
       "seed": 0,
-      "step": 28
+      "step": 22
     },
     {
       "tag": "low_water",
       "scenario": "second_spot_fire",
       "seed": 0,
-      "step": 29
+      "step": 23
     },
     {
       "tag": "low_water",
       "scenario": "second_spot_fire",
       "seed": 0,
-      "step": 30
+      "step": 24
     },
     {
       "tag": "low_water",
       "scenario": "second_spot_fire",
       "seed": 0,
-      "step": 31
+      "step": 25
     },
     {
       "tag": "low_water",
       "scenario": "second_spot_fire",
       "seed": 0,
-      "step": 32
+      "step": 26
     }
   ],
   "offline_benchmark": {
-    "n_records": 93,
+    "n_records": 63,
     "template_fallback": {
       "action_agreement": 1.0,
       "constraint_validity": 1.0,
       "grounding_score": 1.0
     },
     "naive_hold_baseline": {
-      "action_agreement": 0.2624,
+      "action_agreement": 0.3429,
       "constraint_validity": 1.0,
       "grounding_score": 0.0
     },
-    "note": "Template fallback deterministically formats planner outputs (1.0 agreement by construction); live fine-tuned LLM vs base-model benchmark requires ADAPTION_API_KEY."
+    "note": "Template fallback deterministically formats planner outputs (1.0 agreement by construction); No LLM benchmark was run."
+  },
+  "topic_retrieval": {
+    "cases": [
+      {
+        "query": "Gusts changed direction on the east flank",
+        "expected": "wind_shift",
+        "original": "wind_shift",
+        "augmented": "wind_shift"
+      },
+      {
+        "query": "New wind direction near the crew",
+        "expected": "wind_shift",
+        "original": "wind_shift",
+        "augmented": "wind_shift"
+      },
+      {
+        "query": "Where did the wind shift?",
+        "expected": "wind_shift",
+        "original": "wind_shift",
+        "augmented": "wind_shift"
+      },
+      {
+        "query": "Damp conditions after dark",
+        "expected": "overnight",
+        "original": "water",
+        "augmented": "wind_shift"
+      },
+      {
+        "query": "The night shift reports rising humidity",
+        "expected": "overnight",
+        "original": "overnight",
+        "augmented": "overnight"
+      },
+      {
+        "query": "Overnight weather has eased",
+        "expected": "overnight",
+        "original": "overnight",
+        "augmented": "overnight"
+      },
+      {
+        "query": "Dry forest on a hill",
+        "expected": "slope",
+        "original": "slope",
+        "augmented": "slope"
+      },
+      {
+        "query": "Fire climbs the ridge",
+        "expected": "slope",
+        "original": "slope",
+        "augmented": "slope"
+      },
+      {
+        "query": "Steep terrain threatens a breakout",
+        "expected": "slope",
+        "original": "slope",
+        "augmented": "slope"
+      },
+      {
+        "query": "New ignitions beyond the perimeter",
+        "expected": "spot_fire",
+        "original": "spot_fire",
+        "augmented": "wind_shift"
+      },
+      {
+        "query": "Several spot fires with limited units",
+        "expected": "spot_fire",
+        "original": "spot_fire",
+        "augmented": "spot_fire"
+      },
+      {
+        "query": "Another front opened downwind",
+        "expected": "spot_fire",
+        "original": "spot_fire",
+        "augmented": "spot_fire"
+      },
+      {
+        "query": "Tank almost empty",
+        "expected": "water",
+        "original": "water",
+        "augmented": "water"
+      },
+      {
+        "query": "Low water reserves",
+        "expected": "water",
+        "original": "water",
+        "augmented": "water"
+      },
+      {
+        "query": "Running out of suppression capacity",
+        "expected": "water",
+        "original": "water",
+        "augmented": "water"
+      }
+    ],
+    "original": {
+      "index_rows": 5,
+      "accuracy": 0.9333333333333333
+    },
+    "augmented": {
+      "index_rows": 10,
+      "accuracy": 0.8666666666666667
+    }
   },
   "live_finetune": {
-    "status": "invent_submitted",
-    "dataset_id": "ec823433-e35f-4dd0-bb5d-a6b96749a680",
-    "run_id": null,
-    "credits_used": 10.0,
-    "caveat": "No local .env / ADAPTION_API_KEY present in this environment. Live AutoScientist/invent run for Use B must be executed using Person A's key after setting ADAPTION_API_KEY in local .env."
+    "status": "not_launched",
+    "credits_used": 0,
+    "caveat": "No verified preflight training quote within the authorised cap."
   },
   "sample_briefings_path": "results/copilot_briefings.md",
   "live_invent_run": {

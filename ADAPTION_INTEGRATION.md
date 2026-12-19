@@ -1,6 +1,8 @@
 # Adaption AI Integration (`ADAPTION_INTEGRATION.md`)
 
-**Status:** Skeleton + live SDK probe verified (`B-1`, `adaption==0.21.0`). Full Use A & Use B results land in `B-4` and `B-6`.
+The completed Adaption smoke dataset now powers an offline simulation topic index. Run `python scripts/tasks.py topic "almost empty tank"`. The Copilot task compares a character TF-IDF index fitted on original prompts against the same index with enhanced prompts. Inspect every prediction in [the report](results/adaption_copilot.json). This small diagnostic measures retrieval only.
+
+Ignition adaptation and synthetic generation were still running at last check. AutoScientist was not launched because the installed SDK exposed no verified preflight quote. Template checks measure formatting consistency only.
 
 ---
 

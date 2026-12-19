@@ -43,3 +43,5 @@ Every Adaption API run (estimate, IDs, parameters, latency, credits, evaluation 
 - **status:** `running`
 - **rows_requested:** `100`
 - **estimated_credits:** `10.0` (available before: `997.0`, remaining est.: `987.0`)
+## Single-PC status check
+Read-only get_status returned running for both existing jobs. Estimates are recorded above. Actual debits remain unconfirmed. AutoScientist list_models succeeded but a binding training estimate was unavailable. No new billable job submitted.

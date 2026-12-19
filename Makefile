@@ -34,3 +34,7 @@ all:
 
 profile:
 	$(PYTHON) scripts/tasks.py profile
+
+.PHONY: topic
+topic:
+	$(PYTHON) scripts/tasks.py topic "$(QUERY)"

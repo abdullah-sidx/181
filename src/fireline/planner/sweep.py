@@ -25,7 +25,7 @@ def run_10seed_sweep(log_dir: Path | None = None) -> dict[str, dict[str, float]]
             n_steps=72, wind_speed_ms=7.5, wind_dir_deg=270.0, wind_shift=True, shift_step=24, shift_dir_deg=195.0
         )
 
-    out_logs = log_dir if log_dir is not None else ROOT / "results" / "decision_logs"
+    out_logs = log_dir if log_dir is not None else ROOT / "scratch" / "sweep"
     out_logs.mkdir(parents=True, exist_ok=True)
     ign = [(32, 20)]
     scenario = "wind_shift_s3"

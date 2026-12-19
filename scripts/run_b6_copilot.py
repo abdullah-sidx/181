@@ -17,6 +17,7 @@ from fireline.adaption.copilot import (
     split_by_scenario_seed,
 )
 from fireline.adaption.fallback import generate_fallback_briefing
+from fireline.adaption.topics import benchmark
 from fireline.contracts import build_results_metadata
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -63,7 +64,7 @@ def main() -> int:
     for r in sample_recs[:6]:
         briefing_lines.append(generate_fallback_briefing(r))
         briefing_lines.append("")
-    (RESULTS_DIR / "copilot_briefings.md").write_text("\n".join(briefing_lines), encoding="utf-8")
+
 
     payload = {
         **build_results_metadata(
@@ -77,27 +78,26 @@ def main() -> int:
         "rare_case_events_detected": len(rare_cases),
         "rare_case_sample": rare_cases[:10],
         "offline_benchmark": bench,
+        "topic_retrieval": benchmark(),
         "live_finetune": {
-            "status": "pending_api_key",
-            "dataset_id": None,
-            "run_id": None,
-            "credits_used": None,
-            "caveat": (
-                "No local .env / ADAPTION_API_KEY present in this environment. "
-                "Live AutoScientist/invent run for Use B must be executed using Person A's key "
-                "after setting ADAPTION_API_KEY in local .env."
-            ),
+            "status": "not_launched",
+            "credits_used": 0,
+            "caveat": "No verified preflight training quote within the authorised cap.",
         },
         "sample_briefings_path": "results/copilot_briefings.md",
     }
     out_json = RESULTS_DIR / "adaption_copilot.json"
     if out_json.exists():
-        try:
-            prev = json.loads(out_json.read_text(encoding="utf-8"))
-            if "live_api_probe" in prev:
-                payload["live_api_probe"] = prev["live_api_probe"]
-        except Exception:
-            pass
+        prev = json.loads(out_json.read_text(encoding="utf-8"))
+        for key in ("live_api_probe", "live_invent_run"):
+            if key in prev:
+                payload[key] = prev[key]
+        if prev.get("live_finetune", {}).get("run_id"):
+            payload["live_finetune"] = prev["live_finetune"]
+    manifest = {k: payload[k] for k in ("schema_version", "data_provenance", "seed_info", "generated_at", "git_commit", "config_hash")}
+    (RESULTS_DIR / "copilot_briefings.md").write_text(
+        "<!-- " + json.dumps(manifest) + " -->\n" + "\n".join(briefing_lines), encoding="utf-8"
+    )
     out_json.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     print(f"[b6] converted {len(records)} records (train={len(train_sft)}, val={len(val_sft)})")
     print(f"[b6] offline benchmark: {bench['template_fallback']}")

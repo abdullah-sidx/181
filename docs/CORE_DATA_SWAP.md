@@ -1,6 +1,6 @@
 # Hour-12 Core Data Swap Runbook (`docs/CORE_DATA_SWAP.md`)
 
-This runbook moves FIRELINE from **development data** (`data_provenance: "dev"`) to the **organiser core datasets** (`data_provenance: "core"`) without modifying simulator, planner, or ML code.
+This runbook moves FIRELINE from **development data** (`data_provenance: "dev"`) to the **organiser core datasets** (`data_provenance: "core"`) after the actual schema is known. The current pipeline generates the development world. Editing YAML alone cannot activate core data.
 
 ---
 
@@ -20,7 +20,10 @@ This runbook moves FIRELINE from **development data** (`data_provenance: "dev"`)
    - `configs/data_mapping.yaml`: map source files -> roles (`elevation`, `fuel_type`, `fuel_load`, `moisture`, `wind_speed_ms`, `wind_dir_deg`, `temp_c`, `rel_humidity`, `ignition_label`), column names, explicit unit overrides, and nodata values.
    - `configs/units.yaml`: replace placeholder dummy unit types with organiser-specified parameters and change `assumption: false` for every grounded field.
    - `configs/sim.yaml`: update `calibrated_from: core` only for spread constants calibrated against organiser specs.
-4. **Run ingest, cleaning, alignment & validation:**
+4. **Implement and validate the source adapter before running ingest.**
+
+   Replace the procedural call in `scripts/run_b2_pipeline.py` with mapped ingest for the supplied schema. Check spatial registration, time order and units against the supplied specifications. Export a validated World and WeatherSeries. Update the development paths in `evaluation/run_eval.py` and `scripts/run_b5_propagation.py`. Pair interventions on the actual supplied weather and ignition sequence before applying any stress scenarios. Keep the historical ignition model separately tagged if the new data lacks labels. Check the resulting provenance in Copilot, logs and figures. Never relabel old development artifacts.
+
    ```powershell
    python scripts/tasks.py data
    python -c "from fireline.contracts import load_world, validate_world; w, wx = load_world('data/processed/world_core.npz'); print(validate_world(w, wx, require_standard_shape=True))"

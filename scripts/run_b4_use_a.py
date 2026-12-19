@@ -86,7 +86,7 @@ def main() -> int:
         downstream = compare_raw_vs_adapted(FROZEN_PARQUET, adapted_df, seed=42)
         existing["adaption_run"]["status_response"] = status_d
         existing["adaption_run"]["evaluation_response"] = eval_d
-        existing["adaption_run"]["adapted_output_file"] = OUTPUT_JSONL.as_posix()
+        existing["adaption_run"]["adapted_output_file"] = OUTPUT_JSONL.relative_to(REPO_ROOT).as_posix()
         existing["parse_stats"] = parse_stats
         existing["raw_vs_adapted_eval"] = downstream
         RESULT_JSON.write_text(redact_secret(json.dumps(existing, indent=2, default=str)) + "\n", encoding="utf-8")
