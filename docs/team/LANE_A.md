@@ -32,8 +32,8 @@ RNG streams are keyed by `(scenario, seed, step)` so policies never perturb fire
 - Commit: `chore(scaffold): project skeleton, task runner and dependency files`
 
 ### A-1 Contracts and synthetic world fixture (0:30-1:15)
-- [ ] `src/fireline/contracts.py`: `World`, `WeatherSeries`, `UnitSpec`, `RolloutResult`, `DecisionRecord` dataclasses (exactly as in COORDINATION section 2) + `validate_world()`
-- [ ] `tests/fixtures/synthetic_world.py`: 64x64 world with a hill, a ridge, a river/non-flammable strip, mixed fuels, assets, and a wind series with an optional mid-run shift
+- [x] `src/fireline/contracts.py`: `World`, `WeatherSeries`, `UnitSpec`, `RolloutResult`, `DecisionRecord` dataclasses (exactly as in COORDINATION section 2) + `validate_world()`
+- [x] `tests/fixtures/synthetic_world.py`: 64x64 world with a hill, a ridge, a river/non-flammable strip, mixed fuels, assets, and a wind series with an optional mid-run shift
 - [ ] Merge to `main` (**S0**)
 - Commit: `feat(contracts): frozen world/rollout/decision schemas and synthetic fixture world`
 
