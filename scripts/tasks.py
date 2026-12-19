@@ -182,6 +182,7 @@ def build_parser() -> argparse.ArgumentParser:
         if name == "evaluate":
             target.add_argument("--quick", action="store_true")
 
+    sub.add_parser("pilot")
     sub.add_parser("watch").add_argument("--polls", type=int, default=1)
     replay = sub.add_parser("replay")
     replay.add_argument("--scenario", default="second_spot_fire")
@@ -205,6 +206,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if not hasattr(args, "extra"):
         args.extra = []
+    if args.target == "pilot":
+        return _run([sys.executable, "-m", "fireline.evaluation.pilot"])
     if args.target == "watch":
         return _run([sys.executable, "scripts/watch_adaption.py", "--polls", str(args.polls)])
     if args.target == "replay":

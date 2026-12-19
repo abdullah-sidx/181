@@ -124,12 +124,14 @@ def _scale_fleet(
     *,
     speed_mult: float = 1.0,
     capacity_mult: float = 1.0,
+    strength_mult: float = 1.0,
 ) -> list[UnitState]:
     scaled: list[UnitState] = []
     for u in base_fleet:
         new_spec = replace(
             u.spec,
             speed_cells_per_step=max(0.5, float(u.spec.speed_cells_per_step) * speed_mult),
+            suppression_strength=float(u.spec.suppression_strength) * strength_mult,
             water_capacity=max(1.0, float(u.spec.water_capacity) * capacity_mult),
         )
         scaled.append(
@@ -144,7 +146,10 @@ def _scale_fleet(
 
 
 def _collect_policy_summary(episodes: list[EpisodeResult]) -> dict[str, Any]:
+    timings = [ms for ep in episodes for ms in ep.decision_ms]
     return {
+        "decision_ms": {"n_calls": len(timings), "mean": float(np.mean(timings)) if timings else None,
+                        "p95": float(np.percentile(timings, 95)) if timings else None},
         "n_seeds": len(episodes),
         "worst_decile_mean_ha": float(np.mean(sorted(
             (e.burned_area_ha for e in episodes), reverse=True
@@ -235,7 +240,7 @@ def _plot_comparison_assets(comparison: dict[str, Any], out_path: Path) -> None:
 
 def _plot_ablations(ablations: dict[str, Any], out_path: Path) -> None:
     scenarios = list(ablations["scenarios"].keys())
-    variants = ["full", "no_delay_discount", "no_ensemble", "no_wind_forecast", "greedy_assignment", "direct_attack_only"]
+    variants = ["full", "no_delay_discount", "no_ensemble", "no_wind_uncertainty", "greedy_assignment", "direct_attack_only"]
     fig, axes = plt.subplots(1, len(scenarios), figsize=(6.2 * len(scenarios), 4.4), constrained_layout=True)
     if len(scenarios) == 1:
         axes = [axes]
@@ -261,16 +266,18 @@ def _plot_ablations(ablations: dict[str, Any], out_path: Path) -> None:
 
 
 def _plot_sensitivity(sensitivity: dict[str, Any], out_path: Path) -> None:
-    fig, axes = plt.subplots(1, 3, figsize=(14.5, 4.4), constrained_layout=True)
+    fig, axes = plt.subplots(1, 4, figsize=(18, 4.4), constrained_layout=True)
     panels = [
         ("unit_count", "Unit Count (fleet size)", "burned_area_ha"),
         ("speed_multiplier", "Unit Speed Multiplier", "burned_area_ha"),
+        ("strength_multiplier", "Suppression Strength Multiplier", "burned_area_ha"),
         ("capacity_multiplier", "Water Capacity Multiplier", "burned_area_ha"),
     ]
     for ax, (key, xlabel, metric) in zip(axes, panels):
         sweep = sensitivity["sweeps"][key]
         xs = [row["value"] for row in sweep]
         for pol, lbl, col, mk in (
+            ("B2_static_risk", "B2 (Risk)", "#168076", "^"),
             ("B1_greedy_nearest", "B1 (Greedy)", "#e67e22", "s"),
             ("optimised_rh", "Optimised (RH)", "#1f77b4", "o"),
         ):
@@ -316,7 +323,7 @@ def _evaluate(pool: ProcessPoolExecutor, scenarios_path: Path, quick: bool) -> d
 
     base_world, world_source = load_base_world()
     n_steps = int(eval_cfg["n_steps"])
-    seed_start = int(eval_cfg["seed_start"])
+    seed_start = 100 if quick else int(eval_cfg["seed_start"])
     n_seeds = 3 if quick else int(eval_cfg["n_seeds"])
     ab_seeds = 2 if quick else int(eval_cfg["ablation_seeds"])
     sens_seeds = 2 if quick else int(eval_cfg["sensitivity_seeds"])
@@ -358,7 +365,7 @@ def _evaluate(pool: ProcessPoolExecutor, scenarios_path: Path, quick: bool) -> d
         for pol in main_policies:
             jobs = []
             for s in seeds:
-                save_log = (pol.name == "optimised_rh" and sc_name in ("wind_shift", "second_spot_fire") and s in (0, 1, 2))
+                save_log = (pol.name == "optimised_rh" and sc_name in ("wind_shift", "second_spot_fire") and s in seeds[:3])
                 jobs.append(pool.submit(run_episode,
                     world=sc_world,
                     weather=weather,
@@ -424,7 +431,7 @@ def _evaluate(pool: ProcessPoolExecutor, scenarios_path: Path, quick: bool) -> d
         make_rh("full"),
         make_rh("no_delay_discount", discount_delay=False),
         make_rh("no_ensemble", use_ensemble=False),
-        make_rh("no_wind_forecast", use_wind_forecast=False),
+        make_rh("no_wind_uncertainty", use_wind_forecast=False),
         make_rh("greedy_assignment", use_hungarian=False),
         make_rh("direct_attack_only", allow_preemptive=False),
     ]
@@ -490,82 +497,30 @@ def _evaluate(pool: ProcessPoolExecutor, scenarios_path: Path, quick: bool) -> d
     sens_land = prepare_landscape(sens_world, sim_cfg)
     sens_seed_list = seeds[:sens_seeds]
     sweeps_cfg = raw_cfg["sensitivity_sweeps"]
-    sens_pols = [GreedyNearestPolicy(), make_rh("optimised_rh")]
-
-    sweeps_out: dict[str, list[dict[str, Any]]] = {"unit_count": [], "speed_multiplier": [], "capacity_multiplier": []}
-
-    for u_cnt in sweeps_cfg["unit_counts"]:
-        fleet = instantiate_fleet(sens_world.shape, units_path=UNITS_CONFIG_PATH, max_units=int(u_cnt))
-        row: dict[str, Any] = {"value": int(u_cnt)}
-        for pol in sens_pols:
-            jobs = [
-                pool.submit(run_episode,
-                    world=sens_world,
-                    weather=sens_weather,
-                    ignitions=sens_ign,
-                    policy=pol,
-                    seed=s,
-                    n_steps=n_steps,
-                    scenario=sens_sc_name,
-                    units=fleet,
-                    cfg=sim_cfg,
-                    landscape=sens_land,
-                    spot_ignitions=sens_spot,
-                )
-                for s in sens_seed_list
-            ]
-            eps = [job.result() for job in jobs]
-            row[pol.name] = _collect_policy_summary(eps)
-        sweeps_out["unit_count"].append(row)
-
-    base_fleet_sens = instantiate_fleet(sens_world.shape, units_path=UNITS_CONFIG_PATH)
-    for sm in sweeps_cfg["speed_multipliers"]:
-        fleet = _scale_fleet(base_fleet_sens, speed_mult=float(sm))
-        row = {"value": float(sm)}
-        for pol in sens_pols:
-            jobs = [
-                pool.submit(run_episode,
-                    world=sens_world,
-                    weather=sens_weather,
-                    ignitions=sens_ign,
-                    policy=pol,
-                    seed=s,
-                    n_steps=n_steps,
-                    scenario=sens_sc_name,
-                    units=fleet,
-                    cfg=sim_cfg,
-                    landscape=sens_land,
-                    spot_ignitions=sens_spot,
-                )
-                for s in sens_seed_list
-            ]
-            eps = [job.result() for job in jobs]
-            row[pol.name] = _collect_policy_summary(eps)
-        sweeps_out["speed_multiplier"].append(row)
-
-    for cm in sweeps_cfg["capacity_multipliers"]:
-        fleet = _scale_fleet(base_fleet_sens, capacity_mult=float(cm))
-        row = {"value": float(cm)}
-        for pol in sens_pols:
-            jobs = [
-                pool.submit(run_episode,
-                    world=sens_world,
-                    weather=sens_weather,
-                    ignitions=sens_ign,
-                    policy=pol,
-                    seed=s,
-                    n_steps=n_steps,
-                    scenario=sens_sc_name,
-                    units=fleet,
-                    cfg=sim_cfg,
-                    landscape=sens_land,
-                    spot_ignitions=sens_spot,
-                )
-                for s in sens_seed_list
-            ]
-            eps = [job.result() for job in jobs]
-            row[pol.name] = _collect_policy_summary(eps)
-        sweeps_out["capacity_multiplier"].append(row)
+    sens_pols = [GreedyNearestPolicy(), StaticRiskPolicy(), make_rh("optimised_rh")]
+    sweeps_out = {}
+    base = instantiate_fleet(sens_world.shape, units_path=UNITS_CONFIG_PATH)
+    for factor, values in sweeps_cfg.items():
+        rows = []
+        for value in values:
+            if factor == "unit_counts":
+                fleet = instantiate_fleet(sens_world.shape, units_path=UNITS_CONFIG_PATH, max_units=int(value))
+            else:
+                scale = factor.split("_")[0] + "_mult"
+                fleet = _scale_fleet(base, **{scale: float(value)})
+            row = {"value": value}
+            for pol in sens_pols:
+                jobs = [pool.submit(run_episode, world=sens_world, weather=sens_weather, ignitions=sens_ign,
+                                    policy=pol, seed=s, n_steps=n_steps, scenario=sens_sc_name, units=fleet,
+                                    cfg=sim_cfg, landscape=sens_land, spot_ignitions=sens_spot)
+                        for s in sens_seed_list]
+                row[pol.name] = _collect_policy_summary([job.result() for job in jobs])
+            means = {pol.name: row[pol.name]["burned_area_ha"]["mean"] for pol in sens_pols}
+            rh = means.pop("optimised_rh")
+            row["best_active_baseline"] = min(means, key=means.get)
+            row["rh_minus_best_ha"] = round(rh - min(means.values()), 4)
+            rows.append(row)
+        sweeps_out[factor[:-1]] = rows
 
     elapsed_s = time.perf_counter() - t0
     sensitivity = {

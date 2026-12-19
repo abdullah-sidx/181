@@ -88,11 +88,11 @@ def _record_frames(
             world=world,
             sim_state=sim_state,
             landscape=land,
-            weather=weather,
+            weather=weather.slice(t, t + 1),
             units=fleet,
             cfg=sim_cfg,
-            scenario=scenario,
-            seed=seed,
+            scenario="dispatch",
+            seed=0,
         )
         from fireline.agents.runner import _execute_unit_action
 

@@ -101,17 +101,19 @@ def render_evidence_markdown() -> str:
         lines.extend([
             f"### Planner Ablations (`data_provenance: \"{abl.get('data_provenance', '?')}\"`, `n={n_ab}` paired seeds, burned area ha)",
             "",
-            "| Scenario | `full` | `no_delay_discount` | `no_ensemble` | `no_wind_forecast` | `greedy_assignment` | `direct_attack_only` |",
+            "| Scenario | `full` | `no_delay_discount` | `no_ensemble` | `no_wind_uncertainty` | `greedy_assignment` | `direct_attack_only` |",
             "|---|---:|---:|---:|---:|---:|---:|",
         ])
         for sc, d in abl.get("scenarios", {}).items():
-            vs = d["variants"]
+            vs = d["variants"].copy()
+            if "no_wind_forecast" in vs:
+                vs["no_wind_uncertainty"] = vs["no_wind_forecast"]
             lines.append(
                 f"| `{sc}` "
                 f"| {_fmt_num(vs['full']['burned_area_ha']['mean'])} "
                 f"| {_fmt_num(vs['no_delay_discount']['burned_area_ha']['mean'])} "
                 f"| {_fmt_num(vs['no_ensemble']['burned_area_ha']['mean'])} "
-                f"| {_fmt_num(vs['no_wind_forecast']['burned_area_ha']['mean'])} "
+                f"| {_fmt_num(vs['no_wind_uncertainty']['burned_area_ha']['mean'])} "
                 f"| {_fmt_num(vs['greedy_assignment']['burned_area_ha']['mean'])} "
                 f"| {_fmt_num(vs['direct_attack_only']['burned_area_ha']['mean'])} |"
             )

@@ -6,12 +6,13 @@ import math
 from typing import Any, Protocol
 
 import numpy as np
+from scipy.ndimage import binary_dilation
 
 from fireline.agents.units import UnitAction, UnitState
 from fireline.contracts import WeatherSeries, World
 from fireline.sim.engine import SimState, StaticLandscape
 from fireline.sim.rothermel import SimConfig
-from fireline.sim.states import BURNING
+from fireline.sim.states import BURNING, UNBURNED
 
 
 class Policy(Protocol):
@@ -89,6 +90,8 @@ class GreedyNearestPolicy:
             return actions, {"top_threat_cells": []}
 
         # Avoid piling every unit onto the exact same cell when multiple exist
+        active = burning_rc
+        line_targets = None
         claimed: set[tuple[int, int]] = set()
         for u in units:
             if u.cooldown_left > 0:
@@ -102,6 +105,15 @@ class GreedyNearestPolicy:
                 )
                 continue
 
+            burning_rc = active
+            if u.water_left < 1.0:
+                if line_targets is None:
+                    perimeter = binary_dilation(sim_state.state[0] == BURNING, structure=np.ones((3, 3)))
+                    line_targets = np.argwhere(perimeter & (sim_state.state[0] == UNBURNED))
+                burning_rc = line_targets
+                if not len(burning_rc):
+                    actions.append(UnitAction(u.unit_id, "hold", None, 0.0, "NO_LINE_TARGET"))
+                    continue
             dists = np.hypot(burning_rc[:, 0] - u.rc[0], burning_rc[:, 1] - u.rc[1])
             priorities = 1.0 / (1.0 + dists)
             if self.static_priority:
@@ -117,7 +129,6 @@ class GreedyNearestPolicy:
                     break
             tr, tc = int(burning_rc[chosen_idx, 0]), int(burning_rc[chosen_idx, 1])
             claimed.add((tr, tc))
-            dist = float(dists[chosen_idx])
             score = float(priorities[chosen_idx])
 
             # Action type strictly gated by unit capability & remaining water
@@ -133,6 +144,7 @@ class GreedyNearestPolicy:
                 )
             )
 
+        burning_rc = active
         top_threat = [
             {"rc": [int(burning_rc[i, 0]), int(burning_rc[i, 1])], "p_burn": 1.0, "threat": float(world.asset_value[burning_rc[i, 0], burning_rc[i, 1]])}
             for i in range(min(5, len(burning_rc)))

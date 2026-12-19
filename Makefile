@@ -49,3 +49,7 @@ final:
 .PHONY: watch
 watch:
 	$(PYTHON) scripts/tasks.py watch
+
+.PHONY: pilot
+pilot:
+	$(PYTHON) scripts/tasks.py pilot

@@ -52,11 +52,7 @@ def _slice_forecast_weather(
 ) -> WeatherSeries:
     t_max = weather.n_steps
     wi = min(int(step), t_max - 1)
-    if use_wind_forecast:
-        idxs = [min(wi + d, t_max - 1) for d in range(horizon_steps)]
-    else:
-        # Ablation: freeze current wind/weather across the whole lookahead horizon
-        idxs = [wi] * horizon_steps
+    idxs = [wi] * horizon_steps  # persistence, including direct policy calls
     idx_arr = np.array(idxs, dtype=np.int32)
     return WeatherSeries(
         wind_speed_ms=weather.wind_speed_ms[idx_arr],
@@ -105,11 +101,14 @@ def estimate_threat(
 
     w_slice = _slice_forecast_weather(weather, step, h_steps, use_wind_forecast=use_wind_forecast)
 
-    plan_key = f"plan|{scenario}|{seed}|{step}"
+    plan_key = f"plan|dispatch|{step}"
     if use_ensemble and k > 1:
         rng = step_rng(plan_key, step, stream="perturb")
         ws_d = rng.normal(0.0, cfg.wind_speed_sigma_ms, size=k).astype(np.float32)
         wd_d = rng.normal(0.0, cfg.wind_dir_sigma_deg, size=k).astype(np.float32)
+        if not use_wind_forecast:
+            ws_d.fill(0)
+            wd_d.fill(0)
         m_d = rng.normal(0.0, cfg.moisture_sigma, size=k).astype(np.float32)
         ens_state.moisture = np.clip(ens_state.moisture + m_d[:, None, None], 0.0, 1.0).astype(np.float32)
     else:

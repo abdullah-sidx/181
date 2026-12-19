@@ -8,6 +8,7 @@ Metrics match COORDINATION.md section 2 exactly.
 from __future__ import annotations
 
 import json
+import time
 import math
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -54,6 +55,7 @@ class EpisodeResult:
     assets_protected_ratio: float
     assets_burned_value: float
     timeline_burning: list[int]
+    decision_ms: list[float] = field(default_factory=list)
     water_used: float = 0.0
     firebreak_cells: int = 0
     unit_trails: dict[str, list[list[int]]] = field(default_factory=dict)
@@ -105,12 +107,12 @@ def _build_situation(
         bbox = None
 
     wi = min(step, weather.n_steps - 1)
-    forecast_end = min(wi + 6, weather.n_steps)
+    forecast_end = wi + 6
     wind_forecast = [
         {
             "offset_steps": int(k - wi),
-            "speed_ms": round(float(weather.wind_speed_ms[k]), 2),
-            "dir_deg": round(float(weather.wind_dir_deg[k]), 1),
+            "speed_ms": round(float(weather.wind_speed_ms[wi]), 2),
+            "dir_deg": round(float(weather.wind_dir_deg[wi]), 1),
         }
         for k in range(wi + 1, forecast_end)
     ]
@@ -166,7 +168,7 @@ def _execute_unit_action(
     seed_key: str,
 ) -> None:
     """Enforce movement, cooldown, water capacity, and execute suppression/firebreak."""
-    if action.target_rc is None or action.action == "hold":
+    if unit.cooldown_left > 0 or action.target_rc is None or action.action == "hold":
         unit.path.append(unit.rc)
         return
 
@@ -246,6 +248,7 @@ def run_episode(
 
     timeline_burning: list[int] = []
     decision_records: list[DecisionRecord] = []
+    decision_ms = []
     containment_step: int | None = None
     last_spot_step = max(spot_ignitions.keys()) if spot_ignitions else -1
 
@@ -266,23 +269,28 @@ def run_episode(
             break
 
         # Plan actions using live weather & state (never mutates spread RNG)
+        # Persistence forecast. Withhold the realized future, scenario identity and spread seed.
+        wi = min(t, weather.n_steps - 1)
+        observed = weather.slice(wi, wi + 1)
+        started = time.perf_counter_ns()
         actions, ctx = policy.plan_actions(
             step=t,
             world=world,
             sim_state=sim_state,
             landscape=land,
-            weather=weather,
+            weather=observed,
             units=fleet,
             cfg=sim_cfg,
-            scenario=scenario,
-            seed=int(seed),
+            scenario="dispatch",
+            seed=0,
         )
+        decision_ms.append((time.perf_counter_ns() - started) / 1e6)
 
         if log_decisions:
             situation = _build_situation(
                 step=t,
                 sim_state=sim_state,
-                weather=weather,
+                weather=observed,
                 units=fleet,
                 top_threat_cells=ctx.get("top_threat_cells", []),
             )
@@ -373,6 +381,7 @@ def run_episode(
 
     return EpisodeResult(
         policy_name=policy.name,
+        decision_ms=decision_ms,
         scenario=scenario,
         seed=int(seed),
         n_steps=int(n_steps),
