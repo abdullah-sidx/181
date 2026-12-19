@@ -1,0 +1,138 @@
+# FIRELINE simulator calibration constants
+# Rule (ADDENDUM_DATA_PHASES.md): every spread calibration constant carries
+#   calibrated_from: dev | assumption | core
+# No dataset-specific constants live in Python code.
+
+schema_version: "1.0.0"
+
+grid:
+  default_cell_size_m:
+    value: 100.0
+    calibrated_from: assumption
+    note: "Standard contract grid spacing (100 m = 1 ha/cell)."
+  default_step_min:
+    value: 10.0
+    calibrated_from: assumption
+    note: "Standard contract time step (10 min)."
+
+# Base rate of spread (m/min) keyed by integer fuel_type code.
+# Fuel type codes match synthetic/dev world until core data mapping overrides them.
+fuel_base_ros_m_per_min:
+  0:
+    value: 0.0
+    calibrated_from: assumption
+    note: "Non-flammable / water / bare ground."
+  1:
+    value: 4.5
+    calibrated_from: assumption
+    note: "Fine grass / fast flashy fuel (placeholder until core specs)."
+  2:
+    value: 3.0
+    calibrated_from: assumption
+    note: "Shrub / chaparral mix (placeholder until core specs)."
+  3:
+    value: 2.0
+    calibrated_from: assumption
+    note: "Timber / forest canopy litter (placeholder until core specs)."
+  default:
+    value: 2.5
+    calibrated_from: assumption
+    note: "Fallback base ROS for unmapped positive fuel_type codes."
+
+spread:
+  wind_k:
+    value: 0.14
+    calibrated_from: assumption
+    note: "Exponential wind coefficient in exp(wind_k * U * cos(theta))."
+  wind_exponent_clip:
+    value: 3.5
+    calibrated_from: assumption
+    note: "Numerical safety cap on wind exponent for extreme winds."
+  slope_a_upslope:
+    value: 2.2
+    calibrated_from: assumption
+    note: "Upslope amplification coefficient in exp(a_up * tan(slope))."
+  slope_a_downslope:
+    value: 0.8
+    calibrated_from: assumption
+    note: "Downslope damping coefficient in exp(a_down * tan(slope)) for tan(slope) < 0."
+  slope_tan_clip:
+    value: 1.5
+    calibrated_from: assumption
+    note: "Clamp on directional tan(slope) (~56 deg) for stability."
+  moisture_extinction:
+    value: 0.40
+    calibrated_from: assumption
+    note: "Fuel moisture fraction at which Rothermel moisture damping hits 0."
+  rate_scale:
+    value: 1.0
+    calibrated_from: assumption
+    note: "Global dimensionless ROS calibration multiplier."
+  spotting_enabled:
+    value: false
+    calibrated_from: assumption
+    note: "Disabled by default in base invariant model; optional scenario toggle."
+
+humidity:
+  reference_rh:
+    value: 0.30
+    calibrated_from: assumption
+    note: "Reference relative humidity fraction where dynamic modifier = 1.0."
+  rh_moisture_sensitivity:
+    value: 0.25
+    calibrated_from: assumption
+    note: "Additive moisture sensitivity to (RH - reference_rh)."
+
+burn_duration:
+  min_steps:
+    value: 2
+    calibrated_from: assumption
+    note: "Minimum number of 10-min steps a burning cell remains active."
+  base_steps:
+    value: 2.0
+    calibrated_from: assumption
+    note: "Base burning steps before fuel-load scaling."
+  fuel_load_steps_per_kg_m2:
+    value: 3.0
+    calibrated_from: assumption
+    note: "Additional burning steps per kg/m^2 of fuel load."
+  max_steps:
+    value: 18
+    calibrated_from: assumption
+    note: "Upper cap on single-cell burning duration (3 hours)."
+
+suppression:
+  wet_moisture_boost:
+    value: 0.35
+    calibrated_from: assumption
+    note: "Moisture added when a cell is wetted/suppressed."
+  wet_ignition_multiplier:
+    value: 0.15
+    calibrated_from: assumption
+    note: "Residual ignition probability factor for wet/suppressed cells."
+  wet_decay_steps:
+    value: 12
+    calibrated_from: assumption
+    note: "Steps before a suppressed/wet cell dries back toward unburned."
+  direct_extinguish_prob_base:
+    value: 0.85
+    calibrated_from: assumption
+    note: "Base probability multiplier for extinguishing a burning cell."
+  firebreak_blocks_spread:
+    value: true
+    calibrated_from: assumption
+    note: "Firebreak cells act as non-burnable barriers."
+
+ensemble_uncertainty:
+  wind_speed_sigma_ms:
+    value: 1.2
+    calibrated_from: assumption
+    note: "Default wind-speed perturbation std dev (m/s) for planner ensemble."
+  wind_dir_sigma_deg:
+    value: 12.0
+    calibrated_from: assumption
+    note: "Default wind-direction perturbation std dev (deg) for planner ensemble."
+  moisture_sigma:
+    value: 0.04
+    calibrated_from: assumption
+    note: "Default fuel-moisture perturbation std dev (fraction) for planner ensemble."

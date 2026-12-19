@@ -38,12 +38,12 @@ RNG streams are keyed by `(scenario, seed, step)` so policies never perturb fire
 - Commit: `feat(contracts): frozen world/rollout/decision schemas and synthetic fixture world`
 
 ### A-2 Vectorised spread engine (1:15-3:45) [reasoning model]
-- [ ] `sim/{states,rothermel,weather,engine}.py` per the spec above; `rollout()` and `burn_probability_map()` match the contract
-- [ ] Config-driven coefficients in `configs/sim.yaml`, each with a comment saying whether it is dataset-derived or an assumption
-- [ ] `tests/test_sim_invariants.py`: determinism; no spread into non-flammable; downwind > upwind; upslope > downslope; wetter fuel slower; firebreak halts spread; CRN holds (same seed gives the same fire irrespective of policy calls)
-- [ ] Benchmark test: 100 steps x 32 ensemble < 5 s
-- [ ] `figures/sim_smoke.png` (burn scar shaped by wind and slope; the script generates it)
-- [ ] Merge to `main` (**S2**)
+- [x] `sim/{states,rothermel,weather,engine}.py` per the spec above; `rollout()` and `burn_probability_map()` match the contract
+- [x] Config-driven coefficients in `configs/sim.yaml`, each with a comment saying whether it is dataset-derived or an assumption
+- [x] `tests/test_sim_invariants.py`: determinism; no spread into non-flammable; downwind > upwind; upslope > downslope; wetter fuel slower; firebreak halts spread; CRN holds (same seed gives the same fire irrespective of policy calls)
+- [x] Benchmark test: 100 steps x 32 ensemble < 5 s
+- [x] `figures/sim_smoke.png` (burn scar shaped by wind and slope; the script generates it)
+- [ ] Merge to `main` (**S2**) *(working directly on `main` per updated git workflow; push pending collaborator access)*
 - Commit: `feat(sim): vectorised physics-based fire spread engine with invariant tests`
 
 ### A-3 Agents and baselines (3:45-5:00)
