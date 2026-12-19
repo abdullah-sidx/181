@@ -182,11 +182,13 @@ def build_parser() -> argparse.ArgumentParser:
         if name == "evaluate":
             target.add_argument("--quick", action="store_true")
 
+    sub.add_parser("observations")
+    sub.add_parser("adapted")
     sub.add_parser("pilot")
     sub.add_parser("watch").add_argument("--polls", type=int, default=1)
     replay = sub.add_parser("replay")
     replay.add_argument("--scenario", default="second_spot_fire")
-    replay.add_argument("--seed", type=int, default=0)
+    replay.add_argument("--seed", type=int, default=1000)
     sub.add_parser("topic").add_argument("query")
     p_test = sub.add_parser("test")
     p_test.add_argument("extra", nargs=argparse.REMAINDER, help="Extra arguments passed to pytest")
@@ -206,6 +208,10 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if not hasattr(args, "extra"):
         args.extra = []
+    if args.target == "observations":
+        return _run([sys.executable, "-m", "fireline.ml.observations"])
+    if args.target == "adapted":
+        return _run([sys.executable, "scripts/run_b4_use_a.py", "--cached"])
     if args.target == "pilot":
         return _run([sys.executable, "-m", "fireline.evaluation.pilot"])
     if args.target == "watch":

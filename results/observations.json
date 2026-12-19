@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-19T20:52:48.358361+00:00",
+  "git_commit": "c8d869c",
+  "seed_info": {
+    "prefix": "ndws-test",
+    "k": 16
+  },
+  "config_hash": "ff603ffda062ca6a",
+  "data_provenance": "dev",
+  "source": "Huot et al. Next Day Wildfire Spread / TheRootOf3, first test patches",
+  "patches": 64,
+  "cell_m": 1000,
+  "eligible_cells": 244585,
+  "new_detections": 1763,
+  "prevalence": 0.007208127994090319,
+  "brier": 0.007229385431855917,
+  "persistence_brier": 0.007208127994090319,
+  "average_precision": 0.057424702219388106,
+  "neighbor_average_precision": 0.03667398471108742,
+  "calibration": [
+    {
+      "count": 238593,
+      "forecast": 0.0,
+      "observed": 0.004874409642070532
+    },
+    {
+      "count": 4839,
+      "forecast": 0.11276865005493164,
+      "observed": 0.0799752026796341
+    },
+    {
+      "count": 1008,
+      "forecast": 0.381572425365448,
+      "observed": 0.1746031790971756
+    },
+    {
+      "count": 145,
+      "forecast": 0.6017241477966309,
+      "observed": 0.25517240166664124
+    }
+  ]
+}

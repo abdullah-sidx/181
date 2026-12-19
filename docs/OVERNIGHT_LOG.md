@@ -4,3 +4,5 @@
 - 02:16 · Found future wind in policy calls and Copilot logs. Replaced with persistence, isolated planner randomness, enforced cooldown before movement and corrected dry baseline line-building targets.
 - 02:18 · Pilot favored local greedy assignment. Testing that candidate on separate confirmation seeds before locking evaluation. Quick run completed under scratch.
 - 02:19 · Greedy lost confirmation on fresh validation draws. Retained Hungarian. Dry baselines now build on unburned perimeter cells. No suppression parameter was tuned.
+- 02:25 · Fetched completed ignition data. Restoring row order and controlling numeric formatting eliminated the apparent gradient boosting loss. Satellite transfer improved ranking but lost to persistence on Brier. The ellipse check showed inadequate elongation.
+- 02:26 · Initial holdout complete. The zero direct-strength stress test still allowed wetting. Identified double moisture application on extinguished cells. Preserve this comparison for audit and rerun corrected physics on fresh draws.

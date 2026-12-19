@@ -1,89 +1,89 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-19T19:57:44.528846+00:00",
-  "git_commit": "61149f6",
+  "generated_at": "2026-12-19T20:54:47.313414+00:00",
+  "git_commit": "c8d869c",
   "seed_info": {
-    "split_rule": "val_seeds=[2]",
-    "train_rows": 129,
-    "val_rows": 63
+    "split_rule": "hold out entire second_spot_fire scenario",
+    "train_rows": 57,
+    "val_rows": 134
   },
-  "config_hash": "674411457c285654",
+  "config_hash": "b01cc5f4a17e8373",
   "data_provenance": "dev",
-  "input_logs_count": 192,
+  "input_logs_count": 191,
   "train_jsonl": "docs/adaption/use_b_copilot_train.jsonl",
   "val_jsonl": "docs/adaption/use_b_copilot_val.jsonl",
-  "rare_case_events_detected": 108,
+  "rare_case_events_detected": 71,
   "rare_case_sample": [
     {
-      "tag": "wind_shift_ahead",
-      "scenario": "second_spot_fire",
-      "seed": 0,
-      "step": 15
-    },
-    {
-      "tag": "wind_shift_ahead",
-      "scenario": "second_spot_fire",
-      "seed": 0,
-      "step": 16
-    },
-    {
-      "tag": "wind_shift_ahead",
-      "scenario": "second_spot_fire",
-      "seed": 0,
-      "step": 17
-    },
-    {
-      "tag": "wind_shift_ahead",
-      "scenario": "second_spot_fire",
-      "seed": 0,
-      "step": 18
-    },
-    {
-      "tag": "wind_shift_ahead",
-      "scenario": "second_spot_fire",
-      "seed": 0,
-      "step": 19
-    },
-    {
       "tag": "low_water",
       "scenario": "second_spot_fire",
-      "seed": 0,
-      "step": 22
-    },
-    {
-      "tag": "low_water",
-      "scenario": "second_spot_fire",
-      "seed": 0,
+      "seed": 1000,
       "step": 23
     },
     {
       "tag": "low_water",
       "scenario": "second_spot_fire",
-      "seed": 0,
+      "seed": 1000,
       "step": 24
     },
     {
       "tag": "low_water",
       "scenario": "second_spot_fire",
-      "seed": 0,
+      "seed": 1000,
       "step": 25
     },
     {
       "tag": "low_water",
       "scenario": "second_spot_fire",
-      "seed": 0,
+      "seed": 1000,
       "step": 26
+    },
+    {
+      "tag": "low_water",
+      "scenario": "second_spot_fire",
+      "seed": 1000,
+      "step": 27
+    },
+    {
+      "tag": "low_water",
+      "scenario": "second_spot_fire",
+      "seed": 1000,
+      "step": 28
+    },
+    {
+      "tag": "low_water",
+      "scenario": "second_spot_fire",
+      "seed": 1000,
+      "step": 29
+    },
+    {
+      "tag": "low_water",
+      "scenario": "second_spot_fire",
+      "seed": 1000,
+      "step": 30
+    },
+    {
+      "tag": "low_water",
+      "scenario": "second_spot_fire",
+      "seed": 1000,
+      "step": 31
+    },
+    {
+      "tag": "low_water",
+      "scenario": "second_spot_fire",
+      "seed": 1000,
+      "step": 32
     }
   ],
-  "offline_benchmark": {
-    "n_records": 63,
+  "template_sanity_check": {
+    "n_records": 134,
     "template_fallback": {
       "action_agreement": 1.0,
       "constraint_validity": 1.0,
       "grounding_score": 1.0
     },
     "naive_hold_baseline": {
-      "action_agreement": 0.3429,
+      "action_agreement": 0.3045,
       "constraint_validity": 1.0,
       "grounding_score": 0.0
     },

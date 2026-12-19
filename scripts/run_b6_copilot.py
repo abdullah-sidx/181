@@ -14,7 +14,7 @@ from fireline.adaption.copilot import (
     evaluate_fallback_on_holdout,
     load_decision_logs,
     record_to_sft_pair,
-    split_by_scenario_seed,
+
 )
 from fireline.adaption.fallback import generate_fallback_briefing
 from fireline.adaption.topics import benchmark
@@ -33,7 +33,10 @@ def _write_jsonl(rows: list[dict], path: Path) -> None:
 
 def main() -> int:
     records = load_decision_logs(LOG_DIR)
-    train_recs, val_recs = split_by_scenario_seed(records, val_seeds=(2,))
+    train_recs = [r for r in records if r["scenario"] == "wind_shift"]
+    val_recs = [r for r in records if r["scenario"] == "second_spot_fire"]
+    if not train_recs or not val_recs:
+        raise ValueError("Both frozen Copilot scenarios required")
 
     train_sft = [record_to_sft_pair(r) for r in train_recs]
     val_sft = [record_to_sft_pair(r) for r in val_recs]
@@ -69,7 +72,7 @@ def main() -> int:
     payload = {
         **build_results_metadata(
             data_provenance="dev",
-            seed_info={"split_rule": "val_seeds=[2]", "train_rows": len(train_sft), "val_rows": len(val_sft)},
+            seed_info={"split_rule": "hold out entire second_spot_fire scenario", "train_rows": len(train_sft), "val_rows": len(val_sft)},
             config_paths=[ROOT / "configs" / "adaption.yaml", ROOT / "configs" / "scenarios.yaml"],
         ),
         "input_logs_count": len(records),
@@ -77,7 +80,7 @@ def main() -> int:
         "val_jsonl": "docs/adaption/use_b_copilot_val.jsonl",
         "rare_case_events_detected": len(rare_cases),
         "rare_case_sample": rare_cases[:10],
-        "offline_benchmark": bench,
+        "template_sanity_check": bench,
         "topic_retrieval": benchmark(),
         "live_finetune": {
             "status": "not_launched",

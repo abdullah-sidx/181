@@ -81,17 +81,16 @@ def render_evidence_markdown() -> str:
             "",
             "Times include the horizon for censored episodes. Tail area averages the worst ceiling-decile of runs. Water is in simulated charges.",
             "",
-            "| Scenario | Dispatch | Worst decile ha | Mean min | Censored | Water | Firebreak cells | Travel km |",
-            "|---|---|---:|---:|---:|---:|---:|---:|",
+            "| Scenario | Dispatch | Mean ha | Worst decile ha | Mean min | Censored | Water | Break cells | Resource index | Travel km | Assets saved | Decision ms mean / p95 |",
+            "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         ]
         for sc, d in comp["scenarios"].items():
             for policy, m in d["policies"].items():
-                if policy.startswith("B0"):
-                    continue
                 lines.append(
-                    f"| {sc} | {policy} | {m['worst_decile_mean_ha']:.1f} | {m['containment_time_min']['mean']:.1f} "
-                    f"| {m['censored_fraction']:.1%} | {m['water_used']['mean']:.1f} "
-                    f"| {m['firebreak_cells']['mean']:.1f} | {m['travel_m']['mean']/1000:.2f} |"
+                    f"| {sc} | {policy} | {m['burned_area_ha']['mean']:.1f} | {m['worst_decile_mean_ha']:.1f} | {m['containment_time_min']['mean']:.1f} "
+                    f"| {m['censored_fraction']:.1%} | {m['water_used']['mean']:.1f} | {m['firebreak_cells']['mean']:.1f} "
+                    f"| {m['resource_use']['mean']:.1f} | {m['travel_m']['mean']/1000:.2f} | {m['assets_protected_ratio']['mean']:.1%} "
+                    f"| {m['decision_ms']['mean']:.2f} / {m['decision_ms']['p95']:.2f} |"
                 )
         lines.append("")
 
@@ -124,18 +123,29 @@ def render_evidence_markdown() -> str:
         lines.extend([
             f"### Resource Sensitivity (`{sens.get('scenario', '?')}`, `n={sens.get('seed_info', {}).get('n_seeds', '?')}`, runtime `{sens.get('runtime_seconds', '?')}s`)",
             "",
-            "| Unit Count | B1 Burned (ha) | RH Burned (ha) | B1 Assets Prot. | RH Assets Prot. |",
-            "|---:|---:|---:|---:|---:|",
+            "Each value changes one factor. Negative differences favor forecast dispatch. Crossings are limited to sampled values.",
+            "",
+            "| Factor | Value | B1 ha | B2 ha | Planner ha | Difference vs best ha |",
+            "|---|---:|---:|---:|---:|---:|",
         ])
-        for row in sens.get("sweeps", {}).get("unit_count", []):
-            lines.append(
-                f"| {row['value']} "
-                f"| {_fmt_num(row['B1_greedy_nearest']['burned_area_ha']['mean'])} "
-                f"| {_fmt_num(row['optimised_rh']['burned_area_ha']['mean'])} "
-                f"| {_fmt_num(row['B1_greedy_nearest']['assets_protected_ratio']['mean'], 3)} "
-                f"| {_fmt_num(row['optimised_rh']['assets_protected_ratio']['mean'], 3)} |"
-            )
-        lines.append("")
+        crossings = []
+        for factor, rows in sens["sweeps"].items():
+            for row in rows:
+                lines.append(f"| {factor} | {row['value']} | {row['B1_greedy_nearest']['burned_area_ha']['mean']:.1f} "
+                             f"| {row['B2_static_risk']['burned_area_ha']['mean']:.1f} "
+                             f"| {row['optimised_rh']['burned_area_ha']['mean']:.1f} | {row['rh_minus_best_ha']:+.1f} |")
+            losses = [str(r["value"]) for r in rows if r["rh_minus_best_ha"] >= 0]
+            crossings.append(f"- {factor} ties or losses at " + (", ".join(losses) or "no tested value"))
+        lines.extend(["", *crossings, ""])
+
+    obs = _load("observations.json")
+    if obs:
+        lines.extend(["### Independent satellite transfer test", "",
+            f"On {obs['patches']} Next Day Wildfire Spread test patches, {obs['new_detections']:,} of {obs['eligible_cells']:,} "
+            f"known, previously inactive pixels had next-day detections. Average precision was {obs['average_precision']:.4f} "
+            f"versus {obs['neighbor_average_precision']:.4f} for a neighborhood rule. Brier was {obs['brier']:.7f} "
+            f"versus {obs['persistence_brier']:.7f} for persistence. Ranking improved but probability error worsened.",
+            "", "This coarse terrain-only experiment uses assumed weather and fuels. Cumulative ignition and daily satellite detections differ.", ""])
 
     ml = _load("ml_metrics.json")
     if ml:
@@ -194,12 +204,13 @@ def render_evidence_markdown() -> str:
     if use_a:
         ar = use_a.get("adaption_run", {})
         st = ar.get("status_response", {}).get("status", "unknown")
+        quality = ar["evaluation_response"]["quality"]
         lines.append(
             f"| Use A: Ignition (B-4) | `{st}` | `{ar.get('output_dataset_id', '—')}` "
-            f"| est. {_fmt_num(ar.get('estimated_credits'), 1)} credits; raw vs adapted results in ignition JSON when available |"
+            f"| est. {_fmt_num(ar.get('estimated_credits'), 1)} credits. Text quality {quality['score_before']} to {quality['score_after']} |"
         )
     if copilot:
-        ob = copilot.get("offline_benchmark", {}).get("template_fallback", {})
+        ob = copilot.get("template_sanity_check", {}).get("template_fallback", {})
         lf = copilot.get("live_finetune", {})
         lines.append(
             f"| Use B: Copilot (B-6) | `offline ready / live {lf.get('status', 'pending')}` "
@@ -220,7 +231,9 @@ def render_evidence_markdown() -> str:
             "",
         ]
     for model, scores in (use_a.get("raw_vs_adapted_eval") or {}).get("models", {}).items():
-        lines.append(f"- {model} adapted minus raw on frozen validation = `{scores['delta_adapted_minus_raw']}`")
+        lines.append(f"- {model} adapted minus raw on frozen validation = `{scores['delta_adapted_minus_raw']}`. "
+                     f"Paired 95% intervals = `{scores['paired_delta_ci95']}`. "
+                     f"Maximum change vs serialization control = {scores['max_abs_prediction_change_vs_serialized']:.6g}.")
     lines.append("")
     dqr = _load("data_quality_report.json")
     if dqr:

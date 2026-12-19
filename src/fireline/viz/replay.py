@@ -1,4 +1,4 @@
-﻿"""Produce an offline interactive comparison using the evaluation runner itself."""
+"""Produce an offline interactive comparison using the evaluation runner itself."""
 import json
 import sys
 from pathlib import Path

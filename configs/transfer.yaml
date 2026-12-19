@@ -1,0 +1,12 @@
+﻿# Diagnostic transfer only. These are simplifying assumptions, not measured fuel or weather.
+assumption: true
+fuel_type: 1
+fuel_load: 1.0
+moisture: 0.12
+rel_humidity: 0.30
+temp_c: 25.0
+wind_speed_ms: 0.0
+wind_dir_deg: 0.0
+sample_size: 64
+ensemble: 16
+source_sha256: cca2113df5a053fbaec7daa8963007716205e0fe028ef0acf26e101efbc04757

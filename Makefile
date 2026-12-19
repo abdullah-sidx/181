@@ -53,3 +53,7 @@ watch:
 .PHONY: pilot
 pilot:
 	$(PYTHON) scripts/tasks.py pilot
+
+.PHONY: observations adapted
+observations adapted:
+	$(PYTHON) scripts/tasks.py $@

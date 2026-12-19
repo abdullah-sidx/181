@@ -170,7 +170,7 @@ def _render_panel(
 def export_visual_evidence(
     *,
     scenario_name: str = "wind_shift",
-    seed: int = 0,
+    seed: int = 1000,
     n_steps: int = 40,
 ) -> tuple[Path, Path]:
     FIGURES_DIR.mkdir(parents=True, exist_ok=True)

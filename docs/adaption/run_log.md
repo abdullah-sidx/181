@@ -45,3 +45,10 @@ Every Adaption API run (estimate, IDs, parameters, latency, credits, evaluation 
 - **estimated_credits:** `10.0` (available before: `997.0`, remaining est.: `987.0`)
 ## Single-PC status check
 Read-only get_status returned running for both existing jobs. Estimates are recorded above. Actual debits remain unconfirmed. AutoScientist list_models succeeded but a binding training estimate was unavailable. No new billable job submitted.
+
+## 2026-12-19T20:55:00.156480+00:00 — Use A (`a39c8d75-5914-4deb-a669-685e1a768246`) COMPLETED
+- **status:** `succeeded` (183 rows)
+- **quality:** `C -> B` | score `6.0 -> 8.6` (`43.3%`)
+- **parse_stats:** `{"total_adapted_rows": 183, "parsed_from_enhanced_prompt": 183, "parsed_from_original_prompt": 0, "dropped_unparseable": 0, "dropped_missing_label": 0, "val_block_violations": 0}`
+- **raw_vs_adapted_deltas:** `{"logistic_regression": {"roc_auc": 0.0, "pr_auc": 0.0, "brier": 0.0001}, "gradient_boosting": {"roc_auc": 0.0, "pr_auc": 0.0, "brier": 0.0}}`
+Use A completion reported quality and status. Actual debit unavailable. The estimated amount is retained as an estimate. Synthetic generation remains pending.

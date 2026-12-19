@@ -32,3 +32,4 @@ Per `docs/team/COORDINATION.md` §5 and `docs/team/ADDENDUM_DATA_PHASES.md`, not
 - Completed smoke rewrites support a small offline retrieval diagnostic. Training costs remain unquoted. See [results audit](RESULTS_AUDIT.md).
 - Development weather scenarios affect spread via humidity and wind. Temperature is recorded but has no independent effect on the spread kernel.
 - Cell movement is geometrically bounded. Roads, safe access routes, evacuation and real crew tactics are outside this simulation.
+The independent observation test uses assumed fuel, humidity and calm wind from configs/transfer.yaml. See docs/OBSERVATIONS.md. The shape diagnostic shows substantial wind-axis mismatch. The initial overnight strength sweep varies direct knockdown only.

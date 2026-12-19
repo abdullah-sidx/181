@@ -53,27 +53,33 @@ def main() -> int:
     parser.add_argument("--estimate", action="store_true")
     parser.add_argument("--execute", action="store_true")
     parser.add_argument("--fetch", action="store_true")
+    parser.add_argument("--cached", action="store_true")
     parser.add_argument("--dataset-id", default=None, help="Existing input or output dataset_id.")
     args = parser.parse_args()
 
     cfg = yaml.safe_load((REPO_ROOT / "configs" / "adaption.yaml").read_text(encoding="utf-8"))
     use_a_cfg = cfg["use_a_ignition"]
     dev_cap = float(cfg["credits"]["use_a_dev_phase_cap"])  # <= 495 (55% of Use A cap)
-    svc = AdaptionService(env_path=REPO_ROOT / ".env", max_retries=int(cfg["max_retries"]))
+    if not args.cached:
+        svc = AdaptionService(env_path=REPO_ROOT / ".env", max_retries=int(cfg["max_retries"]))
 
-    if args.fetch:
+    if args.fetch or args.cached:
         existing = json.loads(RESULT_JSON.read_text(encoding="utf-8"))
         target_id = args.dataset_id or existing["adaption_run"]["output_dataset_id"]
-        status_d = _to_plain_dict(svc.client.datasets.get_status(target_id))
-        print("STATUS:", status_d.get("status"), status_d.get("progress"))
-        if status_d.get("status") != "succeeded":
-            existing["adaption_run"]["status_response"] = status_d
-            RESULT_JSON.write_text(redact_secret(json.dumps(existing, indent=2, default=str)) + "\n", encoding="utf-8")
-            print("Not yet succeeded; saved latest status.")
-            return 0
-        eval_d = _to_plain_dict(svc.client.datasets.get_evaluation(target_id))
-        dl = svc.client.datasets.download(target_id, file_format="jsonl")
-        OUTPUT_JSONL.write_bytes(dl.read())
+        if args.cached:
+            status_d = existing["adaption_run"]["status_response"]
+            eval_d = existing["adaption_run"]["evaluation_response"]
+        else:
+            status_d = _to_plain_dict(svc.client.datasets.get_status(target_id))
+            print("STATUS:", status_d.get("status"), status_d.get("progress"))
+            if status_d.get("status") != "succeeded":
+                existing["adaption_run"]["status_response"] = status_d
+                RESULT_JSON.write_text(redact_secret(json.dumps(existing, indent=2, default=str)) + "\n", encoding="utf-8")
+                print("Not yet succeeded; saved latest status.")
+                return 0
+            eval_d = _to_plain_dict(svc.client.datasets.get_evaluation(target_id))
+            dl = svc.client.datasets.download(target_id, file_format="jsonl")
+            OUTPUT_JSONL.write_bytes(dl.read())
 
         full_df = pd.read_parquet(FROZEN_PARQUET)
         raw_train = full_df.loc[full_df["split"] == "train"].reset_index(drop=True)
@@ -87,9 +93,14 @@ def main() -> int:
         existing["adaption_run"]["status_response"] = status_d
         existing["adaption_run"]["evaluation_response"] = eval_d
         existing["adaption_run"]["adapted_output_file"] = OUTPUT_JSONL.relative_to(REPO_ROOT).as_posix()
+        from fireline.contracts import build_results_metadata
+        existing.update(build_results_metadata(data_provenance="dev", seed_info={"seed": 42, "bootstrap": 1000},
+                                               config_paths=[REPO_ROOT / "configs/adaption.yaml", FROZEN_PARQUET, OUTPUT_JSONL]))
         existing["parse_stats"] = parse_stats
         existing["raw_vs_adapted_eval"] = downstream
         RESULT_JSON.write_text(redact_secret(json.dumps(existing, indent=2, default=str)) + "\n", encoding="utf-8")
+        if args.cached:
+            return 0
         q = eval_d.get("quality") or {}
         _append_log(
             f"Use A (`{target_id}`) COMPLETED",

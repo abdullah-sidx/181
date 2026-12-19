@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-19T20:55:46.552233+00:00",
+  "git_commit": "c8d869c",
+  "seed_info": {
+    "key": "ellipse",
+    "members": 32
+  },
+  "config_hash": "ed502052c6e5f54c",
+  "data_provenance": "dev",
+  "rows": [
+    {
+      "wind_ms": 0,
+      "reference_lb": 1.0,
+      "mean_axis_ratio": 1.0052465491647613,
+      "head_m_min": 6.84375
+    },
+    {
+      "wind_ms": 2,
+      "reference_lb": 1.5048922584566842,
+      "mean_axis_ratio": 1.0108364448322038,
+      "head_m_min": 7.75
+    },
+    {
+      "wind_ms": 4,
+      "reference_lb": 2.463326374103282,
+      "mean_axis_ratio": 0.98335442433833,
+      "head_m_min": 8.40625
+    },
+    {
+      "wind_ms": 6,
+      "reference_lb": 4.148809561578468,
+      "mean_axis_ratio": 0.9622124976032888,
+      "head_m_min": 9.046875
+    }
+  ]
+}

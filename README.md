@@ -82,47 +82,77 @@ make verify
 
 | Scenario | B0 Burned (ha) | B1 Burned (ha) | B2 Burned (ha) | RH Burned (ha) | p (RH vs B1) | B1 Assets Prot. | RH Assets Prot. | p (Assets) | RH Contain (min) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `calm` | 1487.2 | 967.3 | 1060.7 | 50.2 | 3.88e-06 | 0.407 | 0.965 | 3.73e-09 | 153.3 |
-| `wind_shift` | 1790.7 | 1530.0 | 1590.8 | 170.3 | 1.92e-06 | 0.239 | 0.921 | 1.86e-09 | 235.7 |
-| `heatwave_low_humidity` | 1920.8 | 1812.8 | 1789.1 | 598.3 | 1.86e-09 | 0.214 | 0.791 | 1.86e-09 | 365.0 |
-| `second_spot_fire` | 1849.7 | 1561.2 | 1664.3 | 1119.5 | 2.37e-05 | 0.273 | 0.510 | 1.86e-09 | 477.7 |
+| `calm` | 1486.3 | 986.5 | 1212.2 | 47.8 | 1.73e-06 | 0.390 | 0.967 | 1.86e-09 | 156.0 |
+| `wind_shift` | 1797.0 | 1568.9 | 1546.0 | 151.8 | 1.73e-06 | 0.222 | 0.932 | 1.86e-09 | 239.0 |
+| `heatwave_low_humidity` | 1919.5 | 1786.9 | 1750.0 | 835.5 | 1.86e-09 | 0.224 | 0.715 | 1.86e-09 | 406.7 |
+| `second_spot_fire` | 1851.2 | 1610.6 | 1594.8 | 1111.1 | 1.73e-06 | 0.264 | 0.512 | 1.86e-09 | 476.0 |
 
 ### Operational tradeoffs
 
 Times include the horizon for censored episodes. Tail area averages the worst ceiling-decile of runs. Water is in simulated charges.
 
-| Scenario | Dispatch | Worst decile ha | Mean min | Censored | Water | Firebreak cells | Travel km |
-|---|---|---:|---:|---:|---:|---:|---:|
-| calm | B1_greedy_nearest | 1480.7 | 434.7 | 86.7% | 64.2 | 0.8 | 23.52 |
-| calm | B2_static_risk | 1476.3 | 446.0 | 90.0% | 65.7 | 0.7 | 24.54 |
-| calm | optimised_rh | 109.0 | 153.3 | 0.0% | 17.7 | 1.0 | 15.53 |
-| wind_shift | B1_greedy_nearest | 1760.3 | 469.0 | 96.7% | 69.7 | 0.7 | 23.86 |
-| wind_shift | B2_static_risk | 1772.3 | 480.0 | 100.0% | 70.7 | 0.7 | 26.40 |
-| wind_shift | optimised_rh | 734.7 | 235.7 | 13.3% | 29.6 | 1.5 | 21.88 |
-| heatwave_low_humidity | B1_greedy_nearest | 1925.7 | 480.0 | 100.0% | 71.1 | 0.4 | 26.13 |
-| heatwave_low_humidity | B2_static_risk | 1929.7 | 480.0 | 100.0% | 70.3 | 0.6 | 27.74 |
-| heatwave_low_humidity | optimised_rh | 1537.7 | 365.0 | 50.0% | 45.4 | 3.7 | 31.35 |
-| second_spot_fire | B1_greedy_nearest | 1840.7 | 480.0 | 100.0% | 70.1 | 0.7 | 27.63 |
-| second_spot_fire | B2_static_risk | 1829.0 | 480.0 | 100.0% | 70.9 | 1.0 | 27.19 |
-| second_spot_fire | optimised_rh | 1537.7 | 477.7 | 96.7% | 54.6 | 2.5 | 41.72 |
+| Scenario | Dispatch | Mean ha | Worst decile ha | Mean min | Censored | Water | Break cells | Resource index | Travel km | Assets saved | Decision ms mean / p95 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| calm | B0_no_intervention | 1486.3 | 1646.3 | 480.0 | 100.0% | 0.0 | 0.0 | 0.0 | 0.00 | 19.0% | 0.02 / 0.03 |
+| calm | B1_greedy_nearest | 986.5 | 1405.7 | 448.3 | 90.0% | 66.4 | 11.7 | 78.1 | 24.42 | 39.0% | 0.36 / 0.71 |
+| calm | B2_static_risk | 1212.2 | 1451.0 | 480.0 | 100.0% | 71.3 | 11.6 | 82.9 | 26.34 | 30.8% | 0.57 / 0.99 |
+| calm | optimised_rh | 47.8 | 87.7 | 156.0 | 0.0% | 19.0 | 0.9 | 20.0 | 15.55 | 96.7% | 43.64 / 60.20 |
+| wind_shift | B0_no_intervention | 1797.0 | 1835.0 | 480.0 | 100.0% | 0.0 | 0.0 | 0.0 | 0.00 | 16.4% | 0.02 / 0.04 |
+| wind_shift | B1_greedy_nearest | 1568.9 | 1737.7 | 480.0 | 100.0% | 71.2 | 9.0 | 80.2 | 26.23 | 22.2% | 0.39 / 0.71 |
+| wind_shift | B2_static_risk | 1546.0 | 1734.7 | 480.0 | 100.0% | 71.3 | 7.9 | 79.2 | 27.68 | 25.8% | 0.58 / 0.99 |
+| wind_shift | optimised_rh | 151.8 | 662.3 | 239.0 | 10.0% | 30.2 | 2.0 | 32.3 | 21.84 | 93.2% | 47.89 / 66.80 |
+| heatwave_low_humidity | B0_no_intervention | 1919.5 | 1940.3 | 480.0 | 100.0% | 0.0 | 0.0 | 0.0 | 0.00 | 15.3% | 0.02 / 0.03 |
+| heatwave_low_humidity | B1_greedy_nearest | 1786.9 | 1918.3 | 480.0 | 100.0% | 71.1 | 8.2 | 79.3 | 26.69 | 22.4% | 0.38 / 0.70 |
+| heatwave_low_humidity | B2_static_risk | 1750.0 | 1861.3 | 480.0 | 100.0% | 70.2 | 6.7 | 76.9 | 28.83 | 25.8% | 0.60 / 0.96 |
+| heatwave_low_humidity | optimised_rh | 835.5 | 1616.7 | 406.7 | 63.3% | 50.3 | 5.1 | 55.4 | 34.32 | 71.5% | 49.36 / 60.21 |
+| second_spot_fire | B0_no_intervention | 1851.2 | 1877.7 | 480.0 | 100.0% | 0.0 | 0.0 | 0.0 | 0.00 | 16.1% | 0.02 / 0.04 |
+| second_spot_fire | B1_greedy_nearest | 1610.6 | 1846.7 | 480.0 | 100.0% | 70.6 | 9.1 | 79.7 | 27.49 | 26.4% | 0.38 / 0.71 |
+| second_spot_fire | B2_static_risk | 1594.8 | 1817.0 | 480.0 | 100.0% | 70.0 | 7.7 | 77.7 | 28.65 | 30.9% | 0.68 / 1.23 |
+| second_spot_fire | optimised_rh | 1111.1 | 1618.7 | 476.0 | 93.3% | 52.9 | 2.5 | 55.4 | 42.37 | 51.2% | 49.28 / 56.22 |
 
 ### Planner Ablations (`data_provenance: "dev"`, `n=20` paired seeds, burned area ha)
 
-| Scenario | `full` | `no_delay_discount` | `no_ensemble` | `no_wind_forecast` | `greedy_assignment` | `direct_attack_only` |
+| Scenario | `full` | `no_delay_discount` | `no_ensemble` | `no_wind_uncertainty` | `greedy_assignment` | `direct_attack_only` |
 |---|---:|---:|---:|---:|---:|---:|
-| `wind_shift` | 158.9 | 1096.8 | 238.8 | 162.7 | 134.7 | 156.0 |
-| `second_spot_fire` | 1151.6 | 1684.4 | 1141.3 | 1161.4 | 1205.3 | 1034.2 |
+| `wind_shift` | 124.3 | 983.2 | 149.9 | 111.7 | 174.3 | 91.8 |
+| `second_spot_fire` | 1029.2 | 1683.1 | 1101.5 | 1075.8 | 1071.1 | 1147.5 |
 
-### Resource Sensitivity (`wind_shift`, `n=12`, runtime `98.52s`)
+### Resource Sensitivity (`wind_shift`, `n=12`, runtime `256.22s`)
 
-| Unit Count | B1 Burned (ha) | RH Burned (ha) | B1 Assets Prot. | RH Assets Prot. |
-|---:|---:|---:|---:|---:|
-| 0 | 1790.4 | 1790.4 | 0.165 | 0.165 |
-| 1 | 1786.5 | 1735.5 | 0.166 | 0.188 |
-| 2 | 1748.0 | 1350.2 | 0.171 | 0.407 |
-| 3 | 1666.0 | 664.6 | 0.199 | 0.760 |
-| 5 | 1588.1 | 200.1 | 0.205 | 0.899 |
-| 7 | 1095.0 | 58.3 | 0.411 | 0.956 |
+Each value changes one factor. Negative differences favor forecast dispatch. Crossings are limited to sampled values.
+
+| Factor | Value | B1 ha | B2 ha | Planner ha | Difference vs best ha |
+|---|---:|---:|---:|---:|---:|
+| unit_count | 0 | 1787.5 | 1787.5 | 1787.5 | +0.0 |
+| unit_count | 1 | 1780.3 | 1780.2 | 1728.8 | -51.3 |
+| unit_count | 2 | 1732.3 | 1737.9 | 1458.9 | -273.4 |
+| unit_count | 3 | 1693.3 | 1678.8 | 659.2 | -1019.6 |
+| unit_count | 5 | 1511.1 | 1546.2 | 87.6 | -1423.5 |
+| unit_count | 7 | 1063.3 | 1083.4 | 52.5 | -1010.8 |
+| speed_multiplier | 0.5 | 1693.4 | 1682.9 | 1522.2 | -160.8 |
+| speed_multiplier | 0.75 | 1640.9 | 1651.0 | 1006.4 | -634.5 |
+| speed_multiplier | 1.0 | 1511.1 | 1546.2 | 87.6 | -1423.5 |
+| speed_multiplier | 1.5 | 948.7 | 1199.4 | 38.8 | -909.8 |
+| strength_multiplier | 0.0 | 1719.5 | 1709.5 | 580.8 | -1128.8 |
+| strength_multiplier | 0.25 | 1719.5 | 1714.3 | 563.6 | -1150.8 |
+| strength_multiplier | 0.5 | 1708.5 | 1686.2 | 293.1 | -1393.2 |
+| strength_multiplier | 0.75 | 1616.9 | 1657.8 | 93.8 | -1523.1 |
+| strength_multiplier | 1.0 | 1511.1 | 1546.2 | 87.6 | -1423.5 |
+| capacity_multiplier | 0.25 | 1597.3 | 1583.6 | 699.6 | -884.0 |
+| capacity_multiplier | 0.5 | 1521.8 | 1569.5 | 163.0 | -1358.8 |
+| capacity_multiplier | 1.0 | 1511.1 | 1546.2 | 87.6 | -1423.5 |
+| capacity_multiplier | 2.0 | 1512.2 | 1544.9 | 87.7 | -1424.5 |
+
+- unit_count ties or losses at 0
+- speed_multiplier ties or losses at no tested value
+- strength_multiplier ties or losses at no tested value
+- capacity_multiplier ties or losses at no tested value
+
+### Independent satellite transfer test
+
+On 64 Next Day Wildfire Spread test patches, 1,763 of 244,585 known, previously inactive pixels had next-day detections. Average precision was 0.0574 versus 0.0367 for a neighborhood rule. Brier was 0.0072294 versus 0.0072081 for persistence. Ranking improved but probability error worsened.
+
+This coarse terrain-only experiment uses assumed weather and fuels. Cumulative ignition and daily satellite detections differ.
 
 ### Ignition Risk Model (`data_provenance: "dev"`, frozen region-month val `n=61`)
 
@@ -146,11 +176,13 @@ Times include the horizon for censored episodes. Tail area averages the worst ce
 | Use Case | Status | ID / Artifact | Measured Result |
 |---|---|---|---|
 | Smoke test (B-1) | `succeeded` | `7d60d803-e6b5-4b18-931b-8a5617e91551` | score 7.0 -> 8.4 (+20.0%, grade B->B) |
-| Use A: Ignition (B-4) | `running` | `a39c8d75-5914-4deb-a669-685e1a768246` | est. 2.0 credits; raw vs adapted results in ignition JSON when available |
+| Use A: Ignition (B-4) | `succeeded` | `a39c8d75-5914-4deb-a669-685e1a768246` | est. 2.0 credits. Text quality 6.0 to 8.6 |
 | Use B: Copilot (B-6) | `offline ready / live not_launched` | `results/adaption_copilot.json` | template consistency only, agreement 1.00, validity 1.00, grounding 1.00 |
 
 Offline simulation topic retrieval on 15 author-written queries scored 93.3% with original prompts and 86.7% after adding Adaption rewrites. Synthetic invent job status is `running`.
 
+- logistic_regression adapted minus raw on frozen validation = `{'roc_auc': 0.0, 'pr_auc': 0.0, 'brier': 0.0001}`. Paired 95% intervals = `{'roc_auc': [0.0, 0.0], 'pr_auc': [0.0, 0.0], 'brier': [5.468620326367496e-05, 0.00023780902099822197]}`. Maximum change vs serialization control = 0.
+- gradient_boosting adapted minus raw on frozen validation = `{'roc_auc': 0.0, 'pr_auc': 0.0, 'brier': 0.0}`. Paired 95% intervals = `{'roc_auc': [0.0, 0.0], 'pr_auc': [0.0, 0.0], 'brier': [0.0, 0.0]}`. Maximum change vs serialization control = 0.
 
 ### Data Quality & Chaos-Cleaning Report
 

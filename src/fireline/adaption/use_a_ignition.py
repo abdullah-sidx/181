@@ -159,12 +159,18 @@ def extract_features_from_adapted_jsonl(
         if len(ids) != 1 or not ids.issubset(raw_by_rowid):
             parse_stats["dropped_missing_label"] += 1
             continue
-        raw = raw_by_rowid[ids.pop()]
+        rid = ids.pop()
+        raw = raw_by_rowid[rid]
         if block_val and block_val != str(raw["block_id"]):
             raise ValueError("Source row and block disagree")
-        rows.append({**extracted, "label": int(raw["label"]), "block_id": str(raw["block_id"])})
+        rows.append({"row_id": rid, **extracted, "label": int(raw["label"]), "block_id": str(raw["block_id"])})
 
-    return pd.DataFrame(rows), parse_stats
+    parsed = pd.DataFrame(rows)
+    if len(parsed):
+        if parsed.row_id.duplicated().any():
+            raise ValueError("Repeated source identifier in adaptation")
+        parsed = parsed.sort_values("row_id").reset_index(drop=True)
+    return parsed, parse_stats
 
 
 def compare_raw_vs_adapted(
@@ -188,6 +194,13 @@ def compare_raw_vs_adapted(
     X_val = val_df[WEATHER_FEATURES].to_numpy(dtype=np.float64)
     y_val = val_df["label"].to_numpy(dtype=int)
 
+    # Text serialization rounds meteorological values. Isolate that effect.
+    serialized = raw_train[WEATHER_FEATURES].copy()
+    for col in WEATHER_FEATURES:
+        decimals = 2 if col == "wind_speed_ms" else 1
+        serialized[col] = serialized[col].map(lambda x: float(f"{x:.{decimals}f}"))
+    x_text = serialized.to_numpy(dtype=float)
+    same = np.array_equal(x_text, X_ad) and np.array_equal(y_raw, y_ad)
     comparison: dict[str, Any] = {}
     for model_name in ("logistic_regression", "gradient_boosting"):
         m_raw = make_models(seed=seed)[model_name]
@@ -200,7 +213,13 @@ def compare_raw_vs_adapted(
         p_ad = m_ad.predict_proba(X_val)[:, 1]
         met_ad = compute_binary_metrics(y_val, p_ad, seed=seed)
 
+        m_text = make_models(seed=seed)[model_name]
+        m_text.fit(x_text, y_raw)
+        p_text = m_text.predict_proba(X_val)[:, 1]
         comparison[model_name] = {
+            "serialized_control": compute_binary_metrics(y_val, p_text, seed=seed),
+            "paired_delta_ci95": paired_intervals(y_val, p_raw, p_ad, seed),
+            "max_abs_prediction_change_vs_serialized": float(np.max(np.abs(p_text - p_ad))),
             "raw_train": met_raw,
             "adapted_train": met_ad,
             "delta_adapted_minus_raw": {
@@ -210,9 +229,27 @@ def compare_raw_vs_adapted(
             },
         }
     return {
+        "identical_to_serialized_training": bool(same),
         "features": WEATHER_FEATURES,
         "raw_train_rows": int(len(raw_train)),
         "adapted_train_rows": int(len(adapted_train_df)),
         "val_rows": int(len(val_df)),
         "models": comparison,
     }
+
+
+def paired_intervals(y, before, after, seed, n=1000):
+    from sklearn.metrics import average_precision_score, roc_auc_score
+    rng = np.random.default_rng(seed)
+    values = []
+    for _ in range(n):
+        idx = rng.integers(0, len(y), len(y))
+        target = y[idx]
+        if target.min() == target.max():
+            continue
+        a, b = after[idx], before[idx]
+        values.append([roc_auc_score(target, a) - roc_auc_score(target, b),
+                       average_precision_score(target, a) - average_precision_score(target, b),
+                       np.mean((a - target)**2 - (b - target)**2)])
+    return dict(zip(("roc_auc", "pr_auc", "brier"),
+                    np.quantile(values, [.025, .975], axis=0).T.tolist()))

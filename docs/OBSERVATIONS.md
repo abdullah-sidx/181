@@ -1,0 +1,7 @@
+﻿# Independent observation subset
+
+Huot et al., [Next Day Wildfire Spread](https://www.kaggle.com/fantineh/next-day-wildfire-spread), via [TheRootOf3 Zarr conversion](https://huggingface.co/datasets/TheRootOf3/next-day-wildfire-spread), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Accessed 2026-12-20. The subset retains the first test patches in archive order and only elevation and adjacent-day masks. Repacked as NPZ, without changing the pixel values. No geolocation or dates are inferred from mirror indices.
+
+To rebuild the optional extraction, save [test.zarr.zip](https://huggingface.co/datasets/TheRootOf3/next-day-wildfire-spread/resolve/main/data/test.zarr.zip) under scratch, install numcodecs==0.15.1 in an isolated environment, and run python scripts/extract_ndws.py. The script checks the source hash. Normal offline evaluation uses the committed subset.
+
+Run python scripts/tasks.py observations. The simulator sees only prior detections and elevation. Unknown pixels on either date are excluded from scoring. Unknown prior cells receive no ignition but can transmit fire. A detection tomorrow may be an unrelated ignition. Cumulative modeled spread and daily active detections have different meanings. Weather and fuel assumptions in configs/transfer.yaml isolate the spatial spread law. No parameter fitting or model selection uses these patches. Do not infer independent incidents, localization accuracy or performance at competition resolution.
