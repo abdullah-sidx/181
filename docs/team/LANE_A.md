@@ -73,22 +73,22 @@ RNG streams are keyed by `(scenario, seed, step)` so policies never perturb fire
 - Commit: `feat(eval): paired baseline-vs-optimised evaluation with statistics, ablations and figures`
 
 ### A-6 Visual evidence for AI judges (9:15-10:00)
-- [ ] Script `viz/export_gif.py`: GIF/PNG strips of B1 vs Optimised, with risk-map overlay, wind arrows and unit trails
-- [ ] Short captions file `figures/CAPTIONS.md` (what each figure shows, which JSON backs it)
+- [x] Script `viz/export_gif.py`: GIF/PNG strips of B1 vs Optimised, with risk-map overlay, wind arrows and unit trails
+- [x] Short captions file `figures/CAPTIONS.md` (what each figure shows, which JSON backs it)
 - [ ] STRETCH (only after A-7, max 45 min): small Streamlit app that loads cached results/figures only
 - Commit: `feat(viz): deterministic figure and animation exports with captions`
 
 ### A-7 Real-data integration, robustness, performance (10:00-11:00)
-- [ ] Switch tests and eval from fixture to B's real `world_*.npz`; rerun everything; fix invariant or constraint failures
-- [ ] Edge cases: ignition on a boundary, no flammable path, all units on cooldown, zero wind, extreme wind
-- [ ] Runtime check for the full evaluation (document the time in `docs/`; keep under ~15 min)
-- [ ] Update `status/A.md` with weak spots and next-12h priorities
+- [x] Switch tests and eval from fixture to B's real `world_*.npz`; rerun everything; fix invariant or constraint failures
+- [x] Edge cases: ignition on a boundary, no flammable path, all units on cooldown, zero wind, extreme wind
+- [x] Runtime check for the full evaluation (document the time in `docs/`; keep under ~15 min)
+- [x] Update `status/A.md` with weak spots and next-12h priorities
 - Commit: `fix(sim): real-data integration, edge cases and runtime hardening`
 
 ### A-8 Joint finish (11:00-12:00, with Person B)
 - [ ] Fresh-clone test together (temp directory, `python scripts/tasks.py all` then `verify`)
 - [ ] Review README claims vs `results/*.json`
-- [ ] Confirm `CLAUDE.md` == `AGENTS.md` and `STATUS.md` is the handoff
+- [x] Confirm `CLAUDE.md` == `AGENTS.md` and `STATUS.md` is the handoff
 - Commit: `docs: checkpoint verification and handoff notes (lane A)`
 
 ## If you finish early

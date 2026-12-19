@@ -2,27 +2,34 @@
 
 **Branch:** `main` (work directly on `main`; pull --rebase before every push)
 **Owner:** Person A (Simulation, Agents, Planner, Evaluation, Visualization)
-**Last Updated:** 2026-12-19 (A-5 complete on local main)
+**Last Updated:** 2026-12-19 (A-0 through A-7 complete on `world_dev.npz`; A-8 partial pending Lane B & git push)
 
 ## Done
-- [x] **A-0** Joint scaffold (`pyproject.toml`, `requirements*.txt`, `Makefile`, `scripts/tasks.py`, `src/fireline/**/__init__.py`).
-- [x] **A-1** Frozen contracts (`src/fireline/contracts.py`) + synthetic 64x64 fixture world (`tests/fixtures/synthetic_world.py`).
-- [x] **A-2** Vectorised spread engine (`src/fireline/sim/*`), `configs/sim.yaml`, `tests/test_sim_invariants.py`, `figures/sim_smoke.png`.
-- [x] **A-3** Generic agents (`src/fireline/agents/*`), `configs/units.yaml` (3 generic dummy types flagged `assumption: true`), baselines B0/B1, `tests/test_agents.py`.
-- [x] **A-4** Receding-horizon planner (`src/fireline/planner/*`), `tests/test_planner.py`, S3 decision logs.
-- [x] **A-5** Paired evaluation harness (`configs/scenarios.yaml`, `src/fireline/evaluation/{stats,run_eval}.py`), 30 paired seeds x 4 scenarios + ablations + sensitivity study (unit count, speed, capacity), runtime 184.5s. Generated `results/{comparison,ablations,sensitivity}.json`, decision logs (`wind_shift_{0..2}.jsonl`, `second_spot_fire_{0..2}.jsonl`), and `figures/comparison_*.png`. All numbers `data_provenance: "dev"`.
-  - Burned area means (n=30 paired seeds): `calm` B0=959.7 / B1=120.9 / RH=19.0 ha (p=0.0012); `wind_shift` B0=1174.9 / B1=492.0 / RH=42.0 ha (p=0.0004); `heatwave_low_humidity` B0=1363.0 / B1=750.9 / RH=123.2 ha (p<0.0001); `second_spot_fire` B0=1999.1 / B1=999.8 / RH=440.9 ha (p<0.0001).
-  - Honest ablation note: on `second_spot_fire` (n=20), `no_ensemble` worsens to 846.9 ha (vs full 492.2 ha) and `direct_attack_only` worsens to 569.1 ha; `greedy_assignment` edges Hungarian slightly (466.8 vs 492.2 ha).
+- [x] **A-0** Joint scaffold (`pyproject.toml`, `requirements-a.txt`, `requirements-b.txt`, `requirements.txt`, `Makefile`, `scripts/tasks.py`, `src/fireline/**/__init__.py`, `tests/test_sim_scaffold.py`).
+- [x] **A-1** Frozen contracts (`src/fireline/contracts.py`) + synthetic 64x64 fixture world (`tests/fixtures/synthetic_world.py`) + `tests/test_sim_contracts.py`.
+- [x] **A-2** Vectorised Rothermel-inspired spread engine (`src/fireline/sim/{states,rothermel,weather,engine,smoke}.py`), `configs/sim.yaml` (all constants marked `calibrated_from: assumption`; includes `fuel_type: 4` for `world_dev`), `tests/test_sim_invariants.py` (incl. 100×32 < 5s benchmark), `figures/sim_smoke.png`.
+- [x] **A-3** Generic agents (`src/fireline/agents/{units,policies,runner}.py`), `configs/units.yaml` (3 generic placeholder types flagged `assumption: true`; zero hardcoded unit types), baselines `B0_no_intervention` and `B1_greedy_nearest`, `tests/test_agents.py`.
+- [x] **A-4** Receding-horizon planner (`src/fireline/planner/{threat,assign,policy,sweep}.py`), `tests/test_planner.py`, decision logs in `results/decision_logs/`.
+- [x] **A-5** Paired evaluation harness (`configs/scenarios.yaml`, `src/fireline/evaluation/{stats,run_eval}.py`), 30 paired CRN seeds × 4 scenarios + ablations + sensitivity study (unit count, speed, water capacity).
+- [x] **A-6** Side-by-side visual evidence (`src/fireline/viz/export_gif.py` -> `figures/b1_vs_optimised_strip.png`, `figures/b1_vs_optimised.gif`) and `figures/CAPTIONS.md`.
+- [x] **A-7** Integrated Lane B's `data/processed/world_dev.npz`: fixed `rel_humidity` percent→fraction normalization & nested `grid` metadata in `contracts.py`; added `fuel_type: 4` in `configs/sim.yaml`; logged cross-lane requests in `docs/team/REQUESTS.md`; added edge-case & `world_dev` integration tests (`tests/test_eval_edge_cases.py`, 37/37 Lane A + adaption tests passing). Full evaluation runtime on `world_dev.npz`: **393.8 s (~6.6 min)** (under 15 min budget).
+- [x] **A-8 (Lane A side)** Verified `CLAUDE.md == AGENTS.md` (SHA-256 match).
 
-## In Progress
-- **A-6** Visualization strips/GIF exports (`src/fireline/viz/export_gif.py`, `figures/CAPTIONS.md`).
+## Measured Results on `data/processed/world_dev.npz` (`data_provenance: "dev"`, `n=30` paired seeds)
+Exact values generated into `results/comparison.json`, `results/ablations.json`, `results/sensitivity.json`:
+- **`calm`:** burned B0=`1487.2`, B1=`967.3`, RH=`99.9` ha (`p=4.1e-6`); assets protected RH=`0.948` vs B1=`0.407` (`p=5.6e-9`); containment RH=`211.7` vs B1=`434.7` min.
+- **`wind_shift`:** burned B0=`1790.7`, B1=`1530.0`, RH=`1120.7` ha (`p=2.1e-4`); assets protected RH=`0.582` vs B1=`0.239` (`p=2.0e-7`).
+- **`heatwave_low_humidity`:** burned B0=`1920.8`, B1=`1812.8`, RH=`1667.1` ha (`p=7.7e-4`); assets protected RH=`0.427` vs B1=`0.214` (`p=9.3e-9`).
+- **`second_spot_fire`:** burned B0=`1849.7`, B1=`1561.2`, RH=`1685.8` ha (`p=0.5577`, mixed); assets protected RH=`0.325` vs B1=`0.273` (`p=0.0040`).
+- **Sensitivity (`wind_shift`, `n=12`):** RH widens its lead strongly over B1 as fleet size increases (7 units: ~70 ha vs ~1100 ha) and speed increases (1.5×: ~45 ha vs ~1170 ha), and remains strongly ahead across water capacities 0.5×–2.0×.
 
-## Next
-- **A-7** Edge-case hardening tests, runtime notes, real-data check (`world_dev.npz` if ready).
-- **A-8** Final checkpoint verification & handoff notes.
+## Weak Spots / Honest Limitations (Handoff to Claude Code, Hours 12–24)
+1. **All spread & unit parameters are placeholders (`assumption: true` / `calibrated_from: assumption`).** Must be recalibrated / replaced with organiser core specs during the Hour-12 swap (`docs/CORE_DATA_SWAP.md`).
+2. **Hungarian 1-to-1 matching vs greedy assignment:** On `world_dev.npz` `wind_shift` ablations (`n=20`), `greedy_assignment` (`824.4 ha`) beat `full` Hungarian (`1096.8 ha`) and `direct_attack_only` (`996.0 ha`) slightly outperformed `full`. When a large fast front overwhelms 5 units, forcing 1-to-1 assignment onto secondary/pre-emptive cells dilutes force concentration. Consider multi-unit clustering on the highest-threat corridor for Hours 12–24.
+3. **`second_spot_fire` burned area:** RH protected more assets (`0.325` vs `0.273`, `p=0.0040`) but had slightly higher total burned area (`1685.8` vs `1561.2` ha, `p=0.558`). Both fleets were saturated (censored at 480 min horizon).
+4. **Cross-lane integration:** `world_dev.npz` stores `rel_humidity` in percent `[0, 100]` (declared in `world_dev.meta.json`), converted explicitly in `contracts.py`. See `docs/team/REQUESTS.md`.
 
-## Known Issues / Blockers
-- **Git push check:** previously returned 403 (`remote: Permission to abdullah-sidx/181.git denied to mohammedayaad89-oss.`) and local `git config user.name` / `user.email` was unset (commits recorded with repo-local placeholder `FIRELINE Lane A <lane-a@fireline.local>` until user configures identity and confirms push access).
-- `docs/team/COORDINATION.md` section 3 is already updated to work directly on `main`.
-- `scripts/tasks.py` expects Lane B entrypoints: `fireline.data.pipeline` (`data`), `fireline.ml.train` (`train`), `fireline.data.audit` (`profile`), `scripts/verify_submission.py` (`verify`), `scripts/build_evidence.py` (optional at end of `all`).
-- Hours 0-12 run on development data (`data_provenance: "dev"`). Organiser core datasets arrive at Hour 12.
+## Blockers / Pending Actions
+- **Git push still blocked (403):** `remote: Permission to abdullah-sidx/181.git denied to mohammedayaad89-oss.` Local `git config user.name/email` unset (commits use repo-local placeholder `FIRELINE Lane A <lane-a@fireline.local>`).
+- **Waiting on Lane B for A-8 finish:** `scripts/build_evidence.py`, `scripts/verify_submission.py`, `README.md`, and joint fresh-clone test.
+- **Note:** `scripts/tasks.py test` runs `pytest` across all tests; `test_data_pipeline.py` and `test_chaos_cleaning.py` require Lane B's dependencies in `requirements-b.txt` (`pandas`, `pyarrow`, etc.).

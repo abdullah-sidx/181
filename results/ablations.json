@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-19T14:36:29.268628+00:00",
-  "git_commit": "b5c497c",
+  "generated_at": "2026-12-19T14:43:38.771184+00:00",
+  "git_commit": "3c62bc9",
   "seed_info": {
     "seed_start": 0,
     "n_seeds": 20,
@@ -28,205 +28,205 @@
       19
     ]
   },
-  "config_hash": "3d36ed19cfdd3c53",
+  "config_hash": "ef67abd01520f4c4",
   "data_provenance": "dev",
-  "world_source": "tests/fixtures/synthetic_world.py",
+  "world_source": "data/processed/world_dev.npz",
   "scenarios": {
     "wind_shift": {
       "variants": {
         "full": {
           "n_seeds": 20,
           "burned_area_ha": {
-            "mean": 39.95,
-            "ci_low": 35.6487,
-            "ci_high": 44.2512,
-            "std": 10.2725,
-            "median": 38.0
+            "mean": 1096.75,
+            "ci_low": 881.8925,
+            "ci_high": 1293.7562,
+            "std": 490.0942,
+            "median": 1182.0
           },
           "assets_protected_ratio": {
-            "mean": 0.9885,
-            "ci_low": 0.9854,
-            "ci_high": 0.9912,
-            "std": 0.0068,
-            "median": 0.99
+            "mean": 0.5821,
+            "ci_low": 0.4982,
+            "ci_high": 0.6714,
+            "std": 0.1999,
+            "median": 0.5284
           },
           "containment_time_min": {
-            "mean": 176.0,
-            "ci_low": 168.5,
-            "ci_high": 183.5,
-            "std": 18.1804,
-            "median": 170.0
+            "mean": 449.5,
+            "ci_low": 412.0,
+            "ci_high": 480.0,
+            "std": 75.7055,
+            "median": 480.0
           },
-          "censored_fraction": 0.0,
+          "censored_fraction": 0.85,
           "resource_use": {
-            "mean": 20.25,
-            "ci_low": 18.85,
-            "ci_high": 21.6,
-            "std": 3.3226,
-            "median": 20.5
+            "mean": 45.1,
+            "ci_low": 41.9,
+            "ci_high": 48.1512,
+            "std": 7.6907,
+            "median": 47.5
           },
           "travel_m": {
-            "mean": 18417.2026,
-            "ci_low": 17808.0783,
-            "ci_high": 19056.5792,
-            "std": 1493.1347,
-            "median": 18615.5043
+            "mean": 41954.2137,
+            "ci_low": 38634.6899,
+            "ci_high": 44416.5773,
+            "std": 6886.0485,
+            "median": 44739.5638
           }
         },
         "no_ensemble": {
           "n_seeds": 20,
           "burned_area_ha": {
-            "mean": 39.15,
-            "ci_low": 34.6,
-            "ci_high": 43.7,
-            "std": 10.7178,
-            "median": 39.5
+            "mean": 1207.45,
+            "ci_low": 1039.2887,
+            "ci_high": 1356.555,
+            "std": 364.0943,
+            "median": 1263.5
           },
           "assets_protected_ratio": {
-            "mean": 0.9876,
-            "ci_low": 0.9842,
-            "ci_high": 0.9909,
-            "std": 0.0076,
-            "median": 0.9905
+            "mean": 0.5813,
+            "ci_low": 0.5054,
+            "ci_high": 0.6573,
+            "std": 0.1732,
+            "median": 0.5947
           },
           "containment_time_min": {
-            "mean": 177.5,
-            "ci_low": 168.0,
-            "ci_high": 186.5,
-            "std": 21.4905,
-            "median": 180.0
+            "mean": 468.5,
+            "ci_low": 445.5,
+            "ci_high": 480.0,
+            "std": 51.4296,
+            "median": 480.0
           },
-          "censored_fraction": 0.0,
+          "censored_fraction": 0.95,
           "resource_use": {
-            "mean": 19.7,
-            "ci_low": 18.4,
-            "ci_high": 21.0,
-            "std": 2.9753,
-            "median": 20.0
+            "mean": 47.15,
+            "ci_low": 44.4488,
+            "ci_high": 49.65,
+            "std": 6.1153,
+            "median": 47.0
           },
           "travel_m": {
-            "mean": 18843.0208,
-            "ci_low": 17885.488,
-            "ci_high": 19853.5413,
-            "std": 2275.6757,
-            "median": 18790.6538
+            "mean": 43399.8896,
+            "ci_low": 40933.4338,
+            "ci_high": 45201.2071,
+            "std": 5118.0724,
+            "median": 44355.98
           }
         },
         "no_wind_forecast": {
           "n_seeds": 20,
           "burned_area_ha": {
-            "mean": 39.15,
-            "ci_low": 35.0487,
-            "ci_high": 43.35,
-            "std": 10.0957,
-            "median": 38.0
+            "mean": 1065.85,
+            "ci_low": 833.135,
+            "ci_high": 1269.7237,
+            "std": 495.797,
+            "median": 1226.5
           },
           "assets_protected_ratio": {
-            "mean": 0.9881,
-            "ci_low": 0.9852,
-            "ci_high": 0.9908,
-            "std": 0.0066,
-            "median": 0.9899
+            "mean": 0.627,
+            "ci_low": 0.5366,
+            "ci_high": 0.722,
+            "std": 0.214,
+            "median": 0.6366
           },
           "containment_time_min": {
-            "mean": 173.5,
-            "ci_low": 168.0,
-            "ci_high": 179.0,
-            "std": 12.6803,
-            "median": 170.0
+            "mean": 448.0,
+            "ci_low": 409.5,
+            "ci_high": 480.0,
+            "std": 79.2465,
+            "median": 480.0
           },
-          "censored_fraction": 0.0,
+          "censored_fraction": 0.85,
           "resource_use": {
-            "mean": 19.45,
-            "ci_low": 18.4,
-            "ci_high": 20.4,
-            "std": 2.3503,
-            "median": 19.5
+            "mean": 45.55,
+            "ci_low": 42.2987,
+            "ci_high": 48.3012,
+            "std": 7.416,
+            "median": 47.5
           },
           "travel_m": {
-            "mean": 18647.4396,
-            "ci_low": 17962.8891,
-            "ci_high": 19414.3441,
-            "std": 1714.3449,
-            "median": 18270.3219
+            "mean": 42228.8251,
+            "ci_low": 38658.9606,
+            "ci_high": 45152.4418,
+            "std": 7741.6721,
+            "median": 44629.7949
           }
         },
         "greedy_assignment": {
           "n_seeds": 20,
           "burned_area_ha": {
-            "mean": 34.9,
-            "ci_low": 31.3,
-            "ci_high": 38.95,
-            "std": 9.324,
-            "median": 34.5
+            "mean": 824.35,
+            "ci_low": 553.26,
+            "ci_high": 1106.2062,
+            "std": 681.48,
+            "median": 1190.0
           },
           "assets_protected_ratio": {
-            "mean": 0.9952,
-            "ci_low": 0.9933,
-            "ci_high": 0.9968,
-            "std": 0.0042,
-            "median": 0.9971
+            "mean": 0.7192,
+            "ci_low": 0.6185,
+            "ci_high": 0.816,
+            "std": 0.2334,
+            "median": 0.6826
           },
           "containment_time_min": {
-            "mean": 171.5,
-            "ci_low": 163.5,
-            "ci_high": 181.0,
-            "std": 20.59,
-            "median": 170.0
+            "mean": 363.0,
+            "ci_low": 303.9875,
+            "ci_high": 419.0,
+            "std": 137.7679,
+            "median": 480.0
           },
-          "censored_fraction": 0.0,
+          "censored_fraction": 0.55,
           "resource_use": {
-            "mean": 18.7,
-            "ci_low": 17.3,
-            "ci_high": 20.3,
-            "std": 3.4959,
-            "median": 18.0
+            "mean": 36.85,
+            "ci_low": 31.9488,
+            "ci_high": 41.55,
+            "std": 11.4995,
+            "median": 40.5
           },
           "travel_m": {
-            "mean": 18033.5436,
-            "ci_low": 17190.7367,
-            "ci_high": 19041.7409,
-            "std": 2074.082,
-            "median": 17655.8473
+            "mean": 34555.2017,
+            "ci_low": 29264.654,
+            "ci_high": 39564.1326,
+            "std": 12312.891,
+            "median": 43658.9567
           }
         },
         "direct_attack_only": {
           "n_seeds": 20,
           "burned_area_ha": {
-            "mean": 35.65,
-            "ci_low": 31.75,
-            "ci_high": 39.7,
-            "std": 9.3092,
-            "median": 36.0
+            "mean": 996.05,
+            "ci_low": 751.015,
+            "ci_high": 1217.13,
+            "std": 556.5299,
+            "median": 1173.5
           },
           "assets_protected_ratio": {
-            "mean": 0.9876,
-            "ci_low": 0.9838,
-            "ci_high": 0.991,
-            "std": 0.008,
-            "median": 0.9897
+            "mean": 0.6182,
+            "ci_low": 0.5267,
+            "ci_high": 0.7147,
+            "std": 0.2246,
+            "median": 0.5539
           },
           "containment_time_min": {
-            "mean": 159.0,
-            "ci_low": 153.0,
-            "ci_high": 165.0,
-            "std": 13.7267,
-            "median": 160.0
+            "mean": 440.5,
+            "ci_low": 397.4875,
+            "ci_high": 472.0,
+            "std": 91.1606,
+            "median": 480.0
           },
-          "censored_fraction": 0.0,
+          "censored_fraction": 0.8,
           "resource_use": {
-            "mean": 17.85,
-            "ci_low": 16.95,
-            "ci_high": 18.75,
-            "std": 2.1095,
-            "median": 18.0
+            "mean": 46.65,
+            "ci_low": 42.75,
+            "ci_high": 49.8,
+            "std": 8.2032,
+            "median": 49.5
           },
           "travel_m": {
-            "mean": 17044.4995,
-            "ci_low": 16476.8988,
-            "ci_high": 17741.0097,
-            "std": 1486.859,
-            "median": 16747.5436
+            "mean": 40245.0224,
+            "ci_low": 36506.1539,
+            "ci_high": 43080.5846,
+            "std": 7926.9058,
+            "median": 43133.0387
           }
         }
       },
@@ -234,129 +234,129 @@
         "no_ensemble": {
           "burned_area_ha": {
             "n_pairs": 20,
-            "n_nonzero": 19,
-            "mean_diff": -0.8,
-            "median_diff": -1.0,
+            "n_nonzero": 20,
+            "mean_diff": 110.7,
+            "median_diff": 38.5,
             "ci95_diff": [
-              -3.2,
-              1.4512
+              -78.6125,
+              324.67
             ],
-            "wilcoxon_stat": 84.0,
-            "p_value": 0.6572282357899708,
-            "cohens_dz": -0.1451,
-            "rank_biserial": -0.1053,
-            "cliffs_delta": -0.0325
+            "wilcoxon_stat": 86.5,
+            "p_value": 0.4897449389158053,
+            "cohens_dz": 0.2321,
+            "rank_biserial": 0.181,
+            "cliffs_delta": 0.085
           },
           "assets_protected_ratio": {
             "n_pairs": 20,
-            "n_nonzero": 18,
+            "n_nonzero": 20,
             "mean_diff": -0.0008,
-            "median_diff": -0.0002,
+            "median_diff": -0.0053,
             "ci95_diff": [
-              -0.0023,
-              0.0005
+              -0.0985,
+              0.0872
             ],
-            "wilcoxon_stat": 61.0,
-            "p_value": 0.30379486083984375,
-            "cohens_dz": -0.2623,
-            "rank_biserial": -0.2865,
-            "cliffs_delta": -0.03
+            "wilcoxon_stat": 97.0,
+            "p_value": 0.7841262817382812,
+            "cohens_dz": -0.0037,
+            "rank_biserial": 0.0762,
+            "cliffs_delta": 0.055
           }
         },
         "no_wind_forecast": {
           "burned_area_ha": {
             "n_pairs": 20,
-            "n_nonzero": 6,
-            "mean_diff": -0.8,
+            "n_nonzero": 14,
+            "mean_diff": -30.9,
             "median_diff": 0.0,
             "ci95_diff": [
-              -2.65,
-              0.5
+              -123.4525,
+              64.505
             ],
-            "wilcoxon_stat": 7.0,
-            "p_value": 0.53125,
-            "cohens_dz": -0.2058,
-            "rank_biserial": -0.3333,
-            "cliffs_delta": -0.07
+            "wilcoxon_stat": 46.0,
+            "p_value": 0.71484375,
+            "cohens_dz": -0.1376,
+            "rank_biserial": -0.1238,
+            "cliffs_delta": -0.005
           },
           "assets_protected_ratio": {
             "n_pairs": 20,
-            "n_nonzero": 5,
-            "mean_diff": -0.0004,
+            "n_nonzero": 14,
+            "mean_diff": 0.0449,
             "median_diff": 0.0,
             "ci95_diff": [
-              -0.0009,
-              0.0
+              -0.0136,
+              0.1056
             ],
-            "wilcoxon_stat": 3.0,
-            "p_value": 0.3125,
-            "cohens_dz": -0.3063,
-            "rank_biserial": -0.6,
-            "cliffs_delta": -0.0375
+            "wilcoxon_stat": 41.0,
+            "p_value": 0.5015869140625,
+            "cohens_dz": 0.3123,
+            "rank_biserial": 0.219,
+            "cliffs_delta": 0.135
           }
         },
         "greedy_assignment": {
           "burned_area_ha": {
             "n_pairs": 20,
             "n_nonzero": 20,
-            "mean_diff": -5.05,
-            "median_diff": -4.5,
+            "mean_diff": -272.4,
+            "median_diff": -62.0,
             "ci95_diff": [
-              -8.1013,
-              -2.0488
+              -540.0562,
+              -26.375
             ],
-            "wilcoxon_stat": 31.5,
-            "p_value": 0.0059955691658931725,
-            "cohens_dz": -0.7269,
-            "rank_biserial": -0.6952,
-            "cliffs_delta": -0.285
+            "wilcoxon_stat": 70.0,
+            "p_value": 0.20244979858398438,
+            "cohens_dz": -0.4446,
+            "rank_biserial": -0.3333,
+            "cliffs_delta": -0.1525
           },
           "assets_protected_ratio": {
             "n_pairs": 20,
             "n_nonzero": 20,
-            "mean_diff": 0.0068,
-            "median_diff": 0.0054,
+            "mean_diff": 0.1371,
+            "median_diff": 0.0519,
             "ci95_diff": [
-              0.0044,
-              0.0095
+              0.0311,
+              0.243
             ],
-            "wilcoxon_stat": 0.0,
-            "p_value": 1.9073486328125e-06,
-            "cohens_dz": 1.1786,
-            "rank_biserial": 1.0,
-            "cliffs_delta": 0.6875
+            "wilcoxon_stat": 43.0,
+            "p_value": 0.01923370361328125,
+            "cohens_dz": 0.5578,
+            "rank_biserial": 0.5905,
+            "cliffs_delta": 0.335
           }
         },
         "direct_attack_only": {
           "burned_area_ha": {
             "n_pairs": 20,
-            "n_nonzero": 18,
-            "mean_diff": -4.3,
-            "median_diff": -2.5,
+            "n_nonzero": 20,
+            "mean_diff": -100.7,
+            "median_diff": -41.5,
             "ci95_diff": [
-              -6.6513,
-              -2.2
+              -306.765,
+              104.2175
             ],
-            "wilcoxon_stat": 9.5,
-            "p_value": 0.0008872266492375949,
-            "cohens_dz": -0.7947,
-            "rank_biserial": -0.8947,
-            "cliffs_delta": -0.25
+            "wilcoxon_stat": 81.0,
+            "p_value": 0.38837623596191406,
+            "cohens_dz": -0.2049,
+            "rank_biserial": -0.2286,
+            "cliffs_delta": -0.06
           },
           "assets_protected_ratio": {
             "n_pairs": 20,
-            "n_nonzero": 16,
-            "mean_diff": -0.0009,
-            "median_diff": -0.0003,
+            "n_nonzero": 20,
+            "mean_diff": 0.0361,
+            "median_diff": 0.052,
             "ci95_diff": [
-              -0.0021,
-              0.0002
+              -0.0477,
+              0.1137
             ],
-            "wilcoxon_stat": 39.0,
-            "p_value": 0.1334700034193671,
-            "cohens_dz": -0.339,
-            "rank_biserial": -0.4265,
-            "cliffs_delta": -0.05
+            "wilcoxon_stat": 81.0,
+            "p_value": 0.38837623596191406,
+            "cohens_dz": 0.1935,
+            "rank_biserial": 0.2286,
+            "cliffs_delta": 0.075
           }
         }
       }
@@ -366,196 +366,196 @@
         "full": {
           "n_seeds": 20,
           "burned_area_ha": {
-            "mean": 492.25,
-            "ci_low": 265.5487,
-            "ci_high": 737.4688,
-            "std": 545.3727,
-            "median": 187.0
+            "mean": 1684.4,
+            "ci_low": 1654.9913,
+            "ci_high": 1712.55,
+            "std": 69.9567,
+            "median": 1682.0
           },
           "assets_protected_ratio": {
-            "mean": 0.777,
-            "ci_low": 0.6904,
-            "ci_high": 0.8592,
-            "std": 0.196,
-            "median": 0.8687
+            "mean": 0.3208,
+            "ci_low": 0.3018,
+            "ci_high": 0.343,
+            "std": 0.0485,
+            "median": 0.3121
           },
           "containment_time_min": {
-            "mean": 402.5,
-            "ci_low": 361.9875,
-            "ci_high": 444.5,
-            "std": 95.9098,
+            "mean": 480.0,
+            "ci_low": 480.0,
+            "ci_high": 480.0,
+            "std": 0.0,
             "median": 480.0
           },
-          "censored_fraction": 0.55,
+          "censored_fraction": 1.0,
           "resource_use": {
-            "mean": 34.75,
-            "ci_low": 31.2988,
-            "ci_high": 38.15,
-            "std": 8.1491,
-            "median": 35.5
+            "mean": 39.9,
+            "ci_low": 38.25,
+            "ci_high": 41.8,
+            "std": 4.0118,
+            "median": 39.0
           },
           "travel_m": {
-            "mean": 43472.6918,
-            "ci_low": 39296.4442,
-            "ci_high": 47840.8827,
-            "std": 9797.86,
-            "median": 48929.8803
+            "mean": 49995.5353,
+            "ci_low": 49203.9699,
+            "ci_high": 50788.8717,
+            "std": 1915.0379,
+            "median": 49912.6534
           }
         },
         "no_ensemble": {
           "n_seeds": 20,
           "burned_area_ha": {
-            "mean": 846.85,
-            "ci_low": 590.6437,
-            "ci_high": 1109.4588,
-            "std": 608.2539,
-            "median": 783.5
+            "mean": 1657.75,
+            "ci_low": 1628.7925,
+            "ci_high": 1686.8012,
+            "std": 68.102,
+            "median": 1669.0
           },
           "assets_protected_ratio": {
-            "mean": 0.6765,
-            "ci_low": 0.5872,
-            "ci_high": 0.7641,
-            "std": 0.2144,
-            "median": 0.6717
+            "mean": 0.3294,
+            "ci_low": 0.3035,
+            "ci_high": 0.3566,
+            "std": 0.0606,
+            "median": 0.3275
           },
           "containment_time_min": {
-            "mean": 443.5,
-            "ci_low": 412.0,
-            "ci_high": 470.5,
-            "std": 70.3581,
+            "mean": 480.0,
+            "ci_low": 480.0,
+            "ci_high": 480.0,
+            "std": 0.0,
             "median": 480.0
           },
-          "censored_fraction": 0.75,
+          "censored_fraction": 1.0,
           "resource_use": {
-            "mean": 35.9,
-            "ci_low": 32.6988,
-            "ci_high": 38.8,
-            "std": 6.9198,
-            "median": 36.5
+            "mean": 39.85,
+            "ci_low": 38.2987,
+            "ci_high": 41.35,
+            "std": 3.5876,
+            "median": 39.5
           },
           "travel_m": {
-            "mean": 48280.6032,
-            "ci_low": 45148.9211,
-            "ci_high": 51272.147,
-            "std": 7211.0397,
-            "median": 49686.1898
+            "mean": 50985.8599,
+            "ci_low": 49678.7652,
+            "ci_high": 52432.473,
+            "std": 3257.6344,
+            "median": 50361.8558
           }
         },
         "no_wind_forecast": {
           "n_seeds": 20,
           "burned_area_ha": {
-            "mean": 497.95,
-            "ci_low": 281.2225,
-            "ci_high": 742.085,
-            "std": 538.2728,
-            "median": 193.0
+            "mean": 1674.95,
+            "ci_low": 1644.9488,
+            "ci_high": 1701.2062,
+            "std": 66.2122,
+            "median": 1691.5
           },
           "assets_protected_ratio": {
-            "mean": 0.7722,
-            "ci_low": 0.6884,
-            "ci_high": 0.8542,
-            "std": 0.1964,
-            "median": 0.8412
+            "mean": 0.3209,
+            "ci_low": 0.307,
+            "ci_high": 0.3368,
+            "std": 0.034,
+            "median": 0.3151
           },
           "containment_time_min": {
-            "mean": 408.0,
-            "ci_low": 365.0,
-            "ci_high": 450.0125,
-            "std": 98.7607,
+            "mean": 480.0,
+            "ci_low": 480.0,
+            "ci_high": 480.0,
+            "std": 0.0,
             "median": 480.0
           },
-          "censored_fraction": 0.55,
+          "censored_fraction": 1.0,
           "resource_use": {
-            "mean": 35.45,
-            "ci_low": 31.2488,
-            "ci_high": 39.45,
-            "std": 9.6599,
-            "median": 36.0
+            "mean": 40.6,
+            "ci_low": 38.8488,
+            "ci_high": 42.45,
+            "std": 4.109,
+            "median": 42.0
           },
           "travel_m": {
-            "mean": 43350.2477,
-            "ci_low": 39350.4885,
-            "ci_high": 47453.5691,
-            "std": 9375.6748,
-            "median": 47617.8739
+            "mean": 50191.3237,
+            "ci_low": 49155.7787,
+            "ci_high": 51339.6828,
+            "std": 2624.4118,
+            "median": 49941.6058
           }
         },
         "greedy_assignment": {
           "n_seeds": 20,
           "burned_area_ha": {
-            "mean": 466.75,
-            "ci_low": 245.8425,
-            "ci_high": 720.3612,
-            "std": 553.3432,
-            "median": 130.5
+            "mean": 1646.8,
+            "ci_low": 1623.7987,
+            "ci_high": 1669.2,
+            "std": 53.3179,
+            "median": 1645.0
           },
           "assets_protected_ratio": {
-            "mean": 0.843,
-            "ci_low": 0.7627,
-            "ci_high": 0.9108,
-            "std": 0.176,
-            "median": 0.8986
+            "mean": 0.378,
+            "ci_low": 0.3563,
+            "ci_high": 0.4002,
+            "std": 0.05,
+            "median": 0.3855
           },
           "containment_time_min": {
-            "mean": 387.5,
-            "ci_low": 341.5,
-            "ci_high": 431.5,
-            "std": 107.8437,
-            "median": 465.0
+            "mean": 480.0,
+            "ci_low": 480.0,
+            "ci_high": 480.0,
+            "std": 0.0,
+            "median": 480.0
           },
-          "censored_fraction": 0.5,
+          "censored_fraction": 1.0,
           "resource_use": {
-            "mean": 31.6,
-            "ci_low": 27.9,
-            "ci_high": 35.1012,
-            "std": 8.8461,
-            "median": 35.0
+            "mean": 36.3,
+            "ci_low": 34.6,
+            "ci_high": 37.75,
+            "std": 3.785,
+            "median": 37.0
           },
           "travel_m": {
-            "mean": 42113.8434,
-            "ci_low": 37403.1997,
-            "ci_high": 46646.3002,
-            "std": 11107.4131,
-            "median": 46080.9995
+            "mean": 50654.6246,
+            "ci_low": 49698.305,
+            "ci_high": 51549.4174,
+            "std": 2232.9517,
+            "median": 50636.0417
           }
         },
         "direct_attack_only": {
           "n_seeds": 20,
           "burned_area_ha": {
-            "mean": 569.15,
-            "ci_low": 322.545,
-            "ci_high": 829.6475,
-            "std": 599.5851,
-            "median": 404.0
+            "mean": 1635.85,
+            "ci_low": 1594.1488,
+            "ci_high": 1674.405,
+            "std": 95.1632,
+            "median": 1659.0
           },
           "assets_protected_ratio": {
-            "mean": 0.7554,
-            "ci_low": 0.6654,
-            "ci_high": 0.8477,
-            "std": 0.2166,
-            "median": 0.8348
+            "mean": 0.3478,
+            "ci_low": 0.3153,
+            "ci_high": 0.3788,
+            "std": 0.0745,
+            "median": 0.3593
           },
           "containment_time_min": {
-            "mean": 398.0,
-            "ci_low": 354.0,
-            "ci_high": 441.0,
-            "std": 107.1939,
+            "mean": 480.0,
+            "ci_low": 480.0,
+            "ci_high": 480.0,
+            "std": 0.0,
             "median": 480.0
           },
-          "censored_fraction": 0.6,
+          "censored_fraction": 1.0,
           "resource_use": {
-            "mean": 37.05,
-            "ci_low": 32.7,
-            "ci_high": 41.1012,
-            "std": 10.1747,
-            "median": 40.5
+            "mean": 40.45,
+            "ci_low": 38.7,
+            "ci_high": 42.05,
+            "std": 3.7483,
+            "median": 41.0
           },
           "travel_m": {
-            "mean": 41351.9803,
-            "ci_low": 37269.1142,
-            "ci_high": 45493.4549,
-            "std": 10123.3629,
-            "median": 46622.6126
+            "mean": 50583.6731,
+            "ci_low": 49431.339,
+            "ci_high": 51943.1684,
+            "std": 2891.1704,
+            "median": 49923.4206
           }
         }
       },
@@ -564,128 +564,128 @@
           "burned_area_ha": {
             "n_pairs": 20,
             "n_nonzero": 20,
-            "mean_diff": 354.6,
-            "median_diff": 304.0,
+            "mean_diff": -26.65,
+            "median_diff": -25.0,
             "ci95_diff": [
-              109.1025,
-              595.97
+              -66.7025,
+              15.3012
             ],
-            "wilcoxon_stat": 39.0,
-            "p_value": 0.012079238891601562,
-            "cohens_dz": 0.6237,
-            "rank_biserial": 0.6286,
-            "cliffs_delta": 0.35
+            "wilcoxon_stat": 72.0,
+            "p_value": 0.2305126190185547,
+            "cohens_dz": -0.2865,
+            "rank_biserial": -0.3143,
+            "cliffs_delta": -0.2
           },
           "assets_protected_ratio": {
             "n_pairs": 20,
             "n_nonzero": 20,
-            "mean_diff": -0.1005,
-            "median_diff": -0.1251,
+            "mean_diff": 0.0086,
+            "median_diff": 0.0251,
             "ci95_diff": [
-              -0.2125,
-              0.0159
+              -0.0284,
+              0.043
             ],
-            "wilcoxon_stat": 61.0,
-            "p_value": 0.10539817810058594,
-            "cohens_dz": -0.3748,
-            "rank_biserial": -0.419,
-            "cliffs_delta": -0.29
+            "wilcoxon_stat": 88.0,
+            "p_value": 0.5458755493164062,
+            "cohens_dz": 0.1069,
+            "rank_biserial": 0.1619,
+            "cliffs_delta": 0.06
           }
         },
         "no_wind_forecast": {
           "burned_area_ha": {
             "n_pairs": 20,
-            "n_nonzero": 13,
-            "mean_diff": 5.7,
+            "n_nonzero": 12,
+            "mean_diff": -9.45,
             "median_diff": 0.0,
             "ci95_diff": [
-              -59.9087,
-              86.0025
+              -24.5525,
+              5.6012
             ],
-            "wilcoxon_stat": 43.0,
-            "p_value": 0.892578125,
-            "cohens_dz": 0.0337,
-            "rank_biserial": -0.0549,
-            "cliffs_delta": 0.0225
+            "wilcoxon_stat": 24.0,
+            "p_value": 0.26611328125,
+            "cohens_dz": -0.2725,
+            "rank_biserial": -0.3846,
+            "cliffs_delta": -0.05
           },
           "assets_protected_ratio": {
             "n_pairs": 20,
             "n_nonzero": 12,
-            "mean_diff": -0.0048,
+            "mean_diff": 0.0001,
             "median_diff": 0.0,
             "ci95_diff": [
-              -0.0277,
-              0.0226
+              -0.0126,
+              0.0116
             ],
-            "wilcoxon_stat": 32.0,
-            "p_value": 0.6220703125,
-            "cohens_dz": -0.0811,
-            "rank_biserial": -0.1795,
-            "cliffs_delta": -0.005
+            "wilcoxon_stat": 38.0,
+            "p_value": 0.9697265625,
+            "cohens_dz": 0.0031,
+            "rank_biserial": 0.0256,
+            "cliffs_delta": 0.04
           }
         },
         "greedy_assignment": {
           "burned_area_ha": {
             "n_pairs": 20,
-            "n_nonzero": 20,
-            "mean_diff": -25.5,
-            "median_diff": -3.0,
+            "n_nonzero": 19,
+            "mean_diff": -37.6,
+            "median_diff": -42.5,
             "ci95_diff": [
-              -232.3975,
-              180.3075
+              -72.9013,
+              -1.8963
             ],
-            "wilcoxon_stat": 102.0,
-            "p_value": 0.9108172488328524,
-            "cohens_dz": -0.0515,
-            "rank_biserial": -0.0286,
-            "cliffs_delta": -0.0725
+            "wilcoxon_stat": 50.0,
+            "p_value": 0.07283401489257812,
+            "cohens_dz": -0.4476,
+            "rank_biserial": -0.4737,
+            "cliffs_delta": -0.41
           },
           "assets_protected_ratio": {
             "n_pairs": 20,
             "n_nonzero": 20,
-            "mean_diff": 0.066,
-            "median_diff": 0.028,
+            "mean_diff": 0.0572,
+            "median_diff": 0.0659,
             "ci95_diff": [
-              -0.0298,
-              0.1568
+              0.0285,
+              0.0824
             ],
-            "wilcoxon_stat": 65.0,
-            "p_value": 0.14290618896484375,
-            "cohens_dz": 0.2921,
-            "rank_biserial": 0.381,
-            "cliffs_delta": 0.19
+            "wilcoxon_stat": 21.0,
+            "p_value": 0.000850677490234375,
+            "cohens_dz": 0.9124,
+            "rank_biserial": 0.8,
+            "cliffs_delta": 0.6
           }
         },
         "direct_attack_only": {
           "burned_area_ha": {
             "n_pairs": 20,
             "n_nonzero": 20,
-            "mean_diff": 76.9,
-            "median_diff": 27.0,
+            "mean_diff": -48.55,
+            "median_diff": -31.0,
             "ci95_diff": [
-              -103.0588,
-              256.6225
+              -96.3512,
+              -1.5963
             ],
-            "wilcoxon_stat": 71.0,
-            "p_value": 0.20429082561000145,
-            "cohens_dz": 0.1873,
-            "rank_biserial": 0.3238,
-            "cliffs_delta": 0.015
+            "wilcoxon_stat": 59.0,
+            "p_value": 0.085896541908208,
+            "cohens_dz": -0.44,
+            "rank_biserial": -0.4381,
+            "cliffs_delta": -0.2725
           },
           "assets_protected_ratio": {
             "n_pairs": 20,
             "n_nonzero": 20,
-            "mean_diff": -0.0216,
-            "median_diff": 0.0194,
+            "mean_diff": 0.027,
+            "median_diff": 0.0363,
             "ci95_diff": [
-              -0.093,
-              0.0472
+              -0.007,
+              0.0594
             ],
-            "wilcoxon_stat": 105.0,
-            "p_value": 1.0,
-            "cohens_dz": -0.1322,
-            "rank_biserial": 0.0,
-            "cliffs_delta": -0.04
+            "wilcoxon_stat": 67.0,
+            "p_value": 0.16495704650878906,
+            "cohens_dz": 0.3458,
+            "rank_biserial": 0.3619,
+            "cliffs_delta": 0.275
           }
         }
       }

@@ -33,7 +33,11 @@ fuel_base_ros_m_per_min:
   3:
     value: 2.0
     calibrated_from: assumption
-    note: "Timber / forest canopy litter (placeholder until core specs)."
+    note: "Timber / dry forest canopy litter (placeholder until core specs)."
+  4:
+    value: 1.4
+    calibrated_from: assumption
+    note: "Wet timber / damp forest floor (devworld category 4; placeholder until core specs)."
   default:
     value: 2.5
     calibrated_from: assumption

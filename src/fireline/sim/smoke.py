@@ -33,7 +33,11 @@ def _default_world_and_weather():
 def generate_smoke_figure(out_path: str | Path | None = None) -> Path:
     world, weather = _default_world_and_weather()
     h, w = world.shape
-    ignition = (h // 2, max(4, w // 4))
+    ignition = (h // 2, int(round(0.40 * (w - 1)))) if world.name == "dev" else (h // 2, max(4, w // 4))
+    if not bool(world.flammable[ignition]):
+        flam_rc = np.argwhere(world.flammable)
+        idx = int(np.argmin(np.hypot(flam_rc[:, 0] - ignition[0], flam_rc[:, 1] - ignition[1])))
+        ignition = (int(flam_rc[idx, 0]), int(flam_rc[idx, 1]))
     res = rollout(world, weather, [ignition], n_steps=48, seed_key="smoke_v1", ensemble_k=16)
     bp_maps = burn_probability_map(world, weather, [ignition], k=16, horizons_steps=(6, 18, 36), seed_key="smoke_bp")
 

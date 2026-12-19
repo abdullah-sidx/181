@@ -362,7 +362,24 @@ def load_world(npz_path: str | Path, meta_path: str | Path | None = None) -> tup
     if meta_file.exists():
         meta = json.loads(meta_file.read_text(encoding="utf-8"))
 
+    grid_meta = meta.get("grid", {}) if isinstance(meta.get("grid"), dict) else {}
+    units_meta = meta.get("units", {}) if isinstance(meta.get("units"), dict) else {}
+    extra_meta = dict(meta.get("extra", {}))
+    cell_size_m = float(meta.get("cell_size_m", grid_meta.get("cell_size_m", STANDARD_CELL_SIZE_M)))
+    step_min = float(meta.get("step_min", grid_meta.get("step_minutes", STANDARD_STEP_MIN)))
+
     with np.load(npz_file) as data:
+        # Normalise relative humidity ONLY when metadata explicitly declares percent [0, 100]
+        rh = np.asarray(data["rel_humidity"], dtype=np.float32)
+        rh_unit = str(units_meta.get("rel_humidity", "")).lower()
+        if "percent" in rh_unit or "100" in rh_unit:
+            rh = np.clip(rh / np.float32(100.0), 0.0, 1.0)
+            extra_meta["rel_humidity_converted_from"] = "percent [0, 100]"
+        elif np.any(rh > 1.0):
+            raise ValueError(
+                f"{npz_file}: rel_humidity has values > 1.0 and metadata does not declare percent [0, 100]"
+            )
+
         world = World(
             elevation=np.asarray(data["elevation"], dtype=np.float32),
             slope_rad=np.asarray(data["slope_rad"], dtype=np.float32),
@@ -374,18 +391,12 @@ def load_world(npz_path: str | Path, meta_path: str | Path | None = None) -> tup
             asset_value=np.asarray(data["asset_value"], dtype=np.float32),
             road_mask=np.asarray(data["road_mask"], dtype=bool) if "road_mask" in data else None,
             water_mask=np.asarray(data["water_mask"], dtype=bool) if "water_mask" in data else None,
-            cell_size_m=float(meta.get("cell_size_m", STANDARD_CELL_SIZE_M)),
-            step_min=float(meta.get("step_min", STANDARD_STEP_MIN)),
+            cell_size_m=cell_size_m,
+            step_min=step_min,
             name=str(meta.get("name", npz_file.stem.removeprefix("world_"))),
             data_provenance=str(meta.get("data_provenance", "dev")),
-            meta=dict(meta.get("extra", {})),
+            meta=extra_meta,
         )
-        # Normalise relative humidity gracefully if a raw meta file ever stored 0-100
-        rh = np.asarray(data["rel_humidity"], dtype=np.float32)
-        if np.any(rh > 1.0):
-            raise ValueError(
-                f"{npz_file}: rel_humidity has values > 1.0; contract requires fraction in [0, 1]"
-            )
         weather = WeatherSeries(
             wind_speed_ms=np.asarray(data["wind_speed_ms"], dtype=np.float32),
             wind_dir_deg=np.asarray(data["wind_dir_deg"], dtype=np.float32),
