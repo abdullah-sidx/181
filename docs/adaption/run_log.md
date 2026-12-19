@@ -37,3 +37,9 @@ Every Adaption API run (estimate, IDs, parameters, latency, credits, evaluation 
 - **datasets.invent estimate (100 rows):** `10.0` credits
 - **autoscientist models available:** `17` (preferred: `['google/gemma-3-4b-pt', 'Qwen/Qwen3.5-2B', 'Qwen/Qwen3.5-4B']`)
 - **fine_tune_status:** deferred to Person A's API key (COORDINATION.md §7) / Hours 12–24 post-core-swap.
+
+## 2026-12-19T18:33:33.701307+00:00 — Use B `fireline-use-b-copilot-rare-scenarios` (invent submitted live)
+- **dataset_id:** `ec823433-e35f-4dd0-bb5d-a6b96749a680`
+- **status:** `running`
+- **rows_requested:** `100`
+- **estimated_credits:** `10.0` (available before: `997.0`, remaining est.: `987.0`)

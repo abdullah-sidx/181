@@ -116,7 +116,7 @@ make verify
 |---|---|---|---|
 | Smoke test (B-1) | `succeeded` | `7d60d803-e6b5-4b18-931b-8a5617e91551` | score 7.0 -> 8.4 (+20.0%, grade B->B) |
 | Use A: Ignition (B-4) | `running` | `a39c8d75-5914-4deb-a669-685e1a768246` | est. 2.0 credits; awaiting poll on Person B key for raw-vs-adapted delta |
-| Use B: Copilot (B-6) | `offline ready / live pending_api_key` | `results/adaption_copilot.json` | fallback agreement 1.00, validity 1.00, grounding 1.00 |
+| Use B: Copilot (B-6) | `offline ready / live invent_submitted` | `results/adaption_copilot.json` | fallback agreement 1.00, validity 1.00, grounding 1.00 |
 
 ### Data Quality & Chaos-Cleaning Report
 

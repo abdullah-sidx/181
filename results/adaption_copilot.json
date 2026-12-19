@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-19T18:13:09.195186+00:00",
-  "git_commit": "9966df5",
+  "generated_at": "2026-12-19T18:32:57.890954+00:00",
+  "git_commit": "26f2b3b",
   "seed_info": {
     "split_rule": "val_seeds=[2]",
     "train_rows": 204,
@@ -90,82 +90,50 @@
     "note": "Template fallback deterministically formats planner outputs (1.0 agreement by construction); live fine-tuned LLM vs base-model benchmark requires ADAPTION_API_KEY."
   },
   "live_finetune": {
-    "status": "pending_api_key",
-    "dataset_id": null,
+    "status": "invent_submitted",
+    "dataset_id": "ec823433-e35f-4dd0-bb5d-a6b96749a680",
     "run_id": null,
-    "credits_used": null,
+    "credits_used": 10.0,
     "caveat": "No local .env / ADAPTION_API_KEY present in this environment. Live AutoScientist/invent run for Use B must be executed using Person A's key after setting ADAPTION_API_KEY in local .env."
   },
   "sample_briefings_path": "results/copilot_briefings.md",
-  "live_api_probe": {
-    "probe_timestamp": "2026-12-19T18:09:40.970128+00:00",
-    "rare_scenarios_invent": {
-      "status": "estimated_only",
-      "rows_requested": 100,
-      "estimated_credits": 10.0,
-      "estimate_response": {
-        "estimate": true,
-        "id": null,
-        "name": "fireline-use-b-copilot-rare-scenarios",
-        "training_type": "instruction_dataset",
-        "domains": [
-          "agriculture"
-        ],
-        "subdomains": [
-          "agriculture.forestry"
-        ],
-        "rows": 100,
-        "dataset_description": null,
-        "constraints": null,
-        "constraints_status": null,
-        "status": null,
-        "created_at": null,
-        "estimated_credits": 10.0,
-        "available_credits": 997.0
-      }
-    },
-    "autoscientist_probe": {
-      "status": "available_live",
-      "total_models_available": 17,
-      "preferred_models_available": [
-        {
-          "id": "google/gemma-3-4b-pt",
-          "size": "4B",
-          "methods": [
-            "sft"
-          ],
-          "training_types": [
-            "lora",
-            "full"
-          ]
-        },
-        {
-          "id": "Qwen/Qwen3.5-2B",
-          "size": "2B",
-          "methods": [
-            "sft",
-            "dpo"
-          ],
-          "training_types": [
-            "lora",
-            "full"
-          ]
-        },
-        {
-          "id": "Qwen/Qwen3.5-4B",
-          "size": "4B",
-          "methods": [
-            "sft",
-            "dpo"
-          ],
-          "training_types": [
-            "lora",
-            "full"
-          ]
-        }
+  "live_invent_run": {
+    "submitted_at": "2026-12-19T18:33:33.700308+00:00",
+    "dataset_id": "ec823433-e35f-4dd0-bb5d-a6b96749a680",
+    "status": "running",
+    "rows_requested": 100,
+    "estimated_credits": 10.0,
+    "available_credits_before": 997.0,
+    "response": {
+      "estimate": false,
+      "id": "ec823433-e35f-4dd0-bb5d-a6b96749a680",
+      "name": "fireline-use-b-copilot-rare-scenarios",
+      "training_type": "instruction_dataset",
+      "domains": [
+        "agriculture"
       ],
-      "fine_tune_status": "deferred_to_person_a_key_post_checkpoint",
-      "note": "Per COORDINATION.md \u00a77, Copilot fine-tune runs on Person A's API key (credit cap 1000) to preserve Person B's Use A budget."
+      "subdomains": [
+        "agriculture.forestry"
+      ],
+      "rows": 100,
+      "dataset_description": "Rare wildfire incident command scenarios for a firefighting decision-support copilot: sudden wind reversals, multi-front spot-fire surges, exhausted water capacity, all units on cooldown, and asset-corridor protection trade-offs. Each example gives structured situation facts and a concise, strictly grounded operational briefing with valid unit actions.",
+      "constraints": {
+        "language": "English",
+        "prompt": [
+          "Format: structured situation facts"
+        ],
+        "completion": [
+          "Format: operational briefing",
+          "Tone: concise",
+          "must be strictly grounded",
+          "must include valid unit actions"
+        ]
+      },
+      "constraints_status": "applied",
+      "status": "running",
+      "created_at": "2026-12-19 18:33:29.332000+00:00",
+      "estimated_credits": 10.0,
+      "available_credits": 997.0
     }
   }
 }
