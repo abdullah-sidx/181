@@ -90,7 +90,15 @@ def main() -> int:
         },
         "sample_briefings_path": "results/copilot_briefings.md",
     }
-    (RESULTS_DIR / "adaption_copilot.json").write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    out_json = RESULTS_DIR / "adaption_copilot.json"
+    if out_json.exists():
+        try:
+            prev = json.loads(out_json.read_text(encoding="utf-8"))
+            if "live_api_probe" in prev:
+                payload["live_api_probe"] = prev["live_api_probe"]
+        except Exception:
+            pass
+    out_json.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     print(f"[b6] converted {len(records)} records (train={len(train_sft)}, val={len(val_sft)})")
     print(f"[b6] offline benchmark: {bench['template_fallback']}")
     return 0
