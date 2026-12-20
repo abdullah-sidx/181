@@ -1,10 +1,18 @@
 ﻿# FIRELINE · Wildfire simulation and containment
 
-**HackHere · OOTY HACKS 2026** · Simulation research only. No operational use.
+**HackHere · OOTY HACKS 2026 · Mission 01**
 
-FIRELINE simulates fire growth on a 64 × 64 landscape with 100 m cells and ten-minute steps. It forecasts exposed cells from current conditions, then assigns limited units to suppression or firebreak targets. The planner discounts targets that crews cannot reach quickly. Historical fire-day classification is evaluated separately.
+Research simulation only. Do not use for real incident response.
 
-**Start here** — Open [the offline replay](figures/replay.html) locally. Switch dispatch and fleet size, then scrub through the second ignition. The risk overlay excludes future spot fires.
+FIRELINE forecasts where a fire may spread and assigns crews to suppress flames or build firebreaks. Every ten minutes it updates a 64 × 64 grid of 100 m cells using terrain, fuel, moisture and observed weather. The planner weighs exposure against travel time, water and cooldown constraints.
+
+**Try the incident replay** · Open [figures/replay.html](figures/replay.html) locally in a browser. Pick a fleet size, compare dispatch policies and scrub through the second ignition. The replay uses precomputed runs and works offline without Python.
+
+**Submission status** · The [organizer data folder](data/raw/core/) is empty. The results below use development scenarios. The [mock swap](docs/CORE_DATA_SWAP.md) tests ingestion only. The mandatory organizer comparison is outstanding.
+
+## Reproduce the results
+
+Use Python 3.11 in a fresh virtual environment. Setup downloads dependencies. The remaining commands run offline without an API key.
 
 ```sh
 python scripts/tasks.py setup
@@ -12,14 +20,20 @@ python scripts/tasks.py verify
 python scripts/tasks.py evaluate --quick
 ```
 
-The quick run leaves committed evidence untouched. Use `python scripts/tasks.py all` to rebuild offline after setup. The stricter `python scripts/tasks.py verify --final` rejects development-only comparisons.
+The quick run writes to `scratch/quick/` and leaves the published evidence untouched. Run `python scripts/tasks.py all` to rebuild the full experiment, then repeat `verify`. The stricter `python scripts/tasks.py verify --final` rejects development-only comparisons.
+
+**Adaption AI** · [Training-only rewrites](ADAPTION_INTEGRATION.md) improved the service’s text score. The ignition model gained no predictive signal over a formatting control. The Invent job failed. The [Copilot experiment](#held-out-copilot-diagnostic) reports local simulator augmentation separately. Only live service access requires the optional `live` package extra and credentials.
 
 [Evidence manifest](submission_manifest.json) · [Self-audit](docs/SELF_AUDIT.md) · [Methods and caveats](docs/RESULTS_AUDIT.md) · [Satellite source](docs/OBSERVATIONS.md) · [Adaption](ADAPTION_INTEGRATION.md) · [References](docs/REFERENCES.md)
 
-<!-- BEGIN:EVIDENCE -->
-**Development results only** · 30 paired seeds per scenario (2000–2029). Organizer inputs are missing. Fleet and spread parameters remain assumptions.
+## How much area did forecast dispatch save?
 
-| Scenario | Planner ha | Difference vs nearest ha [95% CI] | Difference vs static risk ha [95% CI] | Still burning at cutoff |
+<!-- BEGIN:EVIDENCE -->
+During the wind shift, forecast dispatch affected **136.7 ha** on average versus **1525.3 ha** for nearest-fire dispatch. With a second ignition, **100%** of planner runs were still burning at the cutoff.
+
+**Development comparison** · 30 paired seeds per scenario (2000–2029). Each policy faced the same starting conditions and spread draws. Fleet and spread parameters remain assumptions.
+
+| Scenario | Mean area (ha) | vs nearest (ha) [95% CI] | vs static risk (ha) [95% CI] | Planner still burning at cutoff |
 |---|---:|---:|---:|---:|
 | calm | 39.8 | -755.7 [-925.4, -572.8] | -980.0 [-1107.2, -829.7] | 0.0% |
 | wind_shift | 136.7 | -1388.6 [-1499.4, -1249.8] | -1431.4 [-1509.8, -1344.5] | 6.7% |
@@ -41,7 +55,7 @@ Negative area differences favor forecast dispatch. These are paired bootstrap in
 
 ### Operational tradeoffs
 
-Times include the horizon for censored episodes. Tail area averages the worst ceiling-decile of runs. Water is in simulated charges.
+Runs still burning at the cutoff contribute the full horizon to mean time. Tail area averages the largest 10% of affected areas, rounding the number of runs up. Water is measured in simulated charges.
 
 | Scenario | Dispatch | Mean ha | Worst decile ha | Mean min | Censored | Water | Break cells | Resource index | Travel km | Assets saved | Decision ms mean / p95 |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|

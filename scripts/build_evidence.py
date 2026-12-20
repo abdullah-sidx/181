@@ -55,11 +55,17 @@ def render_evidence_markdown() -> str:
         world_src = comp.get("world_source", "unknown")
         n_seeds = comp.get("seed_info", {}).get("n_seeds", "?")
         seed_list = comp["seed_info"]["seeds"]
+        shift = comp["scenarios"]["wind_shift"]["policies"]
+        spot = comp["scenarios"]["second_spot_fire"]["policies"]["optimised_rh"]
         lines.extend([
-            f"**Development results only** · {n_seeds} paired seeds per scenario ({seed_list[0]}–{seed_list[-1]}). "
-            "Organizer inputs are missing. Fleet and spread parameters remain assumptions.",
+            f"During the wind shift, forecast dispatch affected **{shift['optimised_rh']['burned_area_ha']['mean']:.1f} ha** "
+            f"on average versus **{shift['B1_greedy_nearest']['burned_area_ha']['mean']:.1f} ha** for nearest-fire dispatch. "
+            f"With a second ignition, **{spot['censored_fraction']:.0%}** of planner runs were still burning at the cutoff.",
             "",
-            "| Scenario | Planner ha | Difference vs nearest ha [95% CI] | Difference vs static risk ha [95% CI] | Still burning at cutoff |",
+            f"**Development comparison** · {n_seeds} paired seeds per scenario ({seed_list[0]}–{seed_list[-1]}). "
+            "Each policy faced the same starting conditions and spread draws. Fleet and spread parameters remain assumptions.",
+            "",
+            "| Scenario | Mean area (ha) | vs nearest (ha) [95% CI] | vs static risk (ha) [95% CI] | Planner still burning at cutoff |",
             "|---|---:|---:|---:|---:|",
         ])
         for sc, d in comp["scenarios"].items():
@@ -99,7 +105,7 @@ def render_evidence_markdown() -> str:
         lines += [
             "### Operational tradeoffs",
             "",
-            "Times include the horizon for censored episodes. Tail area averages the worst ceiling-decile of runs. Water is in simulated charges.",
+            "Runs still burning at the cutoff contribute the full horizon to mean time. Tail area averages the largest 10% of affected areas, rounding the number of runs up. Water is measured in simulated charges.",
             "",
             "| Scenario | Dispatch | Mean ha | Worst decile ha | Mean min | Censored | Water | Break cells | Resource index | Travel km | Assets saved | Decision ms mean / p95 |",
             "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",

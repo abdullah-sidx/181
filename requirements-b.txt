@@ -1,2 +1,5 @@
-# Lane B dependencies (Data, ML, Adaption AI, Evidence)
-# Person B appends packages here.
+# Offline preprocessing, Parquet storage and trained-model evaluation.
+pandas==2.2.2
+pyarrow==24.0.0
+scikit-learn==1.9.0
+joblib>=1.4.2
