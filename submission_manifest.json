@@ -65,7 +65,7 @@
       "scope": "Recompute local analysis from cached exports. Service grades and run state are historical."
     },
     {
-      "claim": "Template checks, imitation, topic retrieval and generation status",
+      "claim": "Template checks, imitation, matched simulator augmentation, topic retrieval and generation status",
       "evidence": "results/adaption_copilot.json",
       "command": "python scripts/tasks.py copilot",
       "scope": "Recompute local analysis from cached exports. Service grades and run state are historical."

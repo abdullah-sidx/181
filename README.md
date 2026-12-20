@@ -131,7 +131,7 @@ This coarse terrain-only experiment uses assumed weather and fuels. Cumulative i
 | Use A: Ignition (B-4) | `succeeded` | `a39c8d75-5914-4deb-a669-685e1a768246` | est. 2.0 credits. Text quality 6.0 to 8.6 |
 | Use B: Copilot (B-6) | `offline ready / fine-tuning not_launched` | `results/adaption_copilot.json` | template consistency only, agreement 1.00, validity 1.00, grounding 1.00 |
 
-Offline simulation topic retrieval on 15 author-written queries scored 93.3% with original prompts and 86.7% after adding Adaption rewrites. Synthetic invent job status is `running`.
+Offline simulation topic retrieval on 15 author-written queries scored 93.3% with original prompts and 86.7% after adding Adaption rewrites. Synthetic invent job status is `failed`.
 
 - logistic_regression adapted minus raw on frozen validation = `{'roc_auc': 0.0, 'pr_auc': 0.0, 'brier': 0.0001}`. Paired 95% intervals = `{'roc_auc': [0.0, 0.0], 'pr_auc': [0.0, 0.0], 'brier': [5.468620326367496e-05, 0.00023780902099822197]}`. Maximum change vs serialization control = 0.
 - gradient_boosting adapted minus raw on frozen validation = `{'roc_auc': 0.0, 'pr_auc': 0.0, 'brier': 0.0}`. Paired 95% intervals = `{'roc_auc': [0.0, 0.0], 'pr_auc': [0.0, 0.0], 'brier': [0.0, 0.0]}`. Maximum change vs serialization control = 0.
@@ -139,6 +139,16 @@ Offline simulation topic retrieval on 15 author-written queries scored 93.3% wit
 ### Held-out Copilot diagnostic
 
 An offline random forest learned action types from 325 wind-shift orders. On 720 second-ignition orders it achieved 90.4% accuracy versus 34.6% for always holding. Macro F1 was 0.592. Classes absent from training were ['move']. This diagnostic does not select coordinates, control dispatch or generate explanations. No LLM was fine-tuned.
+
+**Local augmentation experiment** · The Adaption Invent request failed. It supplied no training examples. The simulator produced separate wind-shift runs at normal and reduced capacity, matched by seed and decision count. All variants use the same unmodified secondary-ignition holdout. These are exploratory results.
+
+| Training set | Actions | Accuracy | Available-unit accuracy | Macro F1 | Unseen classes |
+|---|---:|---:|---:|---:|---|
+| Original | 325 | 90.4% | 85.4% | 0.5922 | move |
+| Extra ordinary runs | 955 | 86.1% | 78.8% | 0.5823 | move |
+| Extra runs at 25% capacity | 955 | 88.9% | 83.0% | 0.5915 | None |
+
+Reduced capacity broadened action coverage. Neither augmentation improved on the original accuracy.
 
 ### Wind-shape diagnostic
 

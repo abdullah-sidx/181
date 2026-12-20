@@ -52,3 +52,7 @@ Read-only get_status returned running for both existing jobs. Estimates are reco
 - **parse_stats:** `{"total_adapted_rows": 183, "parsed_from_enhanced_prompt": 183, "parsed_from_original_prompt": 0, "dropped_unparseable": 0, "dropped_missing_label": 0, "val_block_violations": 0}`
 - **raw_vs_adapted_deltas:** `{"logistic_regression": {"roc_auc": 0.0, "pr_auc": 0.0, "brier": 0.0001}, "gradient_boosting": {"roc_auc": 0.0, "pr_auc": 0.0, "brier": 0.0}}`
 Use A completion reported quality and status. Actual debit unavailable. The estimated amount is retained as an estimate. Synthetic generation remains pending.
+
+## 2026-12-20 · Invent terminal status
+
+The watcher recorded failure at 02:49 IST. A repeat read-only check at 07:23 IST confirmed an internal processing issue with no identified cause. The [cached status](invent_status.json) records no row count. The estimate at submission was 10 credits. Actual debit or refund is unknown. No retry, evaluation job or fine-tuning job was submitted overnight.

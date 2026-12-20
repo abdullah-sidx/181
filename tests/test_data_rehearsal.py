@@ -43,3 +43,14 @@ def test_copilot_holdout_is_a_different_incident():
     assert scenarios("val") == {"second_spot_fire"}
     with pytest.raises(ValueError):
         evaluate_imitation([{"scenario":"same"}], [{"scenario":"same"}])
+
+
+def test_extra_training_cannot_reuse_holdout_or_observed_seeds():
+    from fireline.adaption.imitation import compare_training_extra
+    train = [{"scenario": "wind_shift", "seed": 1}]
+    val = [{"scenario": "second_spot_fire", "seed": 2}]
+    with pytest.raises(ValueError, match="reused"):
+        compare_training_extra(train, val, {2: (train, val)})
+    wrong = [dict(val[0], seed=3)]
+    with pytest.raises(ValueError, match="training scenarios"):
+        compare_training_extra(train, val, {3: (wrong, wrong)})

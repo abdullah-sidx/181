@@ -10,4 +10,10 @@ The enhanced fields match the numerical serialization control. Higher text quali
 
 Run `python scripts/tasks.py copilot` to rebuild the wind-shift training set, the whole secondary-ignition holdout, a local random forest action-type diagnostic and offline template checks. The model does not choose targets or issue orders. The template echoes the planner. The live smoke rewrites feed a separate topic index. Run `python scripts/tasks.py topic "low water"`. Original versus augmented predictions are in [the Copilot report](results/adaption_copilot.json).
 
-Synthetic generation is a separate job. Run `python scripts/tasks.py watch` for a read-only check. It stages downloads under scratch/adaption. No synthetic example enters validation. AutoScientist model listing succeeded. The installed create method exposes no cost-estimate parameter. No credit ceiling was entered in the overnight brief and no training was launched. Actual charges require dashboard confirmation. See [sources](docs/REFERENCES.md).
+The [Invent status check](docs/adaption/invent_status.json) confirmed internal failure. No generated rows were available. Run `python scripts/tasks.py watch` for a read-only check. It stages any downloads under scratch/adaption. AutoScientist model listing succeeded. The installed create method exposes no cost-estimate parameter. No credit ceiling was entered in the overnight brief and no remote training was launched. Actual charges require dashboard confirmation. See [sources](docs/REFERENCES.md).
+
+## Local augmentation experiment
+
+The same Copilot command runs the simulator twice per extra training seed on the wind-shift incident. One run uses the original fleet. The other uses the smallest capacity multiplier from the sensitivity sweep. We keep the same number of initial decisions in each pair, stopping at the shorter episode. This controls sample count while excluding later decisions from longer episodes. The held-out logs stay unchanged. See [the comparison](README.md#held-out-copilot-diagnostic) and the seeds in [the report](results/adaption_copilot.json).
+
+The original evaluation revealed a missing action type before this follow-up was designed. Treat these results as exploratory. They measure imitation of simulated orders. The experiment uses no Invent output and offers no evidence of field effectiveness.

@@ -14,3 +14,8 @@
 - 02:38 · Started an independent local clone rebuild with the installed dependencies and no project key file.
 - 02:42 · Compared every cloned episode with the committed run. All physical outcomes matched. Added a published grass spread rate alongside the grid speed limit and removed local machine paths from the ignition report.
 - 02:44 · Reordered rows and injected false confidence intervals, tail area and censoring into a temporary result. Verification accepted reordering and rejected each altered statistic. Fixed a missing import path for standalone verification. Final mode correctly fails on development data.
+- 02:48 · Full clean-clone pipeline and verification passed on d6c1884. Main also passed after adding the evidence regression. Detected checkout-dependent config hashes.
+- 02:49 · The watcher recorded a terminal failure for Invent. No row count returned.
+- 07:23 · Resumed checks. Read-only service confirmation reported an internal processing issue with no specific cause. No retry or new charge authorized. Core folder empty.
+- 07:26 · Normalized text line endings when hashing configurations and cached JSONL. Kept byte-exact comparisons for binary inputs.
+- 07:30 · Moved development weather scheduling out of the test fixture after the Copilot script could not import it. Compared extra ordinary and low-capacity simulator labels from matched training runs. Reduced capacity covered the missing action class but both variants lost accuracy to the original. Kept the original classifier.

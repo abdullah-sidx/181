@@ -422,13 +422,16 @@ def get_git_commit() -> str:
 
 
 def compute_config_hash(*paths: str | Path) -> str:
-    """Compute a deterministic SHA-256 prefix over one or more config files."""
+    """Hash configuration and input files independently of Git text checkout style."""
     hasher = hashlib.sha256()
     for p in sorted(str(Path(x)) for x in paths):
         path = Path(p)
         hasher.update(path.name.encode("utf-8"))
         if path.exists():
-            hasher.update(path.read_bytes())
+            raw = path.read_bytes()
+            if path.suffix.lower() in {".yaml", ".yml", ".json", ".jsonl"}:
+                raw = raw.replace(b"\r\n", b"\n")
+            hasher.update(raw)
         else:
             hasher.update(b"<missing>")
     return hasher.hexdigest()[:16]

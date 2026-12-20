@@ -72,7 +72,7 @@ def build_scenario_inputs(
     n_steps: int,
 ) -> tuple[World, WeatherSeries, list[tuple[int, int]], dict[int, list[tuple[int, int]]]]:
     """Construct scenario-specific world copy (moisture offset), weather, and ignitions."""
-    from tests.fixtures.synthetic_world import make_weather_series
+    from fireline.evaluation.weather import make_weather_series
 
     moff = float(sc_cfg.get("moisture_offset", 0.0))
     sc_world = replace(

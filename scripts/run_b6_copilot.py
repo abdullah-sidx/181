@@ -17,7 +17,7 @@ from fireline.adaption.copilot import (
 
 )
 from fireline.adaption.fallback import generate_fallback_briefing
-from fireline.adaption.imitation import evaluate_imitation
+from fireline.adaption.imitation import evaluate_imitation, simulate_training_extra
 from fireline.adaption.topics import benchmark
 from fireline.contracts import build_results_metadata
 
@@ -45,7 +45,7 @@ def main() -> int:
     _write_jsonl(train_sft, OUT_ADAPTION_DIR / "use_b_copilot_train.jsonl")
     _write_jsonl(val_sft, OUT_ADAPTION_DIR / "use_b_copilot_val.jsonl")
 
-    rare_cases = build_rare_case_templates(records)
+    rare_cases = build_rare_case_templates(train_recs)
     bench = evaluate_fallback_on_holdout(val_recs)
 
     # Generate committed sample briefings from real held-out decision log records
@@ -70,11 +70,14 @@ def main() -> int:
         briefing_lines.append("")
 
 
+    extra = simulate_training_extra(train_recs, val_recs)
     payload = {
         **build_results_metadata(
             data_provenance="dev",
-            seed_info={"split_rule": "hold out entire second_spot_fire scenario", "train_rows": len(train_sft), "val_rows": len(val_sft)},
-            config_paths=[ROOT / "configs" / "adaption.yaml", ROOT / "configs" / "scenarios.yaml"],
+            seed_info={"split_rule": "hold out entire second_spot_fire scenario", "train_rows": len(train_sft),
+                       "val_rows": len(val_sft), "training_only_seeds": list(map(int, extra["paired_decisions"]))},
+            config_paths=[ROOT / "configs" / name for name in
+                          ("adaption.yaml", "scenarios.yaml", "sim.yaml", "units.yaml")],
         ),
         "input_logs_count": len(records),
         "train_jsonl": "docs/adaption/use_b_copilot_train.jsonl",
@@ -82,6 +85,7 @@ def main() -> int:
         "rare_case_events_detected": len(rare_cases),
         "rare_case_sample": rare_cases[:10],
         "local_action_classifier": evaluate_imitation(train_recs, val_recs),
+        "local_augmentation": extra,
         "template_sanity_check": bench,
         "topic_retrieval": benchmark(),
         "live_finetune": {
@@ -99,13 +103,18 @@ def main() -> int:
                 payload[key] = prev[key]
         if prev.get("live_finetune", {}).get("run_id"):
             payload["live_finetune"] = prev["live_finetune"]
+    status = json.loads((OUT_ADAPTION_DIR / "invent_status.json").read_text(encoding="utf8"))
+    job = payload["live_invent_run"]
+    if status["dataset_id"] != job["dataset_id"]:
+        raise ValueError("Cached Invent status belongs to another job")
+    job.update(status)
     manifest = {k: payload[k] for k in ("schema_version", "data_provenance", "seed_info", "generated_at", "git_commit", "config_hash")}
     (RESULTS_DIR / "copilot_briefings.md").write_text(
         "<!-- " + json.dumps(manifest) + " -->\n" + "\n".join(briefing_lines), encoding="utf-8"
     )
     out_json.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     print(f"[b6] converted {len(records)} records (train={len(train_sft)}, val={len(val_sft)})")
-    print(f"[b6] offline benchmark: {bench['template_fallback']}")
+    print(f"[b6] template sanity check: {bench['template_fallback']}")
     return 0
 
 

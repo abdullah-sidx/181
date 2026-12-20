@@ -262,6 +262,19 @@ def render_evidence_markdown() -> str:
               f"versus {clf['always_hold']['action_type_accuracy']:.1%} for always holding. "
               f"Macro F1 was {clf['forest']['macro_f1']:.3f}. Classes absent from training were {clf['unseen_classes']}. "
               "This diagnostic does not select coordinates, control dispatch or generate explanations. No LLM was fine-tuned.", ""]
+    extra = copilot["local_augmentation"]
+    lines += ["**Local augmentation experiment** · The Adaption Invent request failed. It supplied no training examples. "
+              "The simulator produced separate wind-shift runs at normal and reduced capacity, matched by seed and decision count. "
+              "All variants use the same unmodified secondary-ignition holdout. These are exploratory results.", "",
+              "| Training set | Actions | Accuracy | Available-unit accuracy | Macro F1 | Unseen classes |",
+              "|---|---:|---:|---:|---:|---|"]
+    for condition, group in [("Original", clf), ("Extra ordinary runs", extra["normal"]),
+                             (f"Extra runs at {extra['capacity_multiplier']:.0%} capacity", extra["limited"])]:
+        metrics = group["forest"]
+        lines.append(f"| {condition} | {group['training_actions']} | {metrics['action_type_accuracy']:.1%} | "
+                     f"{metrics['available_accuracy']:.1%} | {metrics['macro_f1']:.4f} | "
+                     f"{', '.join(group['unseen_classes']) or 'None'} |")
+    lines.extend(["", "Reduced capacity broadened action coverage. Neither augmentation improved on the original accuracy.", ""])
     physics = _load("physics.json")
     lines += ["### Wind-shape diagnostic", "",
               "The shape test uses a uniform fuel bed. Footprints are much rounder than the modified Anderson reference. "

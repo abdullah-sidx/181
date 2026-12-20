@@ -15,7 +15,7 @@ Subjective engineering estimates out of ten, comparing checkpoint-pre-overnight 
 | Adaptation to weather | 5 | 7 | [comparison.json](../results/comparison.json) | evaluate | Shift area 136.7 ha | Persistence misses sudden changes |
 | Functional implementation | 7 | 8 | [sensitivity.json](../results/sensitivity.json) | evaluate | 4 resource axes | Replay choices precomputed |
 | Adaption data optimization | 4 | 7 | [adaption_ignition.json](../results/adaption_ignition.json) | adapted | 183 rows parsed | No improvement over serialization |
-| Synthetic generation | 3 | 3 | [adaption_copilot.json](../results/adaption_copilot.json) | copilot | 100 requested, running | No verified training benefit |
+| Synthetic generation | 3 | 4 | [adaption_copilot.json](../results/adaption_copilot.json) | copilot | Invent failed, local trials added 630 actions per arm | No Invent output or gain over original accuracy |
 | Training and fine-tuning | 2 | 4 | [adaption_copilot.json](../results/adaption_copilot.json) | copilot | 325 local training actions | No authorized AutoScientist quote |
 | Model testing | 5 | 7 | [adaption_ignition.json](../results/adaption_ignition.json) | adapted | 61 real validation rows | Small correlated sample |
 | Custom model development | 6 | 7 | [adaption_copilot.json](../results/adaption_copilot.json) | copilot | Action macro F1 0.592 | Action type only, no target selection |
@@ -23,7 +23,7 @@ Subjective engineering estimates out of ten, comparing checkpoint-pre-overnight 
 ## Three weakest starting areas
 
 - Training gained an offline action classifier evaluated on a whole unseen scenario. It is a small diagnostic. No LLM was trained.
-- Synthetic generation gained bounded polling and a download validator. An unfinished service job earns no additional credit.
+- The service failed. Credit here reflects a separate local experiment that matched training examples by seed and length. Neither variant beat original accuracy.
 - Optimization gained label recovery, source-order alignment, a numeric serialization control and paired bootstrap intervals. The control explains the apparent change.
 
 See [fairness](FAIRNESS.md), [observation scope](OBSERVATIONS.md) and [human decisions](NEEDS_FROM_HUMAN.md).

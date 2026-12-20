@@ -239,6 +239,15 @@ def main(argv: list[str] | None = None) -> int:
     from review import registry, audit_text
     from build_evidence import render_evidence_markdown, BEGIN_MARKER, END_MARKER
     try:
+        service = json.loads((ROOT / "docs/adaption/invent_status.json").read_text(encoding="utf8"))
+        cp = json.loads((RESULTS / "adaption_copilot.json").read_text(encoding="utf8"))
+        if any(cp["live_invent_run"].get(k) != v for k, v in service.items()):
+            errors.append("Invent status differs from the cached service check")
+        extra = cp["local_augmentation"]
+        if (extra["normal"]["training_actions"] != extra["limited"]["training_actions"]
+                or any(extra[arm]["validation_actions"] != cp["local_action_classifier"]["validation_actions"]
+                       for arm in ("normal", "limited"))):
+            errors.append("Unmatched Copilot augmentation arms")
         manifest = json.loads((ROOT / "submission_manifest.json").read_text(encoding="utf8"))
         if manifest != registry():
             errors.append("Evidence registry drift. Regenerate evidence.")

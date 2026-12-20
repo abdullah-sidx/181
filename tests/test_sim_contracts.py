@@ -121,3 +121,16 @@ def test_unitspec_and_rollout_result_types() -> None:
         timeline_burning=np.zeros((2, 10), dtype=np.int32),
     )
     assert res.burn_prob.shape == (64, 64)
+
+
+def test_config_hash_is_portable_but_binary_inputs_are_exact(tmp_path):
+    from fireline.contracts import compute_config_hash
+
+    for suffix in ("yaml", "jsonl", "npz", "parquet"):
+        path = tmp_path / ("config." + suffix)
+        path.write_bytes(b"one\ntwo\n")
+        lf = compute_config_hash(path)
+        path.write_bytes(b"one\r\ntwo\r\n")
+        assert (lf == compute_config_hash(path)) == (suffix in ("yaml", "jsonl"))
+        path.write_bytes(b"one\nthree\n")
+        assert lf != compute_config_hash(path)

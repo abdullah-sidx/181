@@ -1,78 +1,86 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-19T21:02:41.275651+00:00",
-  "git_commit": "fc1a45a",
+  "generated_at": "2026-12-20T01:59:47.722827+00:00",
+  "git_commit": "184f208",
   "seed_info": {
     "split_rule": "hold out entire second_spot_fire scenario",
     "train_rows": 65,
-    "val_rows": 144
+    "val_rows": 144,
+    "training_only_seeds": [
+      3100,
+      3101,
+      3102,
+      3103,
+      3104,
+      3105
+    ]
   },
-  "config_hash": "37b5462f833a3917",
+  "config_hash": "2bd008f25c39d6e8",
   "data_provenance": "dev",
   "input_logs_count": 209,
   "train_jsonl": "docs/adaption/use_b_copilot_train.jsonl",
   "val_jsonl": "docs/adaption/use_b_copilot_val.jsonl",
-  "rare_case_events_detected": 89,
+  "rare_case_events_detected": 10,
   "rare_case_sample": [
     {
       "tag": "low_water",
-      "scenario": "second_spot_fire",
+      "scenario": "wind_shift",
+      "seed": 2000,
+      "step": 19
+    },
+    {
+      "tag": "low_water",
+      "scenario": "wind_shift",
+      "seed": 2000,
+      "step": 20
+    },
+    {
+      "tag": "low_water",
+      "scenario": "wind_shift",
+      "seed": 2000,
+      "step": 21
+    },
+    {
+      "tag": "low_water",
+      "scenario": "wind_shift",
       "seed": 2000,
       "step": 22
     },
     {
       "tag": "low_water",
-      "scenario": "second_spot_fire",
+      "scenario": "wind_shift",
       "seed": 2000,
       "step": 23
     },
     {
       "tag": "low_water",
-      "scenario": "second_spot_fire",
+      "scenario": "wind_shift",
       "seed": 2000,
       "step": 24
     },
     {
       "tag": "low_water",
-      "scenario": "second_spot_fire",
+      "scenario": "wind_shift",
       "seed": 2000,
       "step": 25
     },
     {
       "tag": "low_water",
-      "scenario": "second_spot_fire",
+      "scenario": "wind_shift",
       "seed": 2000,
       "step": 26
     },
     {
       "tag": "low_water",
-      "scenario": "second_spot_fire",
+      "scenario": "wind_shift",
       "seed": 2000,
       "step": 27
     },
     {
-      "tag": "all_cooldown",
-      "scenario": "second_spot_fire",
+      "tag": "low_water",
+      "scenario": "wind_shift",
       "seed": 2000,
       "step": 28
-    },
-    {
-      "tag": "low_water",
-      "scenario": "second_spot_fire",
-      "seed": 2000,
-      "step": 29
-    },
-    {
-      "tag": "low_water",
-      "scenario": "second_spot_fire",
-      "seed": 2000,
-      "step": 30
-    },
-    {
-      "tag": "low_water",
-      "scenario": "second_spot_fire",
-      "seed": 2000,
-      "step": 31
     }
   ],
   "local_action_classifier": {
@@ -94,6 +102,56 @@
       "available_accuracy": 0.8535031847133758,
       "orders_when_unavailable": 0
     }
+  },
+  "local_augmentation": {
+    "source": "local FIRELINE simulator",
+    "paired_decisions": {
+      "3100": 29,
+      "3101": 25,
+      "3102": 17,
+      "3103": 15,
+      "3104": 21,
+      "3105": 19
+    },
+    "normal": {
+      "training_actions": 955,
+      "validation_actions": 720,
+      "unseen_classes": [
+        "move"
+      ],
+      "available": 471,
+      "always_hold": {
+        "action_type_accuracy": 0.3458333333333333,
+        "macro_f1": 0.10278637770897833,
+        "available_accuracy": 0.0,
+        "orders_when_unavailable": 0
+      },
+      "forest": {
+        "action_type_accuracy": 0.8611111111111112,
+        "macro_f1": 0.5822851365015167,
+        "available_accuracy": 0.7876857749469215,
+        "orders_when_unavailable": 0
+      }
+    },
+    "limited": {
+      "training_actions": 955,
+      "validation_actions": 720,
+      "unseen_classes": [],
+      "available": 471,
+      "always_hold": {
+        "action_type_accuracy": 0.3458333333333333,
+        "macro_f1": 0.10278637770897833,
+        "available_accuracy": 0.0,
+        "orders_when_unavailable": 0
+      },
+      "forest": {
+        "action_type_accuracy": 0.8888888888888888,
+        "macro_f1": 0.5914538558786346,
+        "available_accuracy": 0.8301486199575372,
+        "orders_when_unavailable": 0
+      }
+    },
+    "capacity_multiplier": 0.25
   },
   "template_sanity_check": {
     "n_records": 144,
@@ -220,7 +278,7 @@
   "live_invent_run": {
     "submitted_at": "2026-12-19T18:33:33.700308+00:00",
     "dataset_id": "ec823433-e35f-4dd0-bb5d-a6b96749a680",
-    "status": "running",
+    "status": "failed",
     "rows_requested": 100,
     "estimated_credits": 10.0,
     "available_credits_before": 997.0,
@@ -254,6 +312,8 @@
       "created_at": "2026-12-19 18:33:29.332000+00:00",
       "estimated_credits": 10.0,
       "available_credits": 997.0
-    }
+    },
+    "row_count": null,
+    "checked_at": "2026-12-20T01:53:38.153433+00:00"
   }
 }
