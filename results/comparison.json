@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-19T21:00:15.745951+00:00",
-  "git_commit": "fc1a45a",
+  "generated_at": "2026-12-20T02:04:48.902837+00:00",
+  "git_commit": "d780124",
   "seed_info": {
     "seed_start": 2000,
     "n_seeds": 30,
@@ -38,7 +38,7 @@
       2029
     ]
   },
-  "config_hash": "c853684f0c6042ec",
+  "config_hash": "097bd369a596abe1",
   "data_provenance": "dev",
   "world_source": "data/processed/world_dev.npz",
   "n_steps": 48,
@@ -49,8 +49,8 @@
         "B0_no_intervention": {
           "decision_ms": {
             "n_calls": 1440,
-            "mean": 0.021475069444444442,
-            "p95": 0.034104999999999996
+            "mean": 0.014378472222222221,
+            "p95": 0.0242
           },
           "n_seeds": 30,
           "worst_decile_mean_ha": 1561.0,
@@ -108,8 +108,8 @@
         "B1_greedy_nearest": {
           "decision_ms": {
             "n_calls": 1179,
-            "mean": 0.3470078880407125,
-            "p95": 0.6950899999999997
+            "mean": 0.2387352841391009,
+            "p95": 0.6161299999999997
           },
           "n_seeds": 30,
           "worst_decile_mean_ha": 1361.0,
@@ -167,8 +167,8 @@
         "B2_static_risk": {
           "decision_ms": {
             "n_calls": 1336,
-            "mean": 0.5642800149700599,
-            "p95": 0.9763999999999999
+            "mean": 0.4117002245508982,
+            "p95": 0.916775
           },
           "n_seeds": 30,
           "worst_decile_mean_ha": 1382.0,
@@ -226,8 +226,8 @@
         "optimised_rh": {
           "decision_ms": {
             "n_calls": 435,
-            "mean": 46.02585701149426,
-            "p95": 67.24155
+            "mean": 24.023576781609197,
+            "p95": 40.006879999999995
           },
           "n_seeds": 30,
           "worst_decile_mean_ha": 62.333333333333336,
@@ -2522,8 +2522,8 @@
         "B0_no_intervention": {
           "decision_ms": {
             "n_calls": 1440,
-            "mean": 0.023125277777777776,
-            "p95": 0.0345
+            "mean": 0.01672013888888889,
+            "p95": 0.026
           },
           "n_seeds": 30,
           "worst_decile_mean_ha": 1827.6666666666667,
@@ -2581,8 +2581,8 @@
         "B1_greedy_nearest": {
           "decision_ms": {
             "n_calls": 1414,
-            "mean": 0.3695665487977369,
-            "p95": 0.707105
+            "mean": 0.26621973125884013,
+            "p95": 0.6067449999999998
           },
           "n_seeds": 30,
           "worst_decile_mean_ha": 1759.0,
@@ -2640,8 +2640,8 @@
         "B2_static_risk": {
           "decision_ms": {
             "n_calls": 1440,
-            "mean": 0.5997973611111111,
-            "p95": 1.024595
+            "mean": 0.34150118055555556,
+            "p95": 0.78135
           },
           "n_seeds": 30,
           "worst_decile_mean_ha": 1752.3333333333333,
@@ -2699,8 +2699,8 @@
         "optimised_rh": {
           "decision_ms": {
             "n_calls": 679,
-            "mean": 48.0793939617084,
-            "p95": 65.52767
+            "mean": 26.30596229749632,
+            "p95": 41.96453
           },
           "n_seeds": 30,
           "worst_decile_mean_ha": 594.3333333333334,
@@ -4995,8 +4995,8 @@
         "B0_no_intervention": {
           "decision_ms": {
             "n_calls": 1440,
-            "mean": 0.028749166666666662,
-            "p95": 0.045704999999999996
+            "mean": 0.013676180555555556,
+            "p95": 0.0211
           },
           "n_seeds": 30,
           "worst_decile_mean_ha": 1939.3333333333333,
@@ -5054,8 +5054,8 @@
         "B1_greedy_nearest": {
           "decision_ms": {
             "n_calls": 1440,
-            "mean": 0.4006770138888888,
-            "p95": 0.7219399999999999
+            "mean": 0.23139270833333336,
+            "p95": 0.5559549999999999
           },
           "n_seeds": 30,
           "worst_decile_mean_ha": 1915.0,
@@ -5113,8 +5113,8 @@
         "B2_static_risk": {
           "decision_ms": {
             "n_calls": 1440,
-            "mean": 0.6306855555555555,
-            "p95": 1.084805
+            "mean": 0.3635471527777777,
+            "p95": 0.838765
           },
           "n_seeds": 30,
           "worst_decile_mean_ha": 1895.0,
@@ -5172,8 +5172,8 @@
         "optimised_rh": {
           "decision_ms": {
             "n_calls": 1226,
-            "mean": 48.75869249592169,
-            "p95": 55.09255
+            "mean": 28.80807406199021,
+            "p95": 45.283025
           },
           "n_seeds": 30,
           "worst_decile_mean_ha": 1609.6666666666667,
@@ -7468,8 +7468,8 @@
         "B0_no_intervention": {
           "decision_ms": {
             "n_calls": 1440,
-            "mean": 0.02471006944444444,
-            "p95": 0.04021999999999998
+            "mean": 0.014190208333333334,
+            "p95": 0.021704999999999995
           },
           "n_seeds": 30,
           "worst_decile_mean_ha": 1873.6666666666667,
@@ -7527,8 +7527,8 @@
         "B1_greedy_nearest": {
           "decision_ms": {
             "n_calls": 1440,
-            "mean": 0.38553868055555557,
-            "p95": 0.7321999999999999
+            "mean": 0.22177243055555557,
+            "p95": 0.525115
           },
           "n_seeds": 30,
           "worst_decile_mean_ha": 1823.0,
@@ -7586,8 +7586,8 @@
         "B2_static_risk": {
           "decision_ms": {
             "n_calls": 1440,
-            "mean": 0.5771779166666667,
-            "p95": 0.94753
+            "mean": 0.3567488888888889,
+            "p95": 0.749035
           },
           "n_seeds": 30,
           "worst_decile_mean_ha": 1829.3333333333333,
@@ -7645,8 +7645,8 @@
         "optimised_rh": {
           "decision_ms": {
             "n_calls": 1440,
-            "mean": 51.04391333333333,
-            "p95": 60.489995
+            "mean": 29.906535902777776,
+            "p95": 45.611255
           },
           "n_seeds": 30,
           "worst_decile_mean_ha": 1625.3333333333333,

@@ -45,22 +45,22 @@ Times include the horizon for censored episodes. Tail area averages the worst ce
 
 | Scenario | Dispatch | Mean ha | Worst decile ha | Mean min | Censored | Water | Break cells | Resource index | Travel km | Assets saved | Decision ms mean / p95 |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| calm | B0_no_intervention | 1452.4 | 1561.0 | 480.0 | 100.0% | 0.0 | 0.0 | 0.0 | 0.00 | 19.1% | 0.02 / 0.03 |
-| calm | B1_greedy_nearest | 795.5 | 1361.0 | 393.0 | 73.3% | 58.2 | 8.9 | 67.1 | 22.58 | 49.9% | 0.35 / 0.70 |
-| calm | B2_static_risk | 1019.8 | 1382.0 | 445.3 | 90.0% | 65.4 | 10.0 | 75.3 | 25.42 | 38.7% | 0.56 / 0.98 |
-| calm | optimised_rh | 39.8 | 62.3 | 145.0 | 0.0% | 16.6 | 0.9 | 17.6 | 14.85 | 97.0% | 46.03 / 67.24 |
+| calm | B0_no_intervention | 1452.4 | 1561.0 | 480.0 | 100.0% | 0.0 | 0.0 | 0.0 | 0.00 | 19.1% | 0.01 / 0.02 |
+| calm | B1_greedy_nearest | 795.5 | 1361.0 | 393.0 | 73.3% | 58.2 | 8.9 | 67.1 | 22.58 | 49.9% | 0.24 / 0.62 |
+| calm | B2_static_risk | 1019.8 | 1382.0 | 445.3 | 90.0% | 65.4 | 10.0 | 75.3 | 25.42 | 38.7% | 0.41 / 0.92 |
+| calm | optimised_rh | 39.8 | 62.3 | 145.0 | 0.0% | 16.6 | 0.9 | 17.6 | 14.85 | 97.0% | 24.02 / 40.01 |
 | wind_shift | B0_no_intervention | 1791.6 | 1827.7 | 480.0 | 100.0% | 0.0 | 0.0 | 0.0 | 0.00 | 16.6% | 0.02 / 0.03 |
-| wind_shift | B1_greedy_nearest | 1525.3 | 1759.0 | 471.3 | 96.7% | 69.8 | 8.3 | 78.2 | 26.02 | 25.2% | 0.37 / 0.71 |
-| wind_shift | B2_static_risk | 1568.1 | 1752.3 | 480.0 | 100.0% | 71.1 | 8.7 | 79.8 | 27.45 | 24.6% | 0.60 / 1.02 |
-| wind_shift | optimised_rh | 136.7 | 594.3 | 226.3 | 6.7% | 29.2 | 1.8 | 31.0 | 21.12 | 92.8% | 48.08 / 65.53 |
-| heatwave_low_humidity | B0_no_intervention | 1919.5 | 1939.3 | 480.0 | 100.0% | 0.0 | 0.0 | 0.0 | 0.00 | 15.2% | 0.03 / 0.05 |
-| heatwave_low_humidity | B1_greedy_nearest | 1827.0 | 1915.0 | 480.0 | 100.0% | 71.0 | 8.4 | 79.4 | 26.29 | 20.0% | 0.40 / 0.72 |
-| heatwave_low_humidity | B2_static_risk | 1787.2 | 1895.0 | 480.0 | 100.0% | 70.8 | 7.7 | 78.5 | 27.76 | 24.4% | 0.63 / 1.08 |
-| heatwave_low_humidity | optimised_rh | 824.8 | 1609.7 | 408.7 | 66.7% | 51.6 | 6.0 | 57.6 | 33.57 | 72.2% | 48.76 / 55.09 |
-| second_spot_fire | B0_no_intervention | 1847.5 | 1873.7 | 480.0 | 100.0% | 0.0 | 0.0 | 0.0 | 0.00 | 16.2% | 0.02 / 0.04 |
-| second_spot_fire | B1_greedy_nearest | 1648.1 | 1823.0 | 480.0 | 100.0% | 71.1 | 9.3 | 80.4 | 26.62 | 27.1% | 0.39 / 0.73 |
-| second_spot_fire | B2_static_risk | 1683.1 | 1829.3 | 480.0 | 100.0% | 70.6 | 8.2 | 78.8 | 28.44 | 27.7% | 0.58 / 0.95 |
-| second_spot_fire | optimised_rh | 1238.8 | 1625.3 | 480.0 | 100.0% | 55.3 | 2.5 | 57.8 | 42.33 | 46.8% | 51.04 / 60.49 |
+| wind_shift | B1_greedy_nearest | 1525.3 | 1759.0 | 471.3 | 96.7% | 69.8 | 8.3 | 78.2 | 26.02 | 25.2% | 0.27 / 0.61 |
+| wind_shift | B2_static_risk | 1568.1 | 1752.3 | 480.0 | 100.0% | 71.1 | 8.7 | 79.8 | 27.45 | 24.6% | 0.34 / 0.78 |
+| wind_shift | optimised_rh | 136.7 | 594.3 | 226.3 | 6.7% | 29.2 | 1.8 | 31.0 | 21.12 | 92.8% | 26.31 / 41.96 |
+| heatwave_low_humidity | B0_no_intervention | 1919.5 | 1939.3 | 480.0 | 100.0% | 0.0 | 0.0 | 0.0 | 0.00 | 15.2% | 0.01 / 0.02 |
+| heatwave_low_humidity | B1_greedy_nearest | 1827.0 | 1915.0 | 480.0 | 100.0% | 71.0 | 8.4 | 79.4 | 26.29 | 20.0% | 0.23 / 0.56 |
+| heatwave_low_humidity | B2_static_risk | 1787.2 | 1895.0 | 480.0 | 100.0% | 70.8 | 7.7 | 78.5 | 27.76 | 24.4% | 0.36 / 0.84 |
+| heatwave_low_humidity | optimised_rh | 824.8 | 1609.7 | 408.7 | 66.7% | 51.6 | 6.0 | 57.6 | 33.57 | 72.2% | 28.81 / 45.28 |
+| second_spot_fire | B0_no_intervention | 1847.5 | 1873.7 | 480.0 | 100.0% | 0.0 | 0.0 | 0.0 | 0.00 | 16.2% | 0.01 / 0.02 |
+| second_spot_fire | B1_greedy_nearest | 1648.1 | 1823.0 | 480.0 | 100.0% | 71.1 | 9.3 | 80.4 | 26.62 | 27.1% | 0.22 / 0.53 |
+| second_spot_fire | B2_static_risk | 1683.1 | 1829.3 | 480.0 | 100.0% | 70.6 | 8.2 | 78.8 | 28.44 | 27.7% | 0.36 / 0.75 |
+| second_spot_fire | optimised_rh | 1238.8 | 1625.3 | 480.0 | 100.0% | 55.3 | 2.5 | 57.8 | 42.33 | 46.8% | 29.91 / 45.61 |
 
 ### Planner Ablations (`data_provenance: "dev"`, `n=20` paired seeds, burned area ha)
 
@@ -69,7 +69,7 @@ Times include the horizon for censored episodes. Tail area averages the worst ce
 | `wind_shift` | 135.2 | 1160.5 | 184.8 | 107.7 | 236.9 | 148.4 |
 | `second_spot_fire` | 1352.0 | 1667.5 | 1249.5 | 1326.2 | 1233.8 | 1252.2 |
 
-### Resource Sensitivity (`wind_shift`, `n=12`, runtime `268.3s`)
+### Resource Sensitivity (`wind_shift`, `n=12`, runtime `146.6s`)
 
 Each value changes one factor. Negative differences favor forecast dispatch. Crossings are limited to sampled values. The water-strength sweep includes wetting. Mechanical firebreaks remain available.
 

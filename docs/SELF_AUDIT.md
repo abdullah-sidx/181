@@ -9,7 +9,7 @@ Subjective engineering estimates out of ten, comparing checkpoint-pre-overnight 
 | Data integration | 6 | 7 | [swap_rehearsal.json](../results/swap_rehearsal.json) | rehearse | 72 weather steps | Organizer files missing |
 | Predictive validation | 5 | 7 | [observations.json](../results/observations.json) | observations | AP 0.0574, Brier 0.0072294 | Probability error exceeds persistence |
 | Simulation consistency | 6 | 6 | [physics.json](../results/physics.json) | physics | Axis ratio 0.96 vs 4.15 | Wind elongation too weak |
-| Multi-unit coordination | 6 | 8 | [comparison.json](../results/comparison.json) | evaluate | Shift decision p95 65.5 ms | No route network |
+| Multi-unit coordination | 6 | 8 | [comparison.json](../results/comparison.json) | evaluate | Shift decision p95 42.0 ms | No route network |
 | Burned area and containment | 6 | 6 | [comparison.json](../results/comparison.json) | evaluate | Spot 1238.8 ha, 100.0% censored | Failure to contain secondary starts |
 | Resources and travel | 6 | 7 | [comparison.json](../results/comparison.json) | evaluate | Spot travel 42.3 km | Longer trips under stress |
 | Adaptation to weather | 5 | 7 | [comparison.json](../results/comparison.json) | evaluate | Shift area 136.7 ha | Persistence misses sudden changes |

@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-19T21:00:14.295892+00:00",
-  "git_commit": "fc1a45a",
+  "generated_at": "2026-12-20T02:07:55.016145+00:00",
+  "git_commit": "d780124",
   "seed_info": {
     "seed": 22,
     "ensemble": 4
   },
-  "config_hash": "6b4a2c01415d1948",
+  "config_hash": "cf0bd55a6b797c8c",
   "data_provenance": "dev",
   "repairs": {
     "duplicates": 1,

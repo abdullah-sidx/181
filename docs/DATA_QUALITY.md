@@ -1,8 +1,8 @@
 # Data Quality Report (`docs/DATA_QUALITY.md`)
 
 - **Data provenance:** `dev`
-- **Generated at:** `2026-12-19T18:32:31.854393+00:00`
-- **Git commit:** `26f2b3b`
+- **Generated at:** `2026-12-20T02:04:08.579131+00:00`
+- **Git commit:** `d780124`
 - **Config hash:** `dae29136c89b`
 
 ## 1. Real Dev Tabular Source (UCI Algerian Forest Fires, CC BY 4.0)

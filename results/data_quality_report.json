@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "data_provenance": "dev",
-  "generated_at": "2026-12-19T18:32:31.854393+00:00",
-  "git_commit": "26f2b3b",
+  "generated_at": "2026-12-20T02:04:08.579131+00:00",
+  "git_commit": "d780124",
   "seed_info": {
     "devworld_seed": 20261219,
     "chaos_seed": 1337

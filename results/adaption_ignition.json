@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
   "data_provenance": "dev",
-  "generated_at": "2026-12-19T20:55:00.072636+00:00",
-  "git_commit": "c8d869c",
+  "generated_at": "2026-12-20T02:08:26.499443+00:00",
+  "git_commit": "d780124",
   "seed_info": {
     "seed": 42,
     "bootstrap": 1000
   },
-  "config_hash": "8ee5d12930d45f0f",
+  "config_hash": "8755040f9e79cdbf",
   "rendering_note": "Structured-text prompt/completion rendering (DECISIONS.md D-006): adapt() requires text column_mapping, not raw tabular CSV.",
   "dev_phase_credit_cap": 495.0,
   "export_info": {

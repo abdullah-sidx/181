@@ -19,3 +19,5 @@
 - 07:23 · Resumed checks. Read-only service confirmation reported an internal processing issue with no specific cause. No retry or new charge authorized. Core folder empty.
 - 07:26 · Normalized text line endings when hashing configurations and cached JSONL. Kept byte-exact comparisons for binary inputs.
 - 07:30 · Moved development weather scheduling out of the test fixture after the Copilot script could not import it. Compared extra ordinary and low-capacity simulator labels from matched training runs. Reduced capacity covered the missing action class but both variants lost accuracy to the original. Kept the original classifier.
+- 07:34 · Pushed d780124 and started a second independent local clone with no project key file.
+- 07:40 · Clean-clone all and verify passed. Scores and every paired episode reproduced. Timing varied as expected. Refreshed outputs from this build. Matched input hashes across checkouts and confirmed that editing a temporary transfer config invalidated only the satellite and shape reports. The final gate still requires organizer data.

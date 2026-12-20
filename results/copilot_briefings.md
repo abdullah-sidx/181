@@ -1,4 +1,4 @@
-<!-- {"schema_version": "1.0.0", "data_provenance": "dev", "seed_info": {"split_rule": "hold out entire second_spot_fire scenario", "train_rows": 65, "val_rows": 144, "training_only_seeds": [3100, 3101, 3102, 3103, 3104, 3105]}, "generated_at": "2026-12-20T01:59:47.722827+00:00", "git_commit": "184f208", "config_hash": "2bd008f25c39d6e8"} -->
+<!-- {"schema_version": "1.0.0", "data_provenance": "dev", "seed_info": {"split_rule": "hold out entire second_spot_fire scenario", "train_rows": 65, "val_rows": 144, "training_only_seeds": [3100, 3101, 3102, 3103, 3104, 3105]}, "generated_at": "2026-12-20T02:07:30.996739+00:00", "git_commit": "d780124", "config_hash": "2bd008f25c39d6e8"} -->
 # Incident Commander Copilot — Sample Offline Briefings
 
 > **Mode:** Deterministic template fallback (`src/fireline/adaption/fallback.py`). Provenance: `dev`. All facts are extracted verbatim from `results/decision_logs/*.jsonl`.

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-19T21:02:49.908583+00:00",
-  "git_commit": "fc1a45a",
+  "generated_at": "2026-12-20T02:06:18.394133+00:00",
+  "git_commit": "d780124",
   "seed_info": {
     "seed_start": 2000,
     "n_seeds": 20,
@@ -28,7 +28,7 @@
       2019
     ]
   },
-  "config_hash": "c853684f0c6042ec",
+  "config_hash": "097bd369a596abe1",
   "data_provenance": "dev",
   "world_source": "data/processed/world_dev.npz",
   "scenarios": {
@@ -37,8 +37,8 @@
         "full": {
           "decision_ms": {
             "n_calls": 456,
-            "mean": 45.75581140350877,
-            "p95": 51.67525
+            "mean": 27.013506798245615,
+            "p95": 43.020825
           },
           "n_seeds": 20,
           "worst_decile_mean_ha": 560.5,
@@ -96,8 +96,8 @@
         "no_delay_discount": {
           "decision_ms": {
             "n_calls": 880,
-            "mean": 48.735330909090905,
-            "p95": 53.910525
+            "mean": 28.810553522727275,
+            "p95": 44.505379999999995
           },
           "n_seeds": 20,
           "worst_decile_mean_ha": 1615.0,
@@ -155,8 +155,8 @@
         "no_ensemble": {
           "decision_ms": {
             "n_calls": 503,
-            "mean": 19.313221272365805,
-            "p95": 24.02374
+            "mean": 11.03629403578529,
+            "p95": 20.58404
           },
           "n_seeds": 20,
           "worst_decile_mean_ha": 929.0,
@@ -214,8 +214,8 @@
         "no_wind_uncertainty": {
           "decision_ms": {
             "n_calls": 445,
-            "mean": 45.47287685393259,
-            "p95": 54.68265999999999
+            "mean": 26.158837078651683,
+            "p95": 40.82937999999999
           },
           "n_seeds": 20,
           "worst_decile_mean_ha": 326.5,
@@ -273,8 +273,8 @@
         "greedy_assignment": {
           "decision_ms": {
             "n_calls": 548,
-            "mean": 45.450226459854015,
-            "p95": 54.38005
+            "mean": 25.800147262773724,
+            "p95": 41.998020000000004
           },
           "n_seeds": 20,
           "worst_decile_mean_ha": 1062.5,
@@ -332,8 +332,8 @@
         "direct_attack_only": {
           "decision_ms": {
             "n_calls": 475,
-            "mean": 44.66691157894737,
-            "p95": 52.25974
+            "mean": 24.94408736842105,
+            "p95": 40.28163
           },
           "n_seeds": 20,
           "worst_decile_mean_ha": 687.5,
@@ -557,8 +557,8 @@
         "full": {
           "decision_ms": {
             "n_calls": 960,
-            "mean": 51.956952083333334,
-            "p95": 66.57489999999999
+            "mean": 29.651483958333333,
+            "p95": 45.74147
           },
           "n_seeds": 20,
           "worst_decile_mean_ha": 1663.0,
@@ -616,8 +616,8 @@
         "no_delay_discount": {
           "decision_ms": {
             "n_calls": 960,
-            "mean": 52.99298239583333,
-            "p95": 69.57409999999994
+            "mean": 30.037527291666667,
+            "p95": 45.41563
           },
           "n_seeds": 20,
           "worst_decile_mean_ha": 1745.5,
@@ -675,8 +675,8 @@
         "no_ensemble": {
           "decision_ms": {
             "n_calls": 959,
-            "mean": 22.18617507820646,
-            "p95": 27.177399999999995
+            "mean": 14.402507820646507,
+            "p95": 24.128039999999995
           },
           "n_seeds": 20,
           "worst_decile_mean_ha": 1671.5,
@@ -734,8 +734,8 @@
         "no_wind_uncertainty": {
           "decision_ms": {
             "n_calls": 960,
-            "mean": 49.633147916666665,
-            "p95": 56.5052
+            "mean": 29.792026979166668,
+            "p95": 45.490725
           },
           "n_seeds": 20,
           "worst_decile_mean_ha": 1649.0,
@@ -793,8 +793,8 @@
         "greedy_assignment": {
           "decision_ms": {
             "n_calls": 956,
-            "mean": 53.236671966527204,
-            "p95": 66.7599
+            "mean": 29.81043389121339,
+            "p95": 46.1014
           },
           "n_seeds": 20,
           "worst_decile_mean_ha": 1592.5,
@@ -852,8 +852,8 @@
         "direct_attack_only": {
           "decision_ms": {
             "n_calls": 955,
-            "mean": 50.19712418848167,
-            "p95": 67.43794999999997
+            "mean": 27.948933612565444,
+            "p95": 42.42944
           },
           "n_seeds": 20,
           "worst_decile_mean_ha": 1660.5,

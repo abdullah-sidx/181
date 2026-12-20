@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-19T21:04:43.997589+00:00",
-  "git_commit": "fc1a45a",
+  "generated_at": "2026-12-20T02:07:15.452198+00:00",
+  "git_commit": "d780124",
   "seed_info": {
     "seed_start": 2000,
     "n_seeds": 12,
@@ -20,11 +20,11 @@
       2011
     ]
   },
-  "config_hash": "c853684f0c6042ec",
+  "config_hash": "097bd369a596abe1",
   "data_provenance": "dev",
   "world_source": "data/processed/world_dev.npz",
   "scenario": "wind_shift",
-  "runtime_seconds": 268.3,
+  "runtime_seconds": 146.6,
   "sweeps": {
     "unit_count": [
       {
@@ -32,8 +32,8 @@
         "B1_greedy_nearest": {
           "decision_ms": {
             "n_calls": 576,
-            "mean": 0.11614843749999999,
-            "p95": 0.16765
+            "mean": 0.055722222222222215,
+            "p95": 0.08902499999999999
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 1826.0,
@@ -91,8 +91,8 @@
         "B2_static_risk": {
           "decision_ms": {
             "n_calls": 576,
-            "mean": 0.09179600694444445,
-            "p95": 0.126825
+            "mean": 0.05256059027777778,
+            "p95": 0.08305
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 1826.0,
@@ -150,8 +150,8 @@
         "optimised_rh": {
           "decision_ms": {
             "n_calls": 576,
-            "mean": 0.027909201388888884,
-            "p95": 0.044125
+            "mean": 0.011623784722222221,
+            "p95": 0.0217
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 1826.0,
@@ -214,8 +214,8 @@
         "B1_greedy_nearest": {
           "decision_ms": {
             "n_calls": 576,
-            "mean": 0.1490935763888889,
-            "p95": 0.302075
+            "mean": 0.07019392361111111,
+            "p95": 0.135625
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 1824.0,
@@ -273,8 +273,8 @@
         "B2_static_risk": {
           "decision_ms": {
             "n_calls": 576,
-            "mean": 0.1587342013888889,
-            "p95": 0.36467499999999997
+            "mean": 0.08253680555555556,
+            "p95": 0.18967499999999998
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 1822.0,
@@ -332,8 +332,8 @@
         "optimised_rh": {
           "decision_ms": {
             "n_calls": 576,
-            "mean": 14.50886822916667,
-            "p95": 51.956900000000005
+            "mean": 8.836061458333333,
+            "p95": 39.732875
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 1778.0,
@@ -396,8 +396,8 @@
         "B1_greedy_nearest": {
           "decision_ms": {
             "n_calls": 576,
-            "mean": 0.2056923611111111,
-            "p95": 0.348675
+            "mean": 0.0993111111111111,
+            "p95": 0.195225
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 1792.0,
@@ -455,8 +455,8 @@
         "B2_static_risk": {
           "decision_ms": {
             "n_calls": 576,
-            "mean": 0.2624095486111111,
-            "p95": 0.515425
+            "mean": 0.15136458333333336,
+            "p95": 0.3184
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 1785.5,
@@ -514,8 +514,8 @@
         "optimised_rh": {
           "decision_ms": {
             "n_calls": 576,
-            "mean": 39.615578125000006,
-            "p95": 64.4414
+            "mean": 20.830382465277776,
+            "p95": 43.739475
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 1607.0,
@@ -578,8 +578,8 @@
         "B1_greedy_nearest": {
           "decision_ms": {
             "n_calls": 576,
-            "mean": 0.24852534722222222,
-            "p95": 0.428425
+            "mean": 0.1312342013888889,
+            "p95": 0.2578
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 1755.0,
@@ -637,8 +637,8 @@
         "B2_static_risk": {
           "decision_ms": {
             "n_calls": 576,
-            "mean": 0.3741953125,
-            "p95": 0.64815
+            "mean": 0.18302447916666667,
+            "p95": 0.417525
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 1748.0,
@@ -696,8 +696,8 @@
         "optimised_rh": {
           "decision_ms": {
             "n_calls": 461,
-            "mean": 47.957775488069416,
-            "p95": 88.0988
+            "mean": 24.34769978308026,
+            "p95": 41.6065
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 1005.5,
@@ -760,8 +760,8 @@
         "B1_greedy_nearest": {
           "decision_ms": {
             "n_calls": 576,
-            "mean": 0.40569774305555556,
-            "p95": 0.7133750000000001
+            "mean": 0.2176175347222222,
+            "p95": 0.5084500000000001
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 1735.5,
@@ -819,8 +819,8 @@
         "B2_static_risk": {
           "decision_ms": {
             "n_calls": 576,
-            "mean": 0.6320810763888889,
-            "p95": 1.040425
+            "mean": 0.35112569444444447,
+            "p95": 0.760425
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 1740.5,
@@ -878,8 +878,8 @@
         "optimised_rh": {
           "decision_ms": {
             "n_calls": 261,
-            "mean": 48.64483793103448,
-            "p95": 65.7775
+            "mean": 25.37912720306513,
+            "p95": 40.9122
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 177.5,
@@ -942,8 +942,8 @@
         "B1_greedy_nearest": {
           "decision_ms": {
             "n_calls": 541,
-            "mean": 0.4748221811460259,
-            "p95": 0.8523
+            "mean": 0.24293715341959335,
+            "p95": 0.5952
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 1605.0,
@@ -1001,8 +1001,8 @@
         "B2_static_risk": {
           "decision_ms": {
             "n_calls": 576,
-            "mean": 0.7964649305555557,
-            "p95": 1.42875
+            "mean": 0.3796758680555556,
+            "p95": 0.8255
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 1628.5,
@@ -1060,8 +1060,8 @@
         "optimised_rh": {
           "decision_ms": {
             "n_calls": 167,
-            "mean": 45.537708383233536,
-            "p95": 53.16073999999999
+            "mean": 25.467796407185624,
+            "p95": 40.24363999999999
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 59.5,
@@ -1126,8 +1126,8 @@
         "B1_greedy_nearest": {
           "decision_ms": {
             "n_calls": 576,
-            "mean": 0.36682638888888885,
-            "p95": 0.5742750000000001
+            "mean": 0.19803281250000002,
+            "p95": 0.3997
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 1778.0,
@@ -1185,8 +1185,8 @@
         "B2_static_risk": {
           "decision_ms": {
             "n_calls": 576,
-            "mean": 0.6202194444444444,
-            "p95": 0.932825
+            "mean": 0.3395095486111111,
+            "p95": 0.707175
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 1795.0,
@@ -1244,8 +1244,8 @@
         "optimised_rh": {
           "decision_ms": {
             "n_calls": 576,
-            "mean": 54.76011458333333,
-            "p95": 75.552475
+            "mean": 31.017603125,
+            "p95": 47.53015
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 1656.0,
@@ -1308,8 +1308,8 @@
         "B1_greedy_nearest": {
           "decision_ms": {
             "n_calls": 576,
-            "mean": 0.4543227430555555,
-            "p95": 0.8733
+            "mean": 0.26036857638888894,
+            "p95": 0.599
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 1731.5,
@@ -1367,8 +1367,8 @@
         "B2_static_risk": {
           "decision_ms": {
             "n_calls": 576,
-            "mean": 0.7503876736111111,
-            "p95": 1.476875
+            "mean": 0.36542413194444445,
+            "p95": 0.8415250000000001
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 1770.5,
@@ -1426,8 +1426,8 @@
         "optimised_rh": {
           "decision_ms": {
             "n_calls": 566,
-            "mean": 51.57434151943463,
-            "p95": 65.178
+            "mean": 29.269626148409895,
+            "p95": 45.883725
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 1429.5,
@@ -1490,8 +1490,8 @@
         "B1_greedy_nearest": {
           "decision_ms": {
             "n_calls": 576,
-            "mean": 0.4132552083333333,
-            "p95": 0.791825
+            "mean": 0.22917638888888892,
+            "p95": 0.52565
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 1735.5,
@@ -1549,8 +1549,8 @@
         "B2_static_risk": {
           "decision_ms": {
             "n_calls": 576,
-            "mean": 0.6267982638888889,
-            "p95": 1.0903
+            "mean": 0.3344244791666667,
+            "p95": 0.7777999999999999
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 1740.5,
@@ -1608,8 +1608,8 @@
         "optimised_rh": {
           "decision_ms": {
             "n_calls": 261,
-            "mean": 52.82669846743295,
-            "p95": 68.0969
+            "mean": 26.423932567049807,
+            "p95": 43.2459
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 177.5,
@@ -1672,8 +1672,8 @@
         "B1_greedy_nearest": {
           "decision_ms": {
             "n_calls": 537,
-            "mean": 0.38727467411545624,
-            "p95": 0.69284
+            "mean": 0.21515865921787708,
+            "p95": 0.5304
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 1666.0,
@@ -1731,8 +1731,8 @@
         "B2_static_risk": {
           "decision_ms": {
             "n_calls": 544,
-            "mean": 0.6533477941176471,
-            "p95": 1.1896950000000002
+            "mean": 0.31201580882352936,
+            "p95": 0.64922
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 1655.5,
@@ -1790,8 +1790,8 @@
         "optimised_rh": {
           "decision_ms": {
             "n_calls": 160,
-            "mean": 52.84193062500001,
-            "p95": 69.2192
+            "mean": 24.657521875,
+            "p95": 39.764509999999994
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 67.0,
@@ -1856,8 +1856,8 @@
         "B1_greedy_nearest": {
           "decision_ms": {
             "n_calls": 576,
-            "mean": 0.44094947916666666,
-            "p95": 0.791425
+            "mean": 0.23677170138888887,
+            "p95": 0.5164
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 1823.5,
@@ -1915,8 +1915,8 @@
         "B2_static_risk": {
           "decision_ms": {
             "n_calls": 576,
-            "mean": 0.6297479166666666,
-            "p95": 1.0979999999999999
+            "mean": 0.3413319444444445,
+            "p95": 0.7248749999999999
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 1822.0,
@@ -1974,8 +1974,8 @@
         "optimised_rh": {
           "decision_ms": {
             "n_calls": 576,
-            "mean": 51.58185850694444,
-            "p95": 58.4122
+            "mean": 28.196485590277778,
+            "p95": 43.456375
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 1821.0,
@@ -2038,8 +2038,8 @@
         "B1_greedy_nearest": {
           "decision_ms": {
             "n_calls": 576,
-            "mean": 0.6274230902777778,
-            "p95": 1.5943
+            "mean": 0.23219409722222226,
+            "p95": 0.5343
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 1820.0,
@@ -2097,8 +2097,8 @@
         "B2_static_risk": {
           "decision_ms": {
             "n_calls": 576,
-            "mean": 0.9073598958333332,
-            "p95": 2.0660000000000003
+            "mean": 0.33442621527777777,
+            "p95": 0.71075
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 1816.5,
@@ -2156,8 +2156,8 @@
         "optimised_rh": {
           "decision_ms": {
             "n_calls": 576,
-            "mean": 57.722975000000005,
-            "p95": 73.91274999999999
+            "mean": 28.02238993055556,
+            "p95": 43.148225
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 1801.0,
@@ -2220,8 +2220,8 @@
         "B1_greedy_nearest": {
           "decision_ms": {
             "n_calls": 576,
-            "mean": 0.43236163194444444,
-            "p95": 0.772875
+            "mean": 0.2531217013888889,
+            "p95": 0.61045
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 1795.0,
@@ -2279,8 +2279,8 @@
         "B2_static_risk": {
           "decision_ms": {
             "n_calls": 576,
-            "mean": 0.606201388888889,
-            "p95": 1.0378
+            "mean": 0.3387557291666667,
+            "p95": 0.778575
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 1795.0,
@@ -2338,8 +2338,8 @@
         "optimised_rh": {
           "decision_ms": {
             "n_calls": 576,
-            "mean": 50.93116666666666,
-            "p95": 56.718775
+            "mean": 28.0065140625,
+            "p95": 44.007825
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 1728.5,
@@ -2402,8 +2402,8 @@
         "B1_greedy_nearest": {
           "decision_ms": {
             "n_calls": 576,
-            "mean": 0.4011704861111111,
-            "p95": 0.73935
+            "mean": 0.23525312499999998,
+            "p95": 0.53785
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 1772.0,
@@ -2461,8 +2461,8 @@
         "B2_static_risk": {
           "decision_ms": {
             "n_calls": 576,
-            "mean": 0.6453083333333333,
-            "p95": 1.078625
+            "mean": 0.3435760416666667,
+            "p95": 0.7892250000000001
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 1773.0,
@@ -2520,8 +2520,8 @@
         "optimised_rh": {
           "decision_ms": {
             "n_calls": 554,
-            "mean": 50.9869476534296,
-            "p95": 63.18268000000001
+            "mean": 31.503460108303248,
+            "p95": 52.71843000000001
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 1554.5,
@@ -2584,8 +2584,8 @@
         "B1_greedy_nearest": {
           "decision_ms": {
             "n_calls": 576,
-            "mean": 0.4150260416666667,
-            "p95": 0.755525
+            "mean": 0.2296065972222222,
+            "p95": 0.556575
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 1735.5,
@@ -2643,8 +2643,8 @@
         "B2_static_risk": {
           "decision_ms": {
             "n_calls": 576,
-            "mean": 0.6337256944444445,
-            "p95": 1.089525
+            "mean": 0.3297236111111111,
+            "p95": 0.752075
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 1740.5,
@@ -2702,8 +2702,8 @@
         "optimised_rh": {
           "decision_ms": {
             "n_calls": 261,
-            "mean": 48.085197701149426,
-            "p95": 56.8765
+            "mean": 25.425636398467432,
+            "p95": 40.9211
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 177.5,
@@ -2768,8 +2768,8 @@
         "B1_greedy_nearest": {
           "decision_ms": {
             "n_calls": 576,
-            "mean": 0.4185689236111111,
-            "p95": 0.661075
+            "mean": 0.2546144097222222,
+            "p95": 0.513775
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 1737.5,
@@ -2827,8 +2827,8 @@
         "B2_static_risk": {
           "decision_ms": {
             "n_calls": 576,
-            "mean": 0.5633284722222222,
-            "p95": 0.9493
+            "mean": 0.32424045138888885,
+            "p95": 0.674575
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 1760.5,
@@ -2886,8 +2886,8 @@
         "optimised_rh": {
           "decision_ms": {
             "n_calls": 460,
-            "mean": 49.69908956521739,
-            "p95": 61.15153999999994
+            "mean": 26.67899543478261,
+            "p95": 42.044824999999996
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 1470.5,
@@ -2950,8 +2950,8 @@
         "B1_greedy_nearest": {
           "decision_ms": {
             "n_calls": 576,
-            "mean": 0.40168819444444437,
-            "p95": 0.6897249999999999
+            "mean": 0.2369503472222222,
+            "p95": 0.5257000000000001
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 1744.5,
@@ -3009,8 +3009,8 @@
         "B2_static_risk": {
           "decision_ms": {
             "n_calls": 576,
-            "mean": 0.5980395833333333,
-            "p95": 1.048325
+            "mean": 0.3057864583333333,
+            "p95": 0.66805
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 1754.0,
@@ -3068,8 +3068,8 @@
         "optimised_rh": {
           "decision_ms": {
             "n_calls": 350,
-            "mean": 47.512721428571425,
-            "p95": 57.132340000000006
+            "mean": 26.52683342857143,
+            "p95": 42.987640000000006
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 954.5,
@@ -3132,8 +3132,8 @@
         "B1_greedy_nearest": {
           "decision_ms": {
             "n_calls": 576,
-            "mean": 0.38770815972222217,
-            "p95": 0.7401
+            "mean": 0.23244930555555557,
+            "p95": 0.6057
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 1735.5,
@@ -3191,8 +3191,8 @@
         "B2_static_risk": {
           "decision_ms": {
             "n_calls": 576,
-            "mean": 0.6647571180555556,
-            "p95": 1.179175
+            "mean": 0.33601458333333334,
+            "p95": 0.757625
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 1740.5,
@@ -3250,8 +3250,8 @@
         "optimised_rh": {
           "decision_ms": {
             "n_calls": 261,
-            "mean": 74.63017049808431,
-            "p95": 124.2735
+            "mean": 25.863025287356322,
+            "p95": 40.3437
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 177.5,
@@ -3314,8 +3314,8 @@
         "B1_greedy_nearest": {
           "decision_ms": {
             "n_calls": 576,
-            "mean": 0.3506190972222222,
-            "p95": 0.592775
+            "mean": 0.19109409722222223,
+            "p95": 0.404925
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 1735.0,
@@ -3373,8 +3373,8 @@
         "B2_static_risk": {
           "decision_ms": {
             "n_calls": 576,
-            "mean": 0.5586552083333333,
-            "p95": 0.909175
+            "mean": 0.3013293402777778,
+            "p95": 0.658825
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 1740.0,
@@ -3432,8 +3432,8 @@
         "optimised_rh": {
           "decision_ms": {
             "n_calls": 259,
-            "mean": 52.15887335907337,
-            "p95": 74.08231
+            "mean": 26.087675675675676,
+            "p95": 41.39675
           },
           "n_seeds": 12,
           "worst_decile_mean_ha": 175.5,

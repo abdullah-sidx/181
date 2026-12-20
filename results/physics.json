@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-19T21:09:21.697622+00:00",
-  "git_commit": "d6c1884",
+  "generated_at": "2026-12-20T02:07:50.394898+00:00",
+  "git_commit": "d780124",
   "seed_info": {
     "key": "ellipse",
     "members": 32
   },
-  "config_hash": "ed502052c6e5f54c",
+  "config_hash": "064de0f863d1337b",
   "data_provenance": "dev",
   "rows": [
     {

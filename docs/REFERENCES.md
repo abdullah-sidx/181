@@ -2,6 +2,8 @@
 
 Accessed 20 December 2026. These are method references. No external source code was copied.
 
+The coding workflow recommendation uses Google's [Gemini Helium in Google Antigravity](https://antigravity.google/blog/gemini-helium-in-google-antigravity/). Vendor benchmarks are separate from FIRELINE evaluations.
+
 ## Spread physics and satellite evaluation
 
 - Rothermel, [A mathematical model for predicting fire spread in wildland fuels](https://research.fs.usda.gov/download/treesearch/32533.pdf). Surface spread model and moisture response.

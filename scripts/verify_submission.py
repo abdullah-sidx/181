@@ -82,6 +82,28 @@ def _check_results_metadata(errors: list[str]) -> bool:
     return ok
 
 
+def _check_input_hashes(errors: list[str]) -> None:
+    """Check inputs for active experiments. The historical pilot retains its own revision."""
+    from fireline.contracts import compute_config_hash
+
+    dispatch = ["configs/sim.yaml", "configs/scenarios.yaml", "configs/units.yaml"]
+    transfer = ["configs/transfer.yaml", "configs/sim.yaml"]
+    inputs = {
+        "comparison": dispatch, "ablations": dispatch, "sensitivity": dispatch,
+        "physics": transfer,
+        "observations": [*transfer, "data/processed/ndws_test_subset.npz"],
+        "swap_rehearsal": ["configs/core_mock.yaml", *dispatch],
+        "adaption_copilot": ["configs/adaption.yaml", *dispatch],
+        "adaption_ignition": ["configs/adaption.yaml", "data/processed/ignition_table.parquet",
+                              "docs/adaption/use_a_ignition_adapted_output.jsonl"],
+    }
+    for name, files in inputs.items():
+        paths = [ROOT / f for f in files]
+        payload = json.loads((RESULTS / f"{name}.json").read_text(encoding="utf8"))
+        if any(not path.is_file() for path in paths) or compute_config_hash(*paths) != payload["config_hash"]:
+            errors.append(f"Missing or changed inputs for {name}. Regenerate the affected evidence.")
+
+
 def _check_paired_runs(errors: list[str], final: bool) -> None:
     from fireline.evaluation.stats import bootstrap_ci
 
@@ -239,6 +261,7 @@ def main(argv: list[str] | None = None) -> int:
     from review import registry, audit_text
     from build_evidence import render_evidence_markdown, BEGIN_MARKER, END_MARKER
     try:
+        _check_input_hashes(errors)
         service = json.loads((ROOT / "docs/adaption/invent_status.json").read_text(encoding="utf8"))
         cp = json.loads((RESULTS / "adaption_copilot.json").read_text(encoding="utf8"))
         if any(cp["live_invent_run"].get(k) != v for k, v in service.items()):

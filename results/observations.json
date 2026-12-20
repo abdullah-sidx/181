@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-19T20:52:48.358361+00:00",
-  "git_commit": "c8d869c",
+  "generated_at": "2026-12-20T02:07:49.559347+00:00",
+  "git_commit": "d780124",
   "seed_info": {
     "prefix": "ndws-test",
     "k": 16
   },
-  "config_hash": "ff603ffda062ca6a",
+  "config_hash": "debd3b11619d98e6",
   "data_provenance": "dev",
   "source": "Huot et al. Next Day Wildfire Spread / TheRootOf3, first test patches",
   "patches": 64,

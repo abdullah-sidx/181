@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-20T01:59:47.722827+00:00",
-  "git_commit": "184f208",
+  "generated_at": "2026-12-20T02:07:30.996739+00:00",
+  "git_commit": "d780124",
   "seed_info": {
     "split_rule": "hold out entire second_spot_fire scenario",
     "train_rows": 65,
