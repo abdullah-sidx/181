@@ -34,3 +34,4 @@
 - 01:14 · Delayed-packet injection passed every blind checkpoint. Exported probabilities matched the untouched replay. The hourly reference-only control was weaker on affected-state Brier.
 - 01:16 · Full run completed. Belief dispatch reduced mean area compared with observed baselines but most incidents remained active and more charges were spent. Added a local viewer with separate blind and twin modes and checked its controls in Edge.
 - 01:20 · Generated panel evidence and demo instructions. Qualification remains unknown. No portal upload performed.
+- 01:24 · Release c5e8258 passed strict verification from the working tree with the ZIP and from a clean local clone without the ZIP. The clone verified cached evidence. Checked the long-format converter and the split and combined exports. No credentials or raw organizer CSVs are tracked. The local freeze task remains scheduled. The portal layout and submission still require the team.
