@@ -1,3 +1,3 @@
-# Simulation handoff
+# Simulation and dispatch handoff
 
-Corrected causal dispatch, pilot confirmation, single-dose water regression, held-out evaluation and interactive replay completed. See docs/FAIRNESS.md and docs/RESULTS_AUDIT.md. Spot containment and ellipse geometry remain weak.
+The organizer engine, causal filter, full-state comparison, delayed-observation twins and offline viewer are implemented. See docs/CORE_EVIDENCE.md and docs/FAIRNESS.md. Most partial-observation runs reach the time limit. The original development results remain separate.

@@ -1,0 +1,314 @@
+﻿"""Render the core and bonus claims from the archived experiment records."""
+
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def read(name):
+    return json.loads((ROOT / "results" / (name + ".json")).read_text(encoding="utf8"))
+
+
+def delta(x):
+    return f"{x['mean']:+.1f} [{x['ci_low']:+.1f}, {x['ci_high']:+.1f}]"
+
+
+def table(header, rows):
+    return [
+        "| " + " | ".join(header) + " |",
+        "|" + "---|" * len(header),
+        *["| " + " | ".join(map(str, x)) + " |" for x in rows],
+        "",
+    ]
+
+
+def intro():
+    b, k, a, d = map(read, ["blackout", "kernel", "causality", "core_comparison"])
+    metrics = b["macro_brier"]
+    blind = b["files"]["blind_predictions_all.csv"]
+    n = len(d["seed_info"]["seeds"])
+    baseline = metrics["open"][1]
+    belief = metrics["belief"][1]
+    cal = d["summary"]["CAL01"]["0"]
+    model = k["model"]
+    low, high = model["ci95"]["auc"]
+    service = read("adaption_ignition")
+    quality = service["adaption_run"]["evaluation_response"]["quality"]
+    lines = [
+        "## Results at a glance",
+        "",
+        f"- **Blind delivery** · {blind['rows']:,} probability rows across {len(a['proof'])} scenario checkpoints. "
+        "All forecasts reproduced byte for byte after injecting delayed observations. The organizers supplied no blind labels.",
+        f"- **CAL01 reconstruction** · Thermal assimilation reduced mean affected-state Brier error from {baseline:.4f} to {belief:.4f} "
+        f"({1-belief/baseline:.1%}) compared with the weather-only simulator. The checkpoints share one evolving fire.",
+        f"- **Containment** · On simulated CAL01 trials, belief dispatch averaged {cal['belief']['burned_area_ha']:.1f} ha affected "
+        f"versus {cal['observed_static']['burned_area_ha']:.1f} ha for the observed static baseline. "
+        f"Still, {cal['belief']['censored']:.1%} of belief runs reached the time limit with active fire.",
+        "",
+        "## Bonus Mission · The Blackout",
+        "",
+        "Each checkpoint starts from the supplied ignition. The filter selects packets by arrival time, then replays them in measurement order. "
+        "It scores competing fire histories with sensor-specific thermal likelihoods, discounts conflict and delay, and resamples local regions. "
+        "Future winds mix persistence with abrupt shifts. Each particle tracks whether a cell was already affected before forecasting new spread.",
+        "",
+        "### CAL01 probability scores",
+        "",
+        "Mean Brier error across held-out checkpoints. Lower is better. The reference control uses hourly weather only. The latest-reading rule predicts no new spread.",
+        "",
+    ]
+    arms = [
+        ("Reference only", a["reference_brier"]),
+        ("Scenario weather", metrics["open"]),
+        ("Latest thermal", metrics["latest"]),
+        ("Unweighted filter", metrics["unweighted"]),
+        ("Weighted filter", metrics["belief"]),
+    ]
+    lines += table(
+        ["Method", "Active", "Affected", "New 30 min", "New 60 min"],
+        [[label, *[f"{v:.5f}" for v in x]] for label, x in arms],
+    )
+    lines += [
+        "![Held-out state reconstruction and forecast](figures/blackout_maps.png)",
+        "",
+        "[Sensor coverage and trust](figures/blackout_trust.png) · [Calibration curves](figures/blackout_calibration.png) · "
+        "[Per-checkpoint metrics and intervals](docs/CORE_EVIDENCE.md) · [Causality audit](results/causality.json)",
+        "",
+        "## Mission 01 · Simulation and containment",
+        "",
+        f"The transition model used {model['rows']:,} deduplicated edges with whole scenarios held out. ROC AUC was "
+        f"{model['metrics']['auc']:.4f} [{low:.4f}, {high:.4f}], average precision {model['metrics']['ap']:.4f} and Brier error "
+        f"{model['metrics']['brier']:.4f}. The simulator combines incoming edge hazards using elevation, distance, wind, moisture and fuel. "
+        "A benchmark-specific north–south response correction improved development fit. See [methods and limitations](docs/RESULTS_AUDIT.md).",
+        "",
+        f"The following **simulations** use {n} paired physical seeds per weather scenario. Scenario names identify the weather and sensor schedule. "
+        "The oracle sees the current simulated fire. The belief planner sees delayed observations. Neither sees future spread. "
+        "Differences are planner minus baseline in hectares with paired bootstrap intervals. Negative values favor the planner.",
+        "",
+    ]
+    rows = []
+    for s, g in d["summary"].items():
+        q = g["0"]
+        for p, left, right in [
+            ("oracle", "nearest", "static"),
+            ("belief", "observed", "observed_static"),
+        ]:
+            x = q[p]
+            rows.append(
+                [
+                    s,
+                    "Full state" if p == "oracle" else "Belief",
+                    f"{x['burned_area_ha']:.1f}",
+                    delta(x["vs_" + left]),
+                    delta(x["vs_" + right]),
+                    f"{x['censored']:.1%}",
+                ]
+            )
+    lines += table(
+        [
+            "Weather",
+            "Information",
+            "Area (ha)",
+            "vs nearest [95% CI]",
+            "vs static [95% CI]",
+            "Still burning",
+        ],
+        rows,
+    )
+    lines += [
+        "Belief dispatch used more charges than the observation-only baselines and travelled farther than observed nearest dispatch. "
+        "The large gap to the oracle shows the cost of incomplete information. No asset map was supplied. The protected fraction counts burnable cells spared.",
+        "",
+        f"**Stress test** · {len(d['twins'])} twin and dropout combinations, {len(d['episodes']):,} intervention and control episodes. "
+        "The twins test internal consistency and share the simulator’s assumptions. Losses can be non-monotonic.",
+        "",
+        "![Dropout and intervention comparisons](figures/core_dispatch.png)",
+        "",
+        "[Every KPI, tail risk and oracle gap](docs/CORE_EVIDENCE.md) · [Episode records](results/core_comparison.json) · [Dispatch fairness](docs/FAIRNESS.md)",
+        "",
+        "## Adaption AI",
+        "",
+        f"The completed training-only rewrite processed {service['parse_stats']['total_adapted_rows']} development examples. "
+        f"Adaption's text score rose from {quality['score_before']} to {quality['score_after']}. "
+        "The numeric features matched a serialization control, so the rewrite added no predictive signal. "
+        "Invent failed. The separate local augmentation test did not improve original accuracy. No organizer data was sent to Adaption. "
+        "[Integration and ablations](ADAPTION_INTEGRATION.md) · [Run log](docs/adaption/run_log.md)",
+        "",
+    ]
+    return lines
+
+
+def details():
+    b, k, a, d = map(read, ["blackout", "kernel", "causality", "core_comparison"])
+    data = read("data_quality_report")
+    lines = [
+        "# Organizer evidence",
+        "",
+        "Generated from the tagged core reports. All intervals are percentile bootstrap intervals. See [the audit](RESULTS_AUDIT.md) for limitations.",
+        "",
+        "## Input inventory",
+        "",
+        f"Archive SHA-256 `{data['archive_sha256']}`",
+        "",
+    ]
+    lines += table(
+        ["Table", "Raw rows", "Duplicates", "Retained", "Missing", "Sentinels"],
+        [
+            [
+                name,
+                x["rows"],
+                x["duplicates"],
+                x["retained"],
+                sum(x["missing"].values()),
+                sum(x["sentinels"].values()),
+            ]
+            for name, x in data["files"].items()
+        ],
+    )
+    lines += [
+        "Missing and sentinel counts are measured after removing duplicate records. Per-field counts, bytes, columns and file digests are in [the inventory](../results/data_quality_report.json).",
+        "",
+    ]
+    lines += table(
+        ["Scenario", "Wrapped directions", "Rejected outliers"],
+        [[s, x["wrapped"], x["rejected"]] for s, x in data["directions"].items()],
+    )
+    lines += ["## Historical edge classifier", ""]
+    m = k["model"]
+    lines += table(
+        ["Metric", "Estimate", "95% scenario interval"],
+        [
+            [key, f"{val:.5f}", " – ".join(f"{v:.5f}" for v in m["ci95"][key])]
+            for key, val in m["metrics"].items()
+        ],
+    )
+    lines += [
+        "## Physical calibration",
+        "",
+        "Final fit uses all CAL01 checkpoints. Expected counts average simulated cells over seeds. The separate fold table below excludes that checkpoint from selection.",
+        "",
+    ]
+    ch = k["chosen"]
+    lines += [
+        f"Selected duration {ch['duration']} steps, hazard multiplier {ch['scale']}, north-response sign {ch['north']}.",
+        "",
+    ]
+    lines += table(
+        ["Step", "Active true / fit", "Affected true / fit", "New 30 true / fit", "New 60 true / fit"],
+        [
+            [c, *[f"{y} / {p:.1f}" for y, p in zip(ys, ps)]]
+            for c, ys, ps in zip(k["cuts"], k["truth"], ch["counts"])
+        ],
+    )
+    lines += table(
+        [
+            "Held-out step",
+            "Duration",
+            "Multiplier",
+            "North sign",
+            "Mean affected Brier, standard / reversed",
+        ],
+        [
+            [
+                r["cutoff_step"],
+                r["duration"],
+                r["scale"],
+                r["north"],
+                " / ".join(
+                    f"{sum(v['affected_brier'])/len(k['cuts']):.5f}"
+                    for v in k["grid"]
+                    if v["duration"] == r["duration"] and v["scale"] == r["scale"]
+                ),
+            ]
+            for r in b["scores"]
+        ],
+    )
+    lines += [
+        "The last column is a diagnostic over the entire grid of checkpoints for each chosen pair. It is descriptive, not the held-out score.",
+        "",
+        "## Observation model",
+        "",
+        "Mean thermal-bin negative log likelihood, with and without splitting on the quality hint. Lower is better.",
+        "",
+    ]
+    ob = b["observation_model"]
+    lines += table(
+        ["Source", "Samples", "Plain", "Quality split", "Use split"],
+        [
+            [s, n, f"{x[0]:.4f}", f"{x[1]:.4f}", use]
+            for s, n, x, use in zip(ob["sources"], ob["counts"], ob["emission_nll"], ob["quality_used"])
+        ],
+    )
+    lines += [
+        "## CAL01 leave-one-checkpoint-out validation",
+        "",
+        "Each metric shows its estimate and spatial-block 95% interval. Probability threshold 0.5 for F1 and IoU. AP is average precision. ECE uses equal-width bins.",
+        "",
+    ]
+    names = ["brier", "log_loss", "auc", "ap", "ece", "f1", "iou"]
+    for i, r in enumerate(b["scores"]):
+        lines += [f"### Step {r['cutoff_step']}", ""]
+        rows = []
+        for arm in ("reference", "open", "latest", "unweighted", "belief"):
+            x = a["reference_only"][i]["scores"] if arm == "reference" else r[arm]
+            for target, v in x.items():
+                rows.append(
+                    [
+                        arm,
+                        target,
+                        *[f"{v[n]:.4f} [{v['ci95'][n][0]:.4f}, {v['ci95'][n][1]:.4f}]" for n in names],
+                    ]
+                )
+        lines += table(["Arm", "Target", *names], rows)
+    lines += [
+        "## Synthetic containment",
+        "",
+        "Full state includes nearest, static and oracle. Partial observations include observed nearest, observed static and belief. Tail is the mean of the worst decile by area. The time average includes the cutoff for unfinished fires. Oracle gap is paired excess area in ha. Decision timing includes online inference for belief. No-intervention timing is a placeholder zero.",
+        "",
+    ]
+    for scenario, levels in d["summary"].items():
+        lines += [f"### {scenario} forcing", ""]
+        rows = []
+        for loss, q in levels.items():
+            for policy, x in q.items():
+                if loss != "0" and policy in ("none", "nearest", "static", "oracle"):
+                    continue
+                rows.append(
+                    [
+                        f"{float(loss):.0%}",
+                        policy,
+                        f"{x['burned_area_ha']:.1f}",
+                        f"{x['tail_ha']:.1f}",
+                        f"{x['containment_time_min']:.1f}",
+                        f"{x['censored']:.1%}",
+                        f"{x['use']:.1f}",
+                        f"{x['successful_actions']:.1f}",
+                        f"{x['travel_m']/1000:.2f}",
+                        f"{x['protected_ratio']:.1%}",
+                        f"{x['decision_ms']:.2f}",
+                        delta(x["vs_oracle"]),
+                    ]
+                )
+        lines += table(
+            [
+                "Loss",
+                "Policy",
+                "Area ha",
+                "Tail ha",
+                "Min",
+                "Censored",
+                "Charges",
+                "Hits",
+                "km",
+                "Spared",
+                "ms",
+                "Oracle gap [95% CI]",
+            ],
+            rows,
+        )
+    lines += ["## Twin Brier scores", ""]
+    lines += table(
+        ["Loss", "Active", "Affected", "New 30 min", "New 60 min"],
+        [[f"{float(loss):.0%}", *[f"{v:.5f}" for v in x]] for loss, x in d["dropout_brier"].items()],
+    )
+    return "\n".join(lines)

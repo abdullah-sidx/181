@@ -1,34 +1,91 @@
-﻿# FIRELINE · Wildfire simulation and containment
+# FIRELINE · The Blackout
 
-**HackHere · OOTY HACKS 2026 · Mission 01**
+**HackHere · OOTY HACKS 2026 · Mission 01 and bonus mission**
 
-Research simulation only. Do not use for real incident response.
+FIRELINE reconstructs a wildfire from delayed, contradictory sensor readings. It predicts which cells may ignite next and coordinates a limited fleet under uncertainty. The organizer data describe a synthetic benchmark. This software is for research and demonstration only.
 
-FIRELINE forecasts where a fire may spread and assigns crews to suppress flames or build firebreaks. Every ten minutes it updates a 64 × 64 grid of 100 m cells using terrain, fuel, moisture and observed weather. The planner weighs exposure against travel time, water and cooldown constraints.
+**[Open the offline viewer locally](figures/blackout.html)** · Compare BLIND01 and BLIND02 at each checkpoint. Hover over the map to inspect a cell. Switch to Fleet replay to see how simulated crews respond to partial observations. The replay is a separate experiment. No browser server, API key or network is required.
 
-**Try the incident replay** · Open [figures/replay.html](figures/replay.html) locally in a browser. Pick a fleet size, compare dispatch policies and scrub through the second ignition. The replay uses precomputed runs and works offline without Python.
+**Prediction files** · [Combined CSV](outputs/blind_predictions_all.csv) · [BLIND01](outputs/blind_predictions_BLIND01.csv) · [BLIND02](outputs/blind_predictions_BLIND02.csv) · [Format assumption](outputs/FORMAT_NOTE.md)
 
-**Submission status** · The [organizer data folder](data/raw/core/) is empty. The results below use development scenarios. The [mock swap](docs/CORE_DATA_SWAP.md) tests ingestion only. The mandatory organizer comparison is outstanding.
+[Briefing](docs/problem/bonus_blackout.pdf) · [Evidence manifest](submission_manifest.json) · [Method audit](docs/RESULTS_AUDIT.md) · [Demo script](docs/DEMO_SCRIPT.md) · [Limitations](docs/LIMITATIONS.md) · [References](docs/REFERENCES.md)
 
-## Reproduce the results
+## Verify or reproduce
 
-Use Python 3.11 in a fresh virtual environment. Setup downloads dependencies. The remaining commands run offline without an API key.
+Use a fresh Python 3.11 environment. Setup installs dependencies. The next command checks the committed evidence, output hashes, probability constraints, paired comparisons, tests and Git history offline.
 
 ```sh
 python scripts/tasks.py setup
-python scripts/tasks.py verify
-python scripts/tasks.py evaluate --quick
+python scripts/tasks.py verify --final
 ```
 
-The quick run writes to `scratch/quick/` and leaves the published evidence untouched. Run `python scripts/tasks.py all` to rebuild the full experiment, then repeat `verify`. The stricter `python scripts/tasks.py verify --final` rejects development-only comparisons.
+For regeneration, place the unchanged organizer archive `PS1_THE_BLACKOUT_Wind_Shift_Datasets.zip` at the repository root. Raw inputs stay local. Verification without the archive checks cached artifacts and reports that distinction. The quick run writes analysis to `scratch/blackout/`. The full run replaces generated evidence.
 
-**Adaption AI** · [Training-only rewrites](ADAPTION_INTEGRATION.md) improved the service’s text score. The ignition model gained no predictive signal over a formatting control. The Invent job failed. The [Copilot experiment](#held-out-copilot-diagnostic) reports local simulator augmentation separately. Only live service access requires the optional `live` package extra and credentials.
-
-[Evidence manifest](submission_manifest.json) · [Self-audit](docs/SELF_AUDIT.md) · [Methods and caveats](docs/RESULTS_AUDIT.md) · [Satellite source](docs/OBSERVATIONS.md) · [Adaption](ADAPTION_INTEGRATION.md) · [References](docs/REFERENCES.md)
-
-## How much area did forecast dispatch save?
+```sh
+python scripts/tasks.py blackout --quick
+python scripts/tasks.py all
+python scripts/tasks.py verify --final
+```
 
 <!-- BEGIN:EVIDENCE -->
+## Results at a glance
+
+- **Blind delivery** · 40,960 probability rows across 10 scenario checkpoints. All forecasts reproduced byte for byte after injecting delayed observations. The organizers supplied no blind labels.
+- **CAL01 reconstruction** · Thermal assimilation reduced mean affected-state Brier error from 0.0470 to 0.0379 (19.4%) compared with the weather-only simulator. The checkpoints share one evolving fire.
+- **Containment** · On simulated CAL01 trials, belief dispatch averaged 2823.2 ha affected versus 3313.0 ha for the observed static baseline. Still, 86.7% of belief runs reached the time limit with active fire.
+
+## Bonus Mission · The Blackout
+
+Each checkpoint starts from the supplied ignition. The filter selects packets by arrival time, then replays them in measurement order. It scores competing fire histories with sensor-specific thermal likelihoods, discounts conflict and delay, and resamples local regions. Future winds mix persistence with abrupt shifts. Each particle tracks whether a cell was already affected before forecasting new spread.
+
+### CAL01 probability scores
+
+Mean Brier error across held-out checkpoints. Lower is better. The reference control uses hourly weather only. The latest-reading rule predicts no new spread.
+
+| Method | Active | Affected | New 30 min | New 60 min |
+|---|---|---|---|---|
+| Reference only | 0.06287 | 0.09122 | 0.04133 | 0.07162 |
+| Scenario weather | 0.05153 | 0.04702 | 0.03719 | 0.06008 |
+| Latest thermal | 0.15308 | 0.30586 | 0.04380 | 0.08267 |
+| Unweighted filter | 0.05342 | 0.04188 | 0.03739 | 0.05913 |
+| Weighted filter | 0.04793 | 0.03787 | 0.03639 | 0.05753 |
+
+![Held-out state reconstruction and forecast](figures/blackout_maps.png)
+
+[Sensor coverage and trust](figures/blackout_trust.png) · [Calibration curves](figures/blackout_calibration.png) · [Per-checkpoint metrics and intervals](docs/CORE_EVIDENCE.md) · [Causality audit](results/causality.json)
+
+## Mission 01 · Simulation and containment
+
+The transition model used 12,000 deduplicated edges with whole scenarios held out. ROC AUC was 0.8322 [0.8232, 0.8409], average precision 0.5761 and Brier error 0.1165. The simulator combines incoming edge hazards using elevation, distance, wind, moisture and fuel. A benchmark-specific north–south response correction improved development fit. See [methods and limitations](docs/RESULTS_AUDIT.md).
+
+The following **simulations** use 30 paired physical seeds per weather scenario. Scenario names identify the weather and sensor schedule. The oracle sees the current simulated fire. The belief planner sees delayed observations. Neither sees future spread. Differences are planner minus baseline in hectares with paired bootstrap intervals. Negative values favor the planner.
+
+| Weather | Information | Area (ha) | vs nearest [95% CI] | vs static [95% CI] | Still burning |
+|---|---|---|---|---|---|
+| CAL01 | Full state | 203.6 | -1659.7 [-2177.0, -1148.1] | -1239.9 [-1747.7, -739.2] | 6.7% |
+| CAL01 | Belief | 2823.2 | -490.4 [-887.9, -156.6] | -489.8 [-887.8, -155.2] | 86.7% |
+| BLIND01 | Full state | 182.7 | -1610.0 [-2113.8, -1099.6] | -1129.5 [-1666.1, -645.2] | 6.7% |
+| BLIND01 | Belief | 3144.9 | -190.5 [-438.6, -45.0] | -206.5 [-449.9, -62.2] | 96.7% |
+| BLIND02 | Full state | 74.4 | -1889.2 [-2411.8, -1362.7] | -1423.0 [-1991.3, -883.3] | 3.3% |
+| BLIND02 | Belief | 3118.3 | -291.4 [-625.8, -49.4] | -286.4 [-620.1, -45.4] | 93.3% |
+
+Belief dispatch used more charges than the observation-only baselines and travelled farther than observed nearest dispatch. The large gap to the oracle shows the cost of incomplete information. No asset map was supplied. The protected fraction counts burnable cells spared.
+
+**Stress test** · 360 twin and dropout combinations, 1,440 intervention and control episodes. The twins test internal consistency and share the simulator’s assumptions. Losses can be non-monotonic.
+
+![Dropout and intervention comparisons](figures/core_dispatch.png)
+
+[Every KPI, tail risk and oracle gap](docs/CORE_EVIDENCE.md) · [Episode records](results/core_comparison.json) · [Dispatch fairness](docs/FAIRNESS.md)
+
+## Adaption AI
+
+The completed training-only rewrite processed 183 development examples. Adaption's text score rose from 6.0 to 8.6. The numeric features matched a serialization control, so the rewrite added no predictive signal. Invent failed. The separate local augmentation test did not improve original accuracy. No organizer data was sent to Adaption. [Integration and ablations](ADAPTION_INTEGRATION.md) · [Run log](docs/adaption/run_log.md)
+
+<details>
+<summary>Earlier development experiments and Adaption ablations</summary>
+
+The following results use the old procedural world or supplementary datasets. They are excluded from the organizer benchmarks above.
+
 During the wind shift, forecast dispatch affected **136.7 ha** on average versus **1525.3 ha** for nearest-fire dispatch. With a second ignition, **100%** of planner runs were still burning at the cutoff.
 
 **Development comparison** · 30 paired seeds per scenario (2000–2029). Each policy faced the same starting conditions and spread draws. Fleet and spread parameters remain assumptions.
@@ -182,4 +239,20 @@ The grid permits at most 10.0 m/min along a cardinal axis. Anderson's illustrati
 - Source report: `results/dev_data_quality_report.json` (`data_provenance: "dev"`)
 - Fault injection converted 120 source rows to 130. Cleaning returned 120. Row count recovery alone does not guarantee value recovery.
 - Mock swap repairs = `{'duplicates': 1, 'weather_imputations': 2, 'missing_elevation': 1}`. [Rehearsal instructions](docs/CORE_DATA_SWAP.md).
+
+</details>
 <!-- END:EVIDENCE -->
+
+## Rubric traceability
+
+| Objective | Implementation | Inspect |
+|---|---|---|
+| Multisource data quality and integration | [Release adapter](src/fireline/blackout/data.py) | [Repairs and hashes](results/data_quality_report.json) |
+| Predictive model and physical consistency | [Grouped ignition model and landscape](src/fireline/blackout/model.py) | [Folds and calibration grid](results/kernel.json) |
+| Crew coordination, resources, travel and containment | [Assignment and common action rules](src/fireline/blackout/dispatch.py) | [KPI tables](docs/CORE_EVIDENCE.md) |
+| Interactive visualization and adaptability | [Viewer generator](src/fireline/blackout/viewer.py) | [Interactive replay](figures/blackout.html) |
+| Hidden state and unreliable sensors | [Localized particle filter](src/fireline/blackout/filter.py) | [Sensor diagnostics](results/blackout.json) |
+| Cell forecasts and arrival-time compliance | [Prediction pipeline](src/fireline/blackout/forecast.py) | [Counterfactual replay](results/causality.json) |
+| Uncertain containment and observation loss | [Twin experiment](src/fireline/blackout/dispatch.py) | [Episodes and regret](results/core_comparison.json) |
+| Adaption AI, training, augmentation and evaluation | [Integration](ADAPTION_INTEGRATION.md) | [Ignition ablation](results/adaption_ignition.json) and [Copilot experiment](results/adaption_copilot.json) |
+| Reproducibility and technical understanding | [Evidence checks](src/fireline/blackout/check.py) | [Technical review](docs/SELF_AUDIT.md) |

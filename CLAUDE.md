@@ -2,7 +2,7 @@
 
 **Project:** FIRELINE — Wildfire simulation & firefighting decision-support platform  
 **Event:** OOTY HACKS 2026 (24h hackathon · Team **HackHere**)  
-**Current Phase:** Single-PC overnight handoff. Development evidence only. Core integration pending.
+**Current Phase:** Organizer release integrated. The Blackout and Fireline share the core benchmark.
 
 > `CLAUDE.md` and `AGENTS.md` MUST stay byte-for-byte identical.
 
@@ -41,5 +41,5 @@
 - `python scripts/tasks.py verify` — AI-grader self-audit (`scripts/verify_submission.py`)
 
 
-## Overnight handoff
-After the coordination files read docs/OVERNIGHT_LOG.md, docs/NEEDS_FROM_HUMAN.md, docs/SELF_AUDIT.md and docs/FAIRNESS.md. This checkout has one authorized maintainer across lanes. Follow docs/CORE_DATA_SWAP.md immediately upon verified arrival of organizer inputs. Never treat core_mock as organizer data. Run verify --final for the strict gate. Blank overnight spend means no new paid runs. Preserve the selection record in results/pilot.json from checkpoint-before-moisture. Rebuild evidence before verification. Check scratch/adaption/report.json for service status and keep unreviewed outputs local.
+## Release handoff
+One authorized maintainer covers both lanes. Read docs/OVERNIGHT_LOG.md, docs/NEEDS_FROM_HUMAN.md, docs/SELF_AUDIT.md, docs/FAIRNESS.md and docs/CORE_DATA_SWAP.md. The release module is src/fireline/blackout. Keep the original ZIP, extracted sources, local cache and keys out of Git. No new paid runs. Preserve the original pilot and development comparisons. Rebuild evidence before verification. Use python scripts/tasks.py verify --final. The submission-freeze tag is scheduled for December 22, 2026 at 23:45 IST. No further commits after that cutoff.

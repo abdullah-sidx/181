@@ -1,4 +1,10 @@
-﻿# Reproduce the checkpoint
+# Final evaluation
+
+Open [the local dashboard](../figures/blackout.html) after downloading the repository. [The prediction files](../outputs/FORMAT_NOTE.md) are ready for format review. Run python scripts/tasks.py verify --final after setup. The [report](CORE_EVIDENCE.md) separates CAL01 validation, blind inference and simulated dispatch. See [rebuild instructions](CORE_DATA_SWAP.md) for local access to the participant archive.
+
+## Historical checkpoint instructions below
+
+# Reproduce the checkpoint
 
 From the repository root with Python dependencies installed, run
 

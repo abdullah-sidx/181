@@ -1,3 +1,15 @@
+# Organizer dispatch audit
+
+The assignment method accepts the current operational clock, estimated active and affected probabilities and observed wind. Only the full-state baselines and oracle are given true current masks. The twin environment uses the hidden state to generate synthetic measurements and score outcomes. Its delayed queue releases them by arrival time. Control uses a lower-cost online filter that subtracts latency from modeled burn age to approximate the state at measurement. This approximation is weaker after suppression. The checkpoint forecast separately replays the entire available history. No future measurement or random seed is passed to assignment.
+
+All policies share a start roster and movement executor. A ready unit moves at most its speed times the step duration, retaining fractional positions. On reaching a target, a unit spends one cell of capacity even on a miss. A successful hit stops an active source before the spread update. A unit then skips the ceiling of cooldown minutes divided by step minutes in complete later intervals, without movement or refill. Targets are assigned once per decision using a rectangular linear assignment. When there are fewer targets than available units early on, idle crews approach the known ignition. Simultaneous co-location is allowed.
+
+The nearest policy favors short travel. Static priority also weights expected ignition from fixed fuel, moisture and slope. Their observation-limited versions use recent above-threshold thermal hits with expiry and reject cells outside the physically reachable envelope. The planner weights active probability by outgoing spread toward exposed neighbors and discounts travel delay. The oracle uses the same score with exact current state. No intervention is a separate reference.
+
+The simulator draws a fixed grid of uniforms per step with the same physical seed across arms. Twin variants share sensor random numbers and scheduled coverage. Sensor values can diverge after interventions. All decisions use that scenario's latest arrived weather. Runtime varies with hardware. The operating conditions, trajectories and paired arm summaries are in [the core experiment](../results/core_comparison.json).
+
+## Historical development audit follows
+
 # Dispatch fairness audit
 
 ## Information available

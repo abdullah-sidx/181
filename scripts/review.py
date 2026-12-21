@@ -4,6 +4,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = {
+    "Blind cell probabilities, CAL01 scores, model and sensor diagnostics": ("forecast", "blackout.json"),
+    "Counterfactual arrival replay and no-packet control": ("causality", "causality.json"),
+    "Full-state and partial dispatch, regret, twin dropout and fleet traces": ("dispatch", "core_comparison.json"),
     "Grouped transition probabilities and CAL01 simulation": ("kernel", "kernel.json"),
     "Paired area, containment, assets, resources, timing and travel": ("dev-evaluate", "comparison.json"),
     "Marginal value of dispatch components": ("dev-evaluate", "ablations.json"),
@@ -39,6 +42,13 @@ def registry():
             item["scope"] = "Verify cached API evidence only. Live regeneration requires a new quote."
         entries.append(item)
     for claim, path, task in [
+        ("Detailed core metrics and uncertainty", "docs/CORE_EVIDENCE.md", "evidence"),
+        ("Organizer scenario viewer","figures/blackout.html","dashboard"),
+        ("Source coverage and trust","figures/blackout_trust.png","forecast"),
+        ("CAL01 state and forecast maps","figures/blackout_maps.png","forecast"),
+        ("Probability reliability","figures/blackout_calibration.png","forecast"),
+        ("Synthetic dropout curves","figures/core_dispatch.png","dispatch"),
+        *[(f"Blind export {s}",f"outputs/blind_predictions_{s}.csv","forecast") for s in ("BLIND01","BLIND02","all")],
         ("Offline interactive incident comparison", "figures/replay.html", "replay"),
         ("Decision trace", "results/decision_logs/second_spot_fire_2000.jsonl", "dev-evaluate"),
         ("Fairness and constraints", "tests/test_agents_fairness.py", "test"),
@@ -80,12 +90,12 @@ def audit_rows():
 
 
 def audit_text():
-    lines = ["# Strict checkpoint review", "",
-             "Subjective engineering estimates out of ten, comparing checkpoint-pre-overnight with this revision. "
-             "Low scores indicate missing or unverified work. Midrange scores require runnable evidence. "
-             "High scores require controlled validation. No contest weights or organizer scores are known.",
-             "", "**Eligibility blocker** — Mandatory organizer inputs have not been integrated. A development pass cannot clear the final gate.",
-             "", "| Criterion | Before | After | Evidence under results/ | Reproduce with python scripts/tasks.py | Finding | Biggest gap |",
+    lines = ["# Submission review", "",
+             "The organizer release is integrated. Inspect the [rubric traceability table](../README.md#rubric-traceability), [measurements](CORE_EVIDENCE.md), [checks](../results/causality.json) and [methods](RESULTS_AUDIT.md).",
+             "", "Remaining limits include correlated CAL01 checkpoints, no blind labels, high partial-observation censoring and an assumed portal file layout. No ranking or field-readiness claim is made.",
+             "", "## Historical development checkpoint", "",
+             "These subjective estimates compare checkpoint-pre-overnight with checkpoint-pre-blackout. They predate the organizer data and are not contest scores.",
+             "", "| Criterion | Before | After | Evidence under results/ | Reproduce with python scripts/tasks.py | Finding | Biggest gap then |",
              "|---|---:|---:|---|---|---|---|"]
     commands = {file: task for task, file in REGISTRY.values()}
     for criterion, start, end, file, metric, gap in audit_rows():

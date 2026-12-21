@@ -1,3 +1,9 @@
+# Release inventory
+
+See [the generated source inventory](CORE_EVIDENCE.md#input-inventory) and [the machine-readable field names, SHA-256 digests, byte sizes and repair counters](../results/data_quality_report.json). The release adapter reads all files from the checksum-verified participant ZIP. The raw tables are deliberately excluded from version control. [Rebuild instructions](CORE_DATA_SWAP.md).
+
+## Earlier development inventory
+
 # Data Inventory (`docs/DATA_INVENTORY.md`)
 
 Verbatim record of every problem statement file and dataset file present in this repository.

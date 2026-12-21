@@ -33,3 +33,7 @@ The coding workflow recommendation uses Google's [Gemini Helium in Google Antigr
 - [Dataset evaluation results](https://docs.adaptionlabs.ai/api/resources/datasets/methods/get_evaluation) and [custom rubric evaluation](https://docs.adaptionlabs.ai/api/resources/datasets/subresources/custom_evals/methods/create).
 - [Synthetic Data Generation Without Seed Data](https://adaptionlabs.ai/blog/measuring-dataset-generation-abilities-with-zero-seed-data) and [Invent a Dataset](https://adaptionlabs.ai/invent-a-dataset).
 - Adaption [documentation index](https://docs.adaptionlabs.ai/llms.txt), [app walkthrough](https://docs.adaptionlabs.ai/runbooks/autoscientist-app-walkthrough/) and [training example](https://docs.adaptionlabs.ai/runbooks/train-with-autoscientist/).
+
+## Participant materials
+
+Received locally and inspected December 22, 2026. The organizer [bonus release](problem/bonus_blackout.pdf) and PS1_THE_BLACKOUT_Wind_Shift_Datasets.zip supplied the benchmark and operating rules. No public download URL was provided. The [inventory](../results/data_quality_report.json) records provenance. The revised development, submission and panel deadlines come from the organizer announcement forwarded by the participant.

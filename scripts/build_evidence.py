@@ -47,8 +47,9 @@ def _fmt_p(val: Any) -> str:
 
 
 def render_evidence_markdown() -> str:
-    lines: list[str] = []
-
+    from core_evidence import intro
+    lines = intro() + ["<details>", "<summary>Earlier development experiments and Adaption ablations</summary>", "",
+                       "The following results use the old procedural world or supplementary datasets. They are excluded from the organizer benchmarks above.", ""]
     comp = _load("comparison.json")
     if comp:
         prov = comp.get("data_provenance", "unknown")
@@ -308,6 +309,7 @@ def render_evidence_markdown() -> str:
             "",
         ])
 
+    lines.append("</details>")
     return "\n".join(lines).rstrip() + "\n"
 
 
@@ -346,6 +348,8 @@ def build_root_status() -> None:
 
 
 def main() -> int:
+    from core_evidence import details
+    (ROOT / "docs/CORE_EVIDENCE.md").write_text(details(),encoding="utf8")
     update_readme()
     build_root_status()
     (ROOT / "submission_manifest.json").write_text(json.dumps(registry(), indent=2) + "\n", encoding="utf8")

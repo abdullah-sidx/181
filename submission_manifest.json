@@ -2,6 +2,21 @@
   "schema_version": "1.0",
   "claims": [
     {
+      "claim": "Blind cell probabilities, CAL01 scores, model and sensor diagnostics",
+      "evidence": "results/blackout.json",
+      "command": "python scripts/tasks.py forecast"
+    },
+    {
+      "claim": "Counterfactual arrival replay and no-packet control",
+      "evidence": "results/causality.json",
+      "command": "python scripts/tasks.py causality"
+    },
+    {
+      "claim": "Full-state and partial dispatch, regret, twin dropout and fleet traces",
+      "evidence": "results/core_comparison.json",
+      "command": "python scripts/tasks.py dispatch"
+    },
+    {
       "claim": "Grouped transition probabilities and CAL01 simulation",
       "evidence": "results/kernel.json",
       "command": "python scripts/tasks.py kernel"
@@ -79,6 +94,51 @@
       "evidence": "results/adaption_copilot.json",
       "command": "python scripts/tasks.py copilot",
       "scope": "Recompute local analysis from cached exports. Service grades and run state are historical."
+    },
+    {
+      "claim": "Detailed core metrics and uncertainty",
+      "evidence": "docs/CORE_EVIDENCE.md",
+      "command": "python scripts/tasks.py evidence"
+    },
+    {
+      "claim": "Organizer scenario viewer",
+      "evidence": "figures/blackout.html",
+      "command": "python scripts/tasks.py dashboard"
+    },
+    {
+      "claim": "Source coverage and trust",
+      "evidence": "figures/blackout_trust.png",
+      "command": "python scripts/tasks.py forecast"
+    },
+    {
+      "claim": "CAL01 state and forecast maps",
+      "evidence": "figures/blackout_maps.png",
+      "command": "python scripts/tasks.py forecast"
+    },
+    {
+      "claim": "Probability reliability",
+      "evidence": "figures/blackout_calibration.png",
+      "command": "python scripts/tasks.py forecast"
+    },
+    {
+      "claim": "Synthetic dropout curves",
+      "evidence": "figures/core_dispatch.png",
+      "command": "python scripts/tasks.py dispatch"
+    },
+    {
+      "claim": "Blind export BLIND01",
+      "evidence": "outputs/blind_predictions_BLIND01.csv",
+      "command": "python scripts/tasks.py forecast"
+    },
+    {
+      "claim": "Blind export BLIND02",
+      "evidence": "outputs/blind_predictions_BLIND02.csv",
+      "command": "python scripts/tasks.py forecast"
+    },
+    {
+      "claim": "Blind export all",
+      "evidence": "outputs/blind_predictions_all.csv",
+      "command": "python scripts/tasks.py forecast"
     },
     {
       "claim": "Offline interactive incident comparison",

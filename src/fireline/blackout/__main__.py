@@ -38,6 +38,19 @@ def main():
         from .dispatch import evaluate
 
         evaluate(env, d, kernel, quick, dest)
+    if not quick:
+        if command in ("blackout", "forecast"):
+            from .audit import main as audit
+
+            audit()
+        if (
+            command in ("blackout", "forecast", "dispatch")
+            and (RESULTS / "core_comparison.json").exists()
+            and (RESULTS / "blackout.json").exists()
+        ):
+            from .viewer import main as dashboard
+
+            dashboard()
 
 
 if __name__ == "__main__":

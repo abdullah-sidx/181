@@ -176,6 +176,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     for name in ("rehearse", "physics", "observations", "visuals"):
         sub.add_parser(name)
+    sub.add_parser("causality")
+    sub.add_parser("dashboard")
     for name in ("blackout", "kernel", "dispatch", "forecast"):
         sub.add_parser(name).add_argument("--quick", action="store_true")
     sub.add_parser("dev-data")
@@ -218,7 +220,7 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_dev_data(args)
     if args.target in ("blackout", "kernel", "dispatch", "forecast"):
         return _run([sys.executable, "-m", "fireline.blackout", args.target] + (["--quick"] if args.quick else []))
-    modules = {"physics": "evaluation.ellipse", "rehearse": "data.rehearsal", "visuals": "viz.export_gif"}
+    modules = {"causality":"blackout.audit", "dashboard":"blackout.viewer", "physics": "evaluation.ellipse", "rehearse": "data.rehearsal", "visuals": "viz.export_gif"}
     if args.target in modules:
         return _run([sys.executable, "-m", "fireline." + modules[args.target]])
     if args.target == "observations":

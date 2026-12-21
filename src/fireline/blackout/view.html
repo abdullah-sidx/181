@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FIRELINE / The Blackout</title>
+<style>
+*{box-sizing:border-box} body{margin:auto;padding:24px;max-width:1120px;background:#0a1419;color:#eaf1ef;font:15px system-ui,sans-serif}
+header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #38505a;padding-bottom:18px}strong{letter-spacing:.18em}strong:before{content:'◢';color:#ff7848;margin-right:8px}
+main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(312px,1fr);gap:26px}nav{margin:16px 0}
+small,label,footer{color:#a3bbc2;font-size:12px;letter-spacing:.04em}button,select{font:inherit;color:inherit;border:1px solid #496069;border-radius:6px;background:#172933;padding:9px 13px;cursor:pointer}
+button[aria-pressed=true]{background:#ffe0a4;color:#192125;border-color:#ffe0a4}
+canvas{display:block;width:100%;max-width:63vh;margin:auto;aspect-ratio:1;cursor:crosshair}
+section,aside{background:#122129;padding:18px;border-radius:12px;border:1px solid #283c46}
+h1{font-size:29px;margin:6px 0 10px}p{color:#bdcfd4;line-height:1.5}
+input{accent-color:#ff995c;flex:1;min-width:100px}#metric{color:#ffd48b;font:bold 38px system-ui;letter-spacing:-1px}
+#legend{display:flex;align-items:center;gap:10px;margin:10px auto 16px;font-size:12px;color:#bed0d7}
+#legend i{height:9px;background:linear-gradient(90deg,#152934,#454570,#c34946,#ff953e,#fff2ac);flex:1}
+#readout,output,td{font:14px ui-monospace,monospace}#readout{color:#85dec8;margin-top:8px}
+table{border-collapse:collapse;width:100%;text-align:left;margin-top:12px}td,th{padding:7px 2px;border-bottom:1px solid #30444d}th{font-size:12px;color:#aac3ca}footer{padding-top:14px}
+@media(max-width:780px){main{grid-template-columns:1fr}body{padding:12px}canvas{max-width:100%}nav{gap:8px}}
+</style>
+<header><strong>FIRELINE</strong><small>MISSION 01 &nbsp; / &nbsp; THE BLACKOUT &nbsp; · &nbsp; HACKHERE</small></header>
+<nav><div><button id="blind">Blind forecasts</button> <button id="sim">Fleet replay</button></div>
+<select id="scenario" aria-label="Scenario"><option>BLIND01</option><option>BLIND02</option><option>CAL01</option></select></nav>
+<main><section><canvas width="768" height="768" id="map" aria-label="Grid map. North is up"></canvas>
+<div id="legend"></div><div class="row"><button id="play">Play</button><input aria-label="Time step" type="range" id="slider" min="0" value="2"><output id="stamp"></output></div>
+<div id="readout"></div></section>
+<aside><small id="badge"></small><h1 id="title"></h1>
+<select id="layer" aria-label="Probability layer"><option>Active now</option><option>Affected to date</option><option>New within 30 min</option><option selected>New within 60 min</option></select>
+<p id="description"></p><div id="metric"></div><small id="subtitle"></small><div id="detail"></div><p id="note"></p></aside></main>
+<footer><span>64 × 64 &nbsp; / &nbsp; 100 m per cell &nbsp; / &nbsp; North ↑</span><span>Synthetic benchmark · Offline playback · No operational use</span></footer>
+<script>
+const data=__PAYLOAD__;
+const $=id=>document.getElementById(id),slider=$('slider'),layer=$('layer'),sc=$('scenario'),cv=$('map'),ctx=cv.getContext('2d');
+const decode=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const stops=[[21,41,52],[69,69,112],[195,73,70],[255,149,62],[255,242,172]];
+const palette=Array.from({length:256},(_,i)=>{const x=i/255*4,j=Math.min(3,Math.floor(x));return 'rgb('+stops[j].map((v,k)=>Math.round(v+(stops[j+1][k]-v)*(x-j))).join(',')+')'});
+let replay=false,timer,colors,inspect=2015;
+function table(header,rows){return '<table><tr>'+header.map(v=>'<th>'+v+'</th>').join('')+'</tr>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</table>'}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+function hover(){let val=colors[inspect];$('readout').textContent='C'+String(inspect).padStart(4,'0')+'  ·  '+(replay?['Untouched','Spent','Active'][val]:(100*val/255).toFixed(1)+'% probability')}
+function draw(){
+ const i=+slider.value,s=sc.value,t=replay?i:data.cuts[i],j=layer.selectedIndex;
+ $('stamp').textContent='Step '+t+' · '+t*10+' min';
+ let rec;
+ if(!replay){
+ const p=data.forecasts[s+'_'+t]; colors=decode(p.maps[j]);
+ $('title').textContent='Fire probability';$('badge').textContent='RECONSTRUCTION / '+s;
+ $('description').textContent=j<2?['Estimated active fire at this checkpoint.','Estimated footprint including cells that have stopped burning.'][j]:'Probability of being unaffected now and igniting within the selected horizon.';
+ $('metric').textContent=p.expected[j].toFixed(1)+' ha';$('subtitle').textContent='Expected area · Sum of cell probabilities';
+ $('detail').innerHTML=table(['Available evidence','Value'],[['Thermal readings',p.count.toLocaleString('en')],['Latest arrival','Step '+p.last],['Wind from',p.wind[1].toFixed(0)+'°'],['Wind speed',p.wind[0].toFixed(1)+' m/s']]);
+ $('note').textContent='No blind labels are available. The map displays rounded probabilities. The CSV retains eight decimal places.';
+ $('legend').innerHTML='0% <i></i> 100%';
+ }else{
+ const twin=data.twins[s],a=decode(twin.start),z=decode(twin.stop);rec=twin.events[t];
+ colors=a.map((v,k)=>v>t?0:z[k]<=t?1:2);
+ $('title').textContent='Belief dispatch';$('badge').textContent='SIMULATED TWIN / SEED '+data.seed;
+ $('description').textContent='The map reveals the simulated fire for review. Dispatch only sees delayed observations and a particle estimate.';
+ $('metric').textContent=colors.filter(v=>v===2).length+' ha';$('subtitle').textContent='Active before action · Estimated '+rec.estimated_active.toFixed(1)+' ha';
+ $('detail').innerHTML=table(['Unit','Cells left','Status'],rec.remaining.map((v,k)=>['U'+(k+1),v,!v?'Empty':rec.ready[k]>t?'Cooling':'Ready']));
+ $('note').textContent='Post-order crew positions and reserves. White rings mark attempted actions. Final affected area was '+twin.final+' ha. This is a simulated intervention, separate from blind forecasts.';
+ $('legend').textContent='Orange · Active      /      Slate · Spent      /      Mint · Crews';
+ }
+ colors.forEach((v,k)=>{ctx.fillStyle=replay?['#152934','#6e7990','#ff7428'][v]:palette[v];ctx.fillRect(k%64*12,(k>>6)*12,12,12)});
+ ctx.strokeStyle='#aabacc25';for(let n=0;n<=768;n+=96){ctx.beginPath();ctx.moveTo(n,0);ctx.lineTo(n,768);ctx.moveTo(0,n);ctx.lineTo(768,n);ctx.stroke()}
+ if(rec){
+ ctx.lineWidth=3;ctx.strokeStyle='#fff';
+ rec.targets.forEach(k=>{ctx.beginPath();ctx.arc(k%64*12+6,(k>>6)*12+6,17,0,7);ctx.stroke()});
+ rec.positions.forEach(([r,c],k)=>{let x=Math.max(14,Math.min(754,c*12+6)),y=Math.max(14,Math.min(754,r*12+6));ctx.fillStyle='#7ff3d3';ctx.beginPath();ctx.arc(x,y,12,0,7);ctx.fill();ctx.fillStyle='#101b21';ctx.font='bold 16px sans-serif';ctx.textAlign='center';ctx.fillText(k+1,x,y+5)});
+ ctx.lineWidth=1}
+ hover()
+}
+function mode(on){stop();replay=on;layer.hidden=on;sc.options[2].disabled=!on;if(!on&&sc.value==='CAL01')sc.selectedIndex=0;slider.max=on?71:4;slider.value=on?9:2;$('blind').setAttribute('aria-pressed',!on);$('sim').setAttribute('aria-pressed',on);draw()}
+$('blind').onclick=()=>mode(false);$('sim').onclick=()=>mode(true);sc.onchange=layer.onchange=slider.oninput=draw;
+cv.onpointermove=e=>{let r=cv.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)*64/r.width),y=Math.floor((e.clientY-r.top)*64/r.height);inspect=Math.max(0,Math.min(4095,y*64+x));hover()}
+$('play').onclick=()=>{if(timer)return stop();if(+slider.value===+slider.max)slider.value=0;draw();$('play').textContent='Pause';timer=setInterval(()=>{slider.stepUp();draw();if(+slider.value===+slider.max)stop()},replay?240:1200)};
+mode(false)
+</script></html>

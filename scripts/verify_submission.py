@@ -35,6 +35,7 @@ REQUIRED_META_KEYS = {
 }
 
 REQUIRED_RESULTS = [
+    "blackout.json", "causality.json", "core_comparison.json",
     "kernel.json", "observations.json", "physics.json", "swap_rehearsal.json", "pilot.json",
     "comparison.json",
     "ablations.json",
@@ -114,8 +115,8 @@ def _check_paired_runs(errors: list[str], final: bool) -> None:
     if not path.exists():
         return
     comp = json.loads(path.read_text(encoding="utf8"))
-    if final and comp.get("data_provenance") not in {"core", "core+dev"}:
-        errors.append("Organizer simulation data required. Comparison is development only.")
+    if comp.get("data_provenance") != "dev":
+        errors.append("Legacy comparison must remain explicitly tagged dev")
     seeds = comp["seed_info"]["seeds"]
     pilot = json.loads((RESULTS / "pilot.json").read_text(encoding="utf8"))["seed_info"]
     if set(seeds) & set(pilot["seeds"] + pilot["validation"]) or len(seeds) != len(set(seeds)):
@@ -264,6 +265,9 @@ def main(argv: list[str] | None = None) -> int:
     from review import registry, audit_text
     from build_evidence import render_evidence_markdown, BEGIN_MARKER, END_MARKER
     try:
+        from core_evidence import details
+        if (ROOT/"docs/CORE_EVIDENCE.md").read_text(encoding="utf8") != details():
+            errors.append("Core tables are stale")
         _check_input_hashes(errors)
         service = json.loads((ROOT / "docs/adaption/invent_status.json").read_text(encoding="utf8"))
         cp = json.loads((RESULTS / "adaption_copilot.json").read_text(encoding="utf8"))
@@ -288,6 +292,15 @@ def main(argv: list[str] | None = None) -> int:
             errors.append("Self audit differs from current artifacts")
     except (OSError, ValueError, KeyError, TypeError) as exc:
         errors.append(f"Invalid evidence registry or inputs: {exc}")
+    try:
+        from fireline.blackout.check import verify as check_release
+        print("[verify] Core + Blackout:", check_release())
+        if args.final:
+            for name in ("blackout.html","blackout_maps.png","blackout_calibration.png","blackout_trust.png","core_dispatch.png"):
+                if not (ROOT/"figures"/name).is_file():
+                    errors.append("Missing final artifact " + name)
+    except (AssertionError, KeyError, TypeError, ValueError, OSError, IndexError) as exc:
+        errors.append(f"Organizer evidence invalid: {exc}")
     _check_paired_runs(errors, args.final)
     _check_claude_agents_identical(errors)
     _check_readme_links_and_numbers(errors)

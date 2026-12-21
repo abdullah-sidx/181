@@ -30,3 +30,7 @@
 - 01:01 · Cleaned all ten inputs and fitted a transition model with disjoint scenario groups. Quick shape check exposed a north–south mismatch. Included both response signs in the CAL01 calibration grid. Documented results will include that exploratory choice.
 - 01:05 · Initial global filter suffered particle collapse. Localized weights and resampling. Fixed reuse of an obsolete quick calibration file. Confirmed future-packet poisoning leaves output bytes unchanged.
 - 01:09 · A trial left most units stationary during the first ignition. All active policies now approach the known ignition when no additional targets are visible. Quick dispatch covers all dropout levels. Movement and capacity regressions passed.
+- 01:12 · Pushed the verified release code and started the first full evaluation with held-out seeds and the organizer roster. No service calls.
+- 01:14 · Delayed-packet injection passed every blind checkpoint. Exported probabilities matched the untouched replay. The hourly reference-only control was weaker on affected-state Brier.
+- 01:16 · Full run completed. Belief dispatch reduced mean area compared with observed baselines but most incidents remained active and more charges were spent. Added a local viewer with separate blind and twin modes and checked its controls in Edge.
+- 01:20 · Generated panel evidence and demo instructions. Qualification remains unknown. No portal upload performed.

@@ -4,12 +4,12 @@
 
 ---
 
-# Simulation handoff
+# Simulation and dispatch handoff
 
-Corrected causal dispatch, pilot confirmation, single-dose water regression, held-out evaluation and interactive replay completed. See docs/FAIRNESS.md and docs/RESULTS_AUDIT.md. Spot containment and ellipse geometry remain weak.
+The organizer engine, causal filter, full-state comparison, delayed-observation twins and offline viewer are implemented. See docs/CORE_EVIDENCE.md and docs/FAIRNESS.md. Most partial-observation runs reach the time limit. The original development results remain separate.
 
 ---
 
-# Data and AI handoff
+# Data and submission handoff
 
-Completed cached ignition ablation and mock integration. See docs/OVERNIGHT_LOG.md, docs/NEEDS_FROM_HUMAN.md and docs/SELF_AUDIT.md. Adaption Invent failed internally. The separate local augmentation experiment broadened class coverage but lost accuracy. No new spending authorized. Organizer adapter still required.
+All release inputs are integrated locally. The combined and split forecasts are in outputs. Reproduction requires the original ZIP. Cached verification works without it. See docs/CORE_DATA_SWAP.md and docs/NEEDS_FROM_HUMAN.md. The previously completed Adaption rewrite was evaluated on development examples. Invent failed. No new spending was authorized.

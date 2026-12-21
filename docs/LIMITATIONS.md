@@ -1,3 +1,15 @@
+# Organizer benchmark limitations
+
+- The released data are synthetic. CAL01 is the only labelled incident. Its checkpoints are correlated. Blind outcomes and leaderboard rank are unknown. The calibration grid was informed by exploratory CAL01 checks.
+- Fuel density is a dimensionless feature. Its identity scaling into the World load field is a compatibility proxy, not a measurement of mass. Terrain repairs use same-cover neighborhoods and a cover median fallback.
+- The grid uses supplied coordinates. The learned north-response correction reflects the north component for this synthetic release. No physical coordinate error was confirmed. Weather is spatially pooled and the future shift distribution, humidity response, time multiplier and duration grid are assumptions.
+- Thermal calibration uses a histogram, regional agreement and heuristic delay and saturation penalties. Shared errors can appear reliable. A localized ensemble can break spatial continuity. The latest-reading baseline has no memory or independent prediction of future spread.
+- The roster file gives speed, capacity, start and cooldown. Knockdown effectiveness, no refill, whole-step cooldown, free travel across terrain, single-cell actions and initial staging are modeling choices. No roads, crew safety rules, asset values or suppression observations were supplied. Protected cells are counted uniformly.
+- The simulator has no independent long-range spotting process. Large oracle gains depend on early access to the initial ignition. Most partially observed incidents remain uncontrolled at the cutoff. The use of finite particles can produce exact zero probabilities even when an event is possible.
+- The source archive is excluded from Git. Use the organizer ZIP for regeneration. The cached outputs and consistency checks remain available offline. No real incident decisions should be based on this model.
+
+## Historical notes for the development experiments
+
 # Limitations & Documented Assumptions (`docs/LIMITATIONS.md`)
 
 Honest accounting of every simplification, default, and assumption in FIRELINE (Hours 0–12).

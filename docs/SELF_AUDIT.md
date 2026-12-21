@@ -1,10 +1,14 @@
-# Strict checkpoint review
+# Submission review
 
-Subjective engineering estimates out of ten, comparing checkpoint-pre-overnight with this revision. Low scores indicate missing or unverified work. Midrange scores require runnable evidence. High scores require controlled validation. No contest weights or organizer scores are known.
+The organizer release is integrated. Inspect the [rubric traceability table](../README.md#rubric-traceability), [measurements](CORE_EVIDENCE.md), [checks](../results/causality.json) and [methods](RESULTS_AUDIT.md).
 
-**Eligibility blocker** — Mandatory organizer inputs have not been integrated. A development pass cannot clear the final gate.
+Remaining limits include correlated CAL01 checkpoints, no blind labels, high partial-observation censoring and an assumed portal file layout. No ranking or field-readiness claim is made.
 
-| Criterion | Before | After | Evidence under results/ | Reproduce with python scripts/tasks.py | Finding | Biggest gap |
+## Historical development checkpoint
+
+These subjective estimates compare checkpoint-pre-overnight with checkpoint-pre-blackout. They predate the organizer data and are not contest scores.
+
+| Criterion | Before | After | Evidence under results/ | Reproduce with python scripts/tasks.py | Finding | Biggest gap then |
 |---|---:|---:|---|---|---|---|
 | Data integration | 6 | 7 | [swap_rehearsal.json](../results/swap_rehearsal.json) | rehearse | 72 weather steps | Organizer files missing |
 | Predictive validation | 5 | 7 | [observations.json](../results/observations.json) | observations | AP 0.0574, Brier 0.0072294 | Probability error exceeds persistence |
