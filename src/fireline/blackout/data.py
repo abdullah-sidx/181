@@ -37,6 +37,15 @@ def report(name, payload, seeds, directory=RESULTS):
 
 def extract():
     archive = ROOT / CFG["archive"]
+    if not archive.exists():
+        inventory = json.loads((RESULTS/"data_quality_report.json").read_text(encoding="utf8"))
+        files = [(name, ROOT/"data/raw"/group/(name+".csv"))
+                 for group in ("core", "bonus") for name in CFG[group]]
+        for name,path in files:
+            if not path.is_file() or digest(path)!=inventory["files"][name]["sha256"]:
+                raise ValueError(f"Missing or changed organizer input {name}. See data/README.md")
+        yield from files
+        return
     if digest(archive) != CFG["sha256"]:
         raise ValueError("Unexpected release checksum")
     with ZipFile(archive) as z:

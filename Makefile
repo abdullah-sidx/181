@@ -71,3 +71,7 @@ dev-train dev-evaluate:
 .PHONY: causality dashboard
 causality dashboard:
 	$(PYTHON) scripts/tasks.py $@
+
+.PHONY: verify-full
+verify-full:
+	$(PYTHON) scripts/tasks.py verify --full

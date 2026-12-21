@@ -60,3 +60,6 @@ PS1_THE_BLACKOUT_*.pdf
 data/raw/core/*.csv
 data/raw/bonus/
 data/processed/blackout/
+data/raw/core/
+docs/problem/bonus_blackout.pdf
+/test.txt

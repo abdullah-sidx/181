@@ -219,6 +219,10 @@ def _check_secrets(errors: list[str]) -> None:
         return
 
     for rel in tracked:
+        if (rel.startswith(("data/raw/core/", "data/raw/bonus/", "data/processed/blackout/"))
+                or rel.endswith(("PS1_THE_BLACKOUT_Wind_Shift_Datasets.zip", "bonus_blackout.pdf",
+                                 "PS1_THE_BLACKOUT_Participant_Release.pdf"))):
+            errors.append("Private organizer material tracked in Git")
         if rel == ".env" or (rel.startswith(".env.") and rel != ".env.example"):
             errors.append(f"Secret file tracked in git: {rel}")
             continue
@@ -231,6 +235,8 @@ def _check_secrets(errors: list[str]) -> None:
             content = p.read_text(encoding="utf-8", errors="ignore")
         except Exception:
             continue
+        if re.search(r"(?i)(?:[a-z]:[\\/]+(?:users|documents and settings)[\\/]|/(?:home|users)/[a-z0-9_.-]+/)", content):
+            errors.append(f"Private home path in {rel}")
         for pat in SECRET_PATTERNS:
             if pat.search(content):
                 errors.append(f"Potential secret detected in {rel} (pattern: {pat.pattern})")

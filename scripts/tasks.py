@@ -141,6 +141,11 @@ def cmd_test(args: argparse.Namespace) -> int:
 
 
 def cmd_verify(args: argparse.Namespace) -> int:
+    if args.full:
+        rc = cmd_all(args)
+        if rc:
+            return rc
+        args.final = True
     return _run_module_or_script(
         script="scripts/verify_submission.py",
         extra_args=(["--final"] if args.final else []) + args.extra,
@@ -194,6 +199,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_test.add_argument("extra", nargs=argparse.REMAINDER, help="Extra arguments passed to pytest")
 
     p_ver = sub.add_parser("verify")
+    p_ver.add_argument("--full", action="store_true", help="Rebuild from private release inputs before checking artifacts")
     p_ver.add_argument("--final", action="store_true")
     p_ver.add_argument("extra", nargs=argparse.REMAINDER, help="Extra arguments passed to verify_submission.py")
 

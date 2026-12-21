@@ -1,4 +1,4 @@
-﻿# Research sources
+# Research sources
 
 Accessed 20 December 2026. These are method references. No external source code was copied.
 
@@ -36,4 +36,4 @@ The coding workflow recommendation uses Google's [Gemini Helium in Google Antigr
 
 ## Participant materials
 
-Received locally and inspected December 22, 2026. The organizer [bonus release](problem/bonus_blackout.pdf) and PS1_THE_BLACKOUT_Wind_Shift_Datasets.zip supplied the benchmark and operating rules. No public download URL was provided. The [inventory](../results/data_quality_report.json) records provenance. The revised development, submission and panel deadlines come from the organizer announcement forwarded by the participant.
+Received locally and inspected December 22, 2026. The organizer [bonus release](problem/bonus_blackout.md) and PS1_THE_BLACKOUT_Wind_Shift_Datasets.zip supplied the benchmark and operating rules. No public download URL was provided. The [inventory](../results/data_quality_report.json) records provenance. The revised development, submission and panel deadlines come from the organizer announcement forwarded by the participant.

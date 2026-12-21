@@ -8,7 +8,7 @@ FIRELINE reconstructs a wildfire from delayed, contradictory sensor readings. It
 
 **Prediction files** · [Combined CSV](outputs/blind_predictions_all.csv) · [BLIND01](outputs/blind_predictions_BLIND01.csv) · [BLIND02](outputs/blind_predictions_BLIND02.csv) · [Format assumption](outputs/FORMAT_NOTE.md)
 
-[Briefing](docs/problem/bonus_blackout.pdf) · [Evidence manifest](submission_manifest.json) · [Method audit](docs/RESULTS_AUDIT.md) · [Demo script](docs/DEMO_SCRIPT.md) · [Limitations](docs/LIMITATIONS.md) · [References](docs/REFERENCES.md)
+[Briefing](docs/problem/bonus_blackout.md) · [Evidence manifest](submission_manifest.json) · [Method audit](docs/RESULTS_AUDIT.md) · [Demo script](docs/DEMO_SCRIPT.md) · [Limitations](docs/LIMITATIONS.md) · [References](docs/REFERENCES.md)
 
 ## Verify or reproduce
 
@@ -19,12 +19,11 @@ python scripts/tasks.py setup
 python scripts/tasks.py verify --final
 ```
 
-For regeneration, place the unchanged organizer archive `PS1_THE_BLACKOUT_Wind_Shift_Datasets.zip` at the repository root. Raw inputs stay local. Verification without the archive checks cached artifacts and reports that distinction. The quick run writes analysis to `scratch/blackout/`. The full run replaces generated evidence.
+For regeneration, place the unchanged organizer archive `PS1_THE_BLACKOUT_Wind_Shift_Datasets.zip` at the repository root. Raw inputs stay local. [Data placement and extracted-file alternative](data/README.md). Verification without the archive checks cached artifacts and reports that distinction. The quick run writes analysis to `scratch/blackout/`. The full run replaces generated evidence.
 
 ```sh
 python scripts/tasks.py blackout --quick
-python scripts/tasks.py all
-python scripts/tasks.py verify --final
+python scripts/tasks.py verify --full
 ```
 
 <!-- BEGIN:EVIDENCE -->
