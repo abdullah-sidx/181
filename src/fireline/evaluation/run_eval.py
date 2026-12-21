@@ -42,7 +42,7 @@ from fireline.sim.rothermel import load_sim_config
 ROOT = Path(__file__).resolve().parents[3]
 SCENARIOS_PATH = ROOT / "configs" / "scenarios.yaml"
 SIM_CONFIG_PATH = ROOT / "configs" / "sim.yaml"
-UNITS_CONFIG_PATH = ROOT / "configs" / "units.yaml"
+UNITS_CONFIG_PATH = ROOT / "configs" / "units_dev" / "units.yaml"
 RESULTS_DIR = ROOT / "results"
 FIGURES_DIR = ROOT / "figures"
 DECISION_LOG_DIR = RESULTS_DIR / "decision_logs"

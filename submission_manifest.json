@@ -2,19 +2,24 @@
   "schema_version": "1.0",
   "claims": [
     {
+      "claim": "Grouped transition probabilities and CAL01 simulation",
+      "evidence": "results/kernel.json",
+      "command": "python scripts/tasks.py kernel"
+    },
+    {
       "claim": "Paired area, containment, assets, resources, timing and travel",
       "evidence": "results/comparison.json",
-      "command": "python scripts/tasks.py evaluate"
+      "command": "python scripts/tasks.py dev-evaluate"
     },
     {
       "claim": "Marginal value of dispatch components",
       "evidence": "results/ablations.json",
-      "command": "python scripts/tasks.py evaluate"
+      "command": "python scripts/tasks.py dev-evaluate"
     },
     {
       "claim": "Resource envelope and break-even samples",
       "evidence": "results/sensitivity.json",
-      "command": "python scripts/tasks.py evaluate"
+      "command": "python scripts/tasks.py dev-evaluate"
     },
     {
       "claim": "Pilot selection before the water correction",
@@ -35,17 +40,22 @@
     {
       "claim": "Fire-day discrimination and Brier intervals",
       "evidence": "results/ml_metrics.json",
-      "command": "python scripts/tasks.py train"
+      "command": "python scripts/tasks.py dev-train"
     },
     {
       "claim": "Simulated footprint scores",
       "evidence": "results/ml_propagation.json",
-      "command": "python scripts/tasks.py train"
+      "command": "python scripts/tasks.py dev-train"
     },
     {
       "claim": "Data repairs",
       "evidence": "results/data_quality_report.json",
       "command": "python scripts/tasks.py data"
+    },
+    {
+      "claim": "Historical development cleaning",
+      "evidence": "results/dev_data_quality_report.json",
+      "command": "python scripts/tasks.py dev-data"
     },
     {
       "claim": "Mock layout conversion and intervention smoke run",
@@ -78,7 +88,7 @@
     {
       "claim": "Decision trace",
       "evidence": "results/decision_logs/second_spot_fire_2000.jsonl",
-      "command": "python scripts/tasks.py evaluate"
+      "command": "python scripts/tasks.py dev-evaluate"
     },
     {
       "claim": "Fairness and constraints",
@@ -93,7 +103,7 @@
     {
       "claim": "Comparison plot",
       "evidence": "figures/comparison_burned_area.png",
-      "command": "python scripts/tasks.py evaluate"
+      "command": "python scripts/tasks.py dev-evaluate"
     },
     {
       "claim": "Application and core provenance gate",

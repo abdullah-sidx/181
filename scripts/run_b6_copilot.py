@@ -77,7 +77,7 @@ def main() -> int:
             seed_info={"split_rule": "hold out entire second_spot_fire scenario", "train_rows": len(train_sft),
                        "val_rows": len(val_sft), "training_only_seeds": list(map(int, extra["paired_decisions"]))},
             config_paths=[ROOT / "configs" / name for name in
-                          ("adaption.yaml", "scenarios.yaml", "sim.yaml", "units.yaml")],
+                          ("adaption.yaml", "scenarios.yaml", "sim.yaml", "units_dev/units.yaml")],
         ),
         "input_logs_count": len(records),
         "train_jsonl": "docs/adaption/use_b_copilot_train.jsonl",

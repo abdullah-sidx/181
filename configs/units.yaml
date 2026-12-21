@@ -61,3 +61,13 @@ default_fleet:
   - id: "U5"
     type: "unit_gamma_line"
     start_frac: [0.62, 0.62]
+
+# Organizer roster overrides the development fixture for Blackout.
+blackout:
+  source: resources
+  columns: [unit_id, start_cell, speed_m_per_min, capacity_cells, cooldown_min]
+  step_minutes: 10
+  cell_metres: 100
+  assumption: true
+  action: single_cell_knockdown
+  refill: false

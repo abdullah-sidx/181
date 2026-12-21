@@ -1,4 +1,4 @@
-﻿"""Isolated integration fixture. Never reads or writes the organizer directory."""
+"""Isolated integration fixture. Never reads or writes the organizer directory."""
 import json
 from pathlib import Path
 
@@ -96,7 +96,7 @@ def main():
                               seed=22, n_steps=min(48,wx.n_steps), units=fleet)
         rows.append(episode.metrics_dict())
     meta = build_results_metadata(data_provenance="dev", seed_info={"seed":22, "ensemble":4},
-                                  config_paths=[CFG, *[ROOT / f"configs/{k}.yaml" for k in ("sim","units","scenarios")]])
+                                  config_paths=[CFG, *[ROOT / f"configs/{k}.yaml" for k in ("sim","units_dev/units","scenarios")]])
     meta.update(repairs=repairs, fixture_only=True, source_shape=cfg["shape"], shape=world.shape,
                 n_weather=wx.n_steps, ignition=start, expected_area_cells=float(risk.sum()), episodes=rows)
     (ROOT / "results/swap_rehearsal.json").write_text(json.dumps(meta,indent=2),encoding="utf8")

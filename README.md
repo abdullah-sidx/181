@@ -179,7 +179,7 @@ The grid permits at most 10.0 m/min along a cardinal axis. Anderson's illustrati
 
 ### Data Quality & Chaos-Cleaning Report
 
-- Source report: `results/data_quality_report.json` (`data_provenance: "dev"`)
+- Source report: `results/dev_data_quality_report.json` (`data_provenance: "dev"`)
 - Fault injection converted 120 source rows to 130. Cleaning returned 120. Row count recovery alone does not guarantee value recovery.
 - Mock swap repairs = `{'duplicates': 1, 'weather_imputations': 2, 'missing_elevation': 1}`. [Rehearsal instructions](docs/CORE_DATA_SWAP.md).
 <!-- END:EVIDENCE -->

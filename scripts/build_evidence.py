@@ -295,13 +295,13 @@ def render_evidence_markdown() -> str:
                   f"Anderson's illustrative short-grass case at {rate['wind_mph']} mph and {rate['moisture_pct']}% moisture "
                   f"reaches {rate['reference_m_min']:.1f} m/min. The engine cannot represent that regime. "
                   "This illustrates a resolution limit. Fuel conditions differ between cases.", ""])
-    dqr = _load("data_quality_report.json")
+    dqr = _load("dev_data_quality_report.json")
     if dqr:
         cr = dqr.get("chaos_cleaning_report", {})
         lines.extend([
             "### Data Quality & Chaos-Cleaning Report",
             "",
-            f"- Source report: `results/data_quality_report.json` (`data_provenance: \"{dqr.get('data_provenance', '?')}\"`)",
+            f"- Source report: `results/dev_data_quality_report.json` (`data_provenance: \"{dqr.get('data_provenance', '?')}\"`)",
             f"- Fault injection converted {cr['clean_rows']} source rows to {cr['messy_rows']}. Cleaning returned {cr['cleaned_rows']}. "
             "Row count recovery alone does not guarantee value recovery.",
             f"- Mock swap repairs = `{_load('swap_rehearsal.json')['repairs']}`. [Rehearsal instructions](docs/CORE_DATA_SWAP.md).",

@@ -61,3 +61,10 @@ observations adapted:
 .PHONY: rehearse physics visuals
 rehearse physics visuals:
 	$(PYTHON) scripts/tasks.py $@
+
+.PHONY: blackout kernel dispatch forecast dev-data
+blackout kernel dispatch forecast dev-data:
+	$(PYTHON) scripts/tasks.py $@
+.PHONY: dev-train dev-evaluate
+dev-train dev-evaluate:
+	$(PYTHON) scripts/tasks.py $@

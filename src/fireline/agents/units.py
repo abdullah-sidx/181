@@ -15,7 +15,7 @@ import yaml
 
 from fireline.contracts import UnitSpec
 
-DEFAULT_UNITS_CONFIG_PATH = Path(__file__).resolve().parents[3] / "configs" / "units.yaml"
+DEFAULT_UNITS_CONFIG_PATH = Path(__file__).resolve().parents[3] / "configs" / "units_dev" / "units.yaml"
 
 
 @dataclass

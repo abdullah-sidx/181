@@ -1,0 +1,375 @@
+{
+  "schema_version": "1.0.0",
+  "data_provenance": "dev",
+  "generated_at": "2026-12-20T02:04:08.579131+00:00",
+  "git_commit": "d780124",
+  "seed_info": {
+    "devworld_seed": 20261219,
+    "chaos_seed": 1337
+  },
+  "config_hash": "dae29136c89b",
+  "world_profile": {
+    "aspect_rad": {
+      "shape": [
+        64,
+        64
+      ],
+      "dtype": "float64",
+      "nan_count": 0,
+      "min": 0.0008,
+      "max": 6.283,
+      "mean": 3.4998
+    },
+    "asset_value": {
+      "shape": [
+        64,
+        64
+      ],
+      "dtype": "float64",
+      "nan_count": 0,
+      "min": 0.0,
+      "max": 85.0,
+      "mean": 4.625
+    },
+    "elevation": {
+      "shape": [
+        64,
+        64
+      ],
+      "dtype": "float64",
+      "nan_count": 0,
+      "min": 180.05,
+      "max": 502.43,
+      "mean": 299.9915
+    },
+    "flammable": {
+      "shape": [
+        64,
+        64
+      ],
+      "dtype": "bool",
+      "true_count": 3884,
+      "true_fraction": 0.9482
+    },
+    "fuel_load": {
+      "shape": [
+        64,
+        64
+      ],
+      "dtype": "float64",
+      "nan_count": 0,
+      "min": 0.0,
+      "max": 4.5,
+      "mean": 1.6984
+    },
+    "fuel_type": {
+      "shape": [
+        64,
+        64
+      ],
+      "dtype": "int32",
+      "nan_count": 0,
+      "min": 0.0,
+      "max": 4.0,
+      "mean": 1.7224
+    },
+    "moisture": {
+      "shape": [
+        64,
+        64
+      ],
+      "dtype": "float64",
+      "nan_count": 0,
+      "min": 0.04,
+      "max": 1.0,
+      "mean": 0.2833
+    },
+    "rel_humidity": {
+      "shape": [
+        72
+      ],
+      "dtype": "float64",
+      "nan_count": 0,
+      "min": 23.58,
+      "max": 59.61,
+      "mean": 35.9983
+    },
+    "road_mask": {
+      "shape": [
+        64,
+        64
+      ],
+      "dtype": "bool",
+      "true_count": 72,
+      "true_fraction": 0.0176
+    },
+    "slope_rad": {
+      "shape": [
+        64,
+        64
+      ],
+      "dtype": "float64",
+      "nan_count": 0,
+      "min": 0.0002,
+      "max": 0.2137,
+      "mean": 0.066
+    },
+    "temp_c": {
+      "shape": [
+        72
+      ],
+      "dtype": "float64",
+      "nan_count": 0,
+      "min": 22.8,
+      "max": 34.39,
+      "mean": 30.5181
+    },
+    "water_mask": {
+      "shape": [
+        64,
+        64
+      ],
+      "dtype": "bool",
+      "true_count": 140,
+      "true_fraction": 0.0342
+    },
+    "wind_dir_deg": {
+      "shape": [
+        72
+      ],
+      "dtype": "float64",
+      "nan_count": 0,
+      "min": 217.3,
+      "max": 323.48,
+      "mean": 284.9885
+    },
+    "wind_speed_ms": {
+      "shape": [
+        72
+      ],
+      "dtype": "float64",
+      "nan_count": 0,
+      "min": 4.014,
+      "max": 9.97,
+      "mean": 7.6362
+    }
+  },
+  "features_keys": [
+    "aspect_rad",
+    "curvature",
+    "dist_to_road_m",
+    "dist_to_water_m",
+    "dryness_index",
+    "fuel_load",
+    "slope_rad",
+    "wind_u_ms",
+    "wind_v_ms"
+  ],
+  "ignition_parse_report": {
+    "encoding": "utf-8-sig",
+    "region_headers_seen": [
+      {
+        "line": 1,
+        "region": "Bejaia Region Dataset"
+      },
+      {
+        "line": 126,
+        "region": "Sidi-Bel Abbes Region Dataset"
+      }
+    ],
+    "header_rows_skipped": 2,
+    "blank_rows_skipped": 1,
+    "merged_token_repairs": [
+      {
+        "line": 171,
+        "col_index": 9,
+        "original": "14.6 9",
+        "split_into": [
+          "14.6",
+          "9"
+        ]
+      }
+    ],
+    "malformed_rows_dropped": [],
+    "rows_parsed": 244
+  },
+  "ignition_clean_report": {
+    "rows_in": 244,
+    "header_renames": {},
+    "unit_inferences": {
+      "temp_c": {
+        "unit": "C",
+        "reason": "config_override"
+      },
+      "wind_speed_ms": {
+        "unit": "km/h",
+        "reason": "config_override"
+      },
+      "rel_humidity_pct": {
+        "unit": "pct",
+        "reason": "range_0_100"
+      }
+    },
+    "repairs": {
+      "nodata_tokens_replaced": 0,
+      "inline_unit_conversions": 0,
+      "mixed_dates_normalized": 0,
+      "swapped_lat_lon_fixed": 0,
+      "exact_duplicates_removed": 0,
+      "near_duplicates_removed": 0,
+      "outliers_replaced_with_median": 0,
+      "missing_values_imputed_median": 0,
+      "labels_normalized": 244
+    },
+    "missing_before": {
+      "temp_c": 0,
+      "rel_humidity_pct": 0,
+      "wind_speed_ms": 0,
+      "rain_mm": 0,
+      "ffmc": 0,
+      "dmc": 0,
+      "dc": 0,
+      "isi": 0,
+      "bui": 0,
+      "fwi": 0
+    },
+    "missing_after": {
+      "temp_c": 0,
+      "rel_humidity_pct": 0,
+      "wind_speed_ms": 0,
+      "rain_mm": 0,
+      "ffmc": 0,
+      "dmc": 0,
+      "dc": 0,
+      "isi": 0,
+      "bui": 0,
+      "fwi": 0
+    },
+    "rows_out": 244
+  },
+  "ignition_profile_clean": {
+    "name": "algerian_cleaned",
+    "rows": 244,
+    "cols": 17,
+    "columns": [
+      "day",
+      "month",
+      "year",
+      "temp_c",
+      "rel_humidity_pct",
+      "wind_speed_ms",
+      "rain_mm",
+      "ffmc",
+      "dmc",
+      "dc",
+      "isi",
+      "bui",
+      "fwi",
+      "label_raw",
+      "region",
+      "date",
+      "label"
+    ],
+    "exact_duplicates": 0,
+    "missing_counts": {
+      "day": 0,
+      "month": 0,
+      "year": 0,
+      "temp_c": 0,
+      "rel_humidity_pct": 0,
+      "wind_speed_ms": 0,
+      "rain_mm": 0,
+      "ffmc": 0,
+      "dmc": 0,
+      "dc": 0,
+      "isi": 0,
+      "bui": 0,
+      "fwi": 0,
+      "label_raw": 0,
+      "region": 0,
+      "date": 0,
+      "label": 0
+    },
+    "missing_pct": {
+      "day": 0.0,
+      "month": 0.0,
+      "year": 0.0,
+      "temp_c": 0.0,
+      "rel_humidity_pct": 0.0,
+      "wind_speed_ms": 0.0,
+      "rain_mm": 0.0,
+      "ffmc": 0.0,
+      "dmc": 0.0,
+      "dc": 0.0,
+      "isi": 0.0,
+      "bui": 0.0,
+      "fwi": 0.0,
+      "label_raw": 0.0,
+      "region": 0.0,
+      "date": 0.0,
+      "label": 0.0
+    },
+    "outlier_counts": {
+      "temp_c": 0,
+      "rel_humidity_pct": 0,
+      "wind_speed_ms": 0,
+      "rain_mm": 0
+    }
+  },
+  "chaos_cleaning_report": {
+    "clean_rows": 120,
+    "messy_rows": 130,
+    "cleaned_rows": 120,
+    "row_recovery_rate": 1.0,
+    "loader_meta": {
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "rows": 130
+    },
+    "faults_injected": {
+      "missing_injected": 8,
+      "exact_duplicates_injected": 6,
+      "near_duplicates_injected": 4,
+      "temp_unit_f_or_k_injected": 16,
+      "wind_unit_kmh_or_mph_injected": 16,
+      "mixed_dates_injected": 18,
+      "swapped_lat_lon_injected": 10,
+      "outliers_injected": 8
+    },
+    "unit_inferences": {
+      "temp_c": {
+        "unit": "C",
+        "reason": "inferred_from_range(median=28.8,max=41.3)"
+      },
+      "wind_speed_ms": {
+        "unit": "m/s",
+        "reason": "inferred_from_range(p95=13.0,max=13.7)"
+      },
+      "rel_humidity_pct": {
+        "unit": "pct",
+        "reason": "range_0_100"
+      }
+    },
+    "header_renames": {
+      "Obs_Date": "date",
+      " Temperature ": "temp_c",
+      "RH_PCT": "rel_humidity_pct",
+      "Wind ": "wind_speed_ms",
+      "Precip_mm": "rain_mm",
+      "Latitude": "lat",
+      "Longitude": "lon",
+      "Classes  ": "label_raw"
+    },
+    "repairs": {
+      "nodata_tokens_replaced": 8,
+      "inline_unit_conversions": 26,
+      "mixed_dates_normalized": 18,
+      "swapped_lat_lon_fixed": 10,
+      "exact_duplicates_removed": 6,
+      "near_duplicates_removed": 4,
+      "outliers_replaced_with_median": 8,
+      "missing_values_imputed_median": 8,
+      "labels_normalized": 130
+    }
+  }
+}

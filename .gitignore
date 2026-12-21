@@ -54,3 +54,9 @@ scratch/
 #   figures/*.gif
 #   data/processed/*
 #   docs/adaption/*
+
+PS1_THE_BLACKOUT_*.zip
+PS1_THE_BLACKOUT_*.pdf
+data/raw/core/*.csv
+data/raw/bonus/
+data/processed/blackout/

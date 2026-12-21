@@ -23,3 +23,10 @@
 - 07:40 · Clean-clone all and verify passed. Scores and every paired episode reproduced. Timing varied as expected. Refreshed outputs from this build. Matched input hashes across checkouts and confirmed that editing a temporary transfer config invalidated only the satellite and shape reports. The final gate still requires organizer data.
 - 09:02 · Stopped the overnight monitor and temporary power helper at handoff. Checked every fleet and dispatch option in the browser replay. Organizer folder still empty.
 - 09:08 · Found missing machine learning and Parquet dependencies in the setup files. Installed the corrected requirements in an isolated Python environment. Updated the README and confirmed that the final check still rejects development evidence.
+
+## 22 December 2026 IST · Blackout
+- 00:56 · India Standard Time confirmed. 23h 02m to development close. Freeze at 23:45. Pushed checkpoint-pre-blackout after verification. ZIP and PDF found at project root. No new service run because the approval field is blank.
+- 00:58 · Scheduled local freeze for 23:45 IST. Validated the source archive and inspected the organizer briefing. Keep all released tables local.
+- 01:01 · Cleaned all ten inputs and fitted a transition model with disjoint scenario groups. Quick shape check exposed a north–south mismatch. Included both response signs in the CAL01 calibration grid. Documented results will include that exploratory choice.
+- 01:05 · Initial global filter suffered particle collapse. Localized weights and resampling. Fixed reuse of an obsolete quick calibration file. Confirmed future-packet poisoning leaves output bytes unchanged.
+- 01:09 · A trial left most units stationary during the first ignition. All active policies now approach the known ignition when no additional targets are visible. Quick dispatch covers all dropout levels. Movement and capacity regressions passed.

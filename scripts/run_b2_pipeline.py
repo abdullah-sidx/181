@@ -3,7 +3,7 @@
 Generates dev world + weather (`data/processed/world_dev.npz` + `.meta.json`),
 engineered features (`data/processed/features_dev.npz`), cleans the real cached
 UCI Algerian Forest Fires CSV (`data/processed/algerian_cleaned.parquet`),
-runs the chaos-cleaning round-trip, and writes `results/data_quality_report.json`
+runs the chaos-cleaning round-trip, and writes `results/dev_data_quality_report.json`
 plus `docs/DATA_QUALITY.md`.
 """
 
@@ -115,7 +115,7 @@ def main() -> int:
         f"(ref={len(clean_ref)}, recovery={row_recovery}, loader={messy_art.meta})"
     )
 
-    # 5. Write data_quality_report.json + docs/DATA_QUALITY.md
+    # 5. Write dev_data_quality_report.json + docs/DATA_QUALITY.md
     report = {
         **build_provenance_meta(
             data_provenance=str(cfg.get("data_provenance", "dev")),
@@ -131,7 +131,7 @@ def main() -> int:
         ),
         "chaos_cleaning_report": chaos_summary,
     }
-    out_json = REPO_ROOT / "results" / "data_quality_report.json"
+    out_json = REPO_ROOT / "results" / "dev_data_quality_report.json"
     out_json.parent.mkdir(parents=True, exist_ok=True)
     out_json.write_text(json.dumps(report, indent=2, default=str) + "\n", encoding="utf-8")
     out_md = REPO_ROOT / "docs" / "DATA_QUALITY.md"

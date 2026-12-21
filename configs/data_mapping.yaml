@@ -114,3 +114,24 @@ world_roles:
   road_mask: "data/raw/dev/road_mask.npy"
   water_mask: "data/raw/dev/water_mask.npy"
   weather: "data/raw/dev/weather_dev.csv"
+
+blackout:
+  archive: PS1_THE_BLACKOUT_Wind_Shift_Datasets.zip
+  sha256: ecc1ed79b0552878ba48b84152e3237c7b8b811c6aa6060655dc225bc7123e08
+  core: [terrain, weather, historical_transitions, resources]
+  bonus: [scenario_catalog, checkpoints, sensor_sources, thermal_packets, weather_packets, calibration_truth]
+  cover: {rock: 0, grass: 1, shrub: 2, forest: 3}
+  targets: [burning_now, affected_now, new_affected_3, new_affected_6]
+  features: [fuel_density, moisture, slope_deg, wind_toward_target_ms, distance_m]
+  sentinel: -999
+  assumptions:
+    hour_zero_step: 0
+    max_wind_ms: 40
+    wrap_tolerance_deg: 20
+    temperature_range: [-50, 60]
+    north_responses: [1, -1]
+    duration_steps: [4, 5, 6]
+    spread_scales: [0.8, 0.9, 0.95, 1.0, 1.1]
+    forecast_shift_probability: 0.25
+    asset_proxy: uniform_burnable
+    density_to_load: 1

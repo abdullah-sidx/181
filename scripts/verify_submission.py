@@ -35,7 +35,7 @@ REQUIRED_META_KEYS = {
 }
 
 REQUIRED_RESULTS = [
-    "observations.json", "physics.json", "swap_rehearsal.json", "pilot.json",
+    "kernel.json", "observations.json", "physics.json", "swap_rehearsal.json", "pilot.json",
     "comparison.json",
     "ablations.json",
     "sensitivity.json",
@@ -59,6 +59,9 @@ def _check_results_metadata(errors: list[str]) -> bool:
     core_dir = ROOT / "data" / "raw" / "core"
     core_files = [p for p in core_dir.rglob("*") if p.is_file() and p.name != ".gitkeep" and p.stat().st_size]
     has_core_data = len(core_files) > 0
+    # A portable checkout includes the inventory and derived reports, not raw organizer data.
+    inventory = json.loads((RESULTS / "data_quality_report.json").read_text(encoding="utf8"))
+    has_core_data |= bool(inventory.get("archive_sha256") and len(inventory.get("files", {})) == 10)
 
     ok = True
     for fname in REQUIRED_RESULTS:
@@ -86,7 +89,7 @@ def _check_input_hashes(errors: list[str]) -> None:
     """Check inputs for active experiments. The historical pilot retains its own revision."""
     from fireline.contracts import compute_config_hash
 
-    dispatch = ["configs/sim.yaml", "configs/scenarios.yaml", "configs/units.yaml"]
+    dispatch = ["configs/sim.yaml", "configs/scenarios.yaml", "configs/units_dev/units.yaml"]
     transfer = ["configs/transfer.yaml", "configs/sim.yaml"]
     inputs = {
         "comparison": dispatch, "ablations": dispatch, "sensitivity": dispatch,

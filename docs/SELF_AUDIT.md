@@ -9,11 +9,11 @@ Subjective engineering estimates out of ten, comparing checkpoint-pre-overnight 
 | Data integration | 6 | 7 | [swap_rehearsal.json](../results/swap_rehearsal.json) | rehearse | 72 weather steps | Organizer files missing |
 | Predictive validation | 5 | 7 | [observations.json](../results/observations.json) | observations | AP 0.0574, Brier 0.0072294 | Probability error exceeds persistence |
 | Simulation consistency | 6 | 6 | [physics.json](../results/physics.json) | physics | Axis ratio 0.96 vs 4.15 | Wind elongation too weak |
-| Multi-unit coordination | 6 | 8 | [comparison.json](../results/comparison.json) | evaluate | Shift decision p95 42.0 ms | No route network |
-| Burned area and containment | 6 | 6 | [comparison.json](../results/comparison.json) | evaluate | Spot 1238.8 ha, 100.0% censored | Failure to contain secondary starts |
-| Resources and travel | 6 | 7 | [comparison.json](../results/comparison.json) | evaluate | Spot travel 42.3 km | Longer trips under stress |
-| Adaptation to weather | 5 | 7 | [comparison.json](../results/comparison.json) | evaluate | Shift area 136.7 ha | Persistence misses sudden changes |
-| Functional implementation | 7 | 8 | [sensitivity.json](../results/sensitivity.json) | evaluate | 4 resource axes | Replay choices precomputed |
+| Multi-unit coordination | 6 | 8 | [comparison.json](../results/comparison.json) | dev-evaluate | Shift decision p95 42.0 ms | No route network |
+| Burned area and containment | 6 | 6 | [comparison.json](../results/comparison.json) | dev-evaluate | Spot 1238.8 ha, 100.0% censored | Failure to contain secondary starts |
+| Resources and travel | 6 | 7 | [comparison.json](../results/comparison.json) | dev-evaluate | Spot travel 42.3 km | Longer trips under stress |
+| Adaptation to weather | 5 | 7 | [comparison.json](../results/comparison.json) | dev-evaluate | Shift area 136.7 ha | Persistence misses sudden changes |
+| Functional implementation | 7 | 8 | [sensitivity.json](../results/sensitivity.json) | dev-evaluate | 4 resource axes | Replay choices precomputed |
 | Adaption data optimization | 4 | 7 | [adaption_ignition.json](../results/adaption_ignition.json) | adapted | 183 rows parsed | No improvement over serialization |
 | Synthetic generation | 3 | 4 | [adaption_copilot.json](../results/adaption_copilot.json) | copilot | Invent failed, local trials added 630 actions per arm | No Invent output or gain over original accuracy |
 | Training and fine-tuning | 2 | 4 | [adaption_copilot.json](../results/adaption_copilot.json) | copilot | 325 local training actions | No authorized AutoScientist quote |

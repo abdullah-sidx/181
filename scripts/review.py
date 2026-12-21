@@ -1,18 +1,20 @@
-﻿"""Evidence registry and a transparent, subjective rubric for the checkpoint."""
+"""Evidence registry and a transparent, subjective rubric for the checkpoint."""
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = {
-    "Paired area, containment, assets, resources, timing and travel": ("evaluate", "comparison.json"),
-    "Marginal value of dispatch components": ("evaluate", "ablations.json"),
-    "Resource envelope and break-even samples": ("evaluate", "sensitivity.json"),
+    "Grouped transition probabilities and CAL01 simulation": ("kernel", "kernel.json"),
+    "Paired area, containment, assets, resources, timing and travel": ("dev-evaluate", "comparison.json"),
+    "Marginal value of dispatch components": ("dev-evaluate", "ablations.json"),
+    "Resource envelope and break-even samples": ("dev-evaluate", "sensitivity.json"),
     "Pilot selection before the water correction": ("pilot", "pilot.json"),
     "Shape and spread limits": ("physics", "physics.json"),
     "Daily detection transfer": ("observations", "observations.json"),
-    "Fire-day discrimination and Brier intervals": ("train", "ml_metrics.json"),
-    "Simulated footprint scores": ("train", "ml_propagation.json"),
+    "Fire-day discrimination and Brier intervals": ("dev-train", "ml_metrics.json"),
+    "Simulated footprint scores": ("dev-train", "ml_propagation.json"),
     "Data repairs": ("data", "data_quality_report.json"),
+    "Historical development cleaning": ("dev-data", "dev_data_quality_report.json"),
     "Mock layout conversion and intervention smoke run": ("rehearse", "swap_rehearsal.json"),
     "Cached service grades and rewritten prompts": ("copilot", "adaption_smoke.json"),
     "Frozen validation and paired rewrite effects": ("adapted", "adaption_ignition.json"),
@@ -38,10 +40,10 @@ def registry():
         entries.append(item)
     for claim, path, task in [
         ("Offline interactive incident comparison", "figures/replay.html", "replay"),
-        ("Decision trace", "results/decision_logs/second_spot_fire_2000.jsonl", "evaluate"),
+        ("Decision trace", "results/decision_logs/second_spot_fire_2000.jsonl", "dev-evaluate"),
         ("Fairness and constraints", "tests/test_agents_fairness.py", "test"),
         ("Numerical invariants and water dose", "tests/test_sim_properties.py", "test"),
-        ("Comparison plot", "figures/comparison_burned_area.png", "evaluate"),
+        ("Comparison plot", "figures/comparison_burned_area.png", "dev-evaluate"),
         ("Application and core provenance gate", "scripts/verify_submission.py", "verify"),
         ("Reviewer estimates", "docs/SELF_AUDIT.md", "evidence"),
     ]:

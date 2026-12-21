@@ -6,15 +6,15 @@ Usage:
 Targets:
     setup     Install dependencies and editable package
     data      Run Lane B data audit, cleaning, alignment, and world export
-    train     Run Lane B ignition / propagation ML training
+    train     Fit the core transition kernel and calibrate on CAL01
     simulate  Run Lane A fire simulation smoke / scenario rollouts
-    evaluate  Run Lane A evaluation, ablations, sensitivity, and figures
+    evaluate  Run core dispatch and paired twin experiments
     copilot   Build Use B Copilot JSONL split, fallback briefings & metrics
     evidence  Inject results/*.json metrics into README.md and rebuild STATUS.md
     test      Run pytest test suite
     verify    Run submission self-audit (scripts/verify_submission.py)
     profile   Profile raw dataset directory (--path <dir>)
-    all       Run end-to-end pipeline: data -> train -> simulate -> evaluate -> copilot -> evidence -> test
+    all       Rebuild the organizer experiments, evidence and tests
 """
 
 from __future__ import annotations
@@ -76,6 +76,10 @@ def cmd_setup(_args: argparse.Namespace) -> int:
 
 
 def cmd_data(_args: argparse.Namespace) -> int:
+    return _run([sys.executable, "-m", "fireline.blackout", "data"])
+
+
+def cmd_dev_data(_args: argparse.Namespace) -> int:
     return _run_module_or_script(
         script="scripts/run_b2_pipeline.py",
         module="fireline.data.pipeline",
@@ -155,27 +159,10 @@ def cmd_profile(args: argparse.Namespace) -> int:
 
 
 def cmd_all(args: argparse.Namespace) -> int:
-    steps = [
-        ("data", cmd_data),
-        ("train", cmd_train),
-        ("simulate", cmd_simulate),
-        ("evaluate", cmd_evaluate),
-        ("copilot", cmd_copilot),
-        ("replay", lambda _: _run([sys.executable, "-m", "fireline.viz.replay", "second_spot_fire", "2000"])),
-        ("observations", lambda _: _run([sys.executable, "-m", "fireline.ml.observations"])),
-        ("physics", lambda _: _run([sys.executable, "-m", "fireline.evaluation.ellipse"])),
-        ("rehearse", lambda _: _run([sys.executable, "-m", "fireline.data.rehearsal"])),
-        ("adapted", lambda _: _run([sys.executable, "scripts/run_b4_use_a.py", "--cached"])),
-        ("evidence", cmd_evidence),
-        ("test", cmd_test),
-    ]
-    for name, fn in steps:
-        print(f"[tasks] === step: {name} ===", flush=True)
-        rc = fn(args)
-        if rc != 0:
-            print(f"[tasks] step '{name}' failed with exit code {rc}", file=sys.stderr)
-            return rc
-    return 0
+    rc = _run([sys.executable, "-m", "fireline.blackout", "blackout"])
+    if rc:
+        return rc
+    return cmd_evidence(args) or cmd_test(args)
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -189,6 +176,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     for name in ("rehearse", "physics", "observations", "visuals"):
         sub.add_parser(name)
+    for name in ("blackout", "kernel", "dispatch", "forecast"):
+        sub.add_parser(name).add_argument("--quick", action="store_true")
+    sub.add_parser("dev-data")
+    sub.add_parser("dev-train")
+    sub.add_parser("dev-evaluate").add_argument("--quick", action="store_true")
     sub.add_parser("adapted")
     sub.add_parser("pilot")
     sub.add_parser("watch").add_argument("--polls", type=int, default=1)
@@ -214,6 +206,18 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if not hasattr(args, "extra"):
         args.extra = []
+    if args.target == "dev-evaluate":
+        return cmd_evaluate(args)
+    if args.target == "dev-train":
+        return cmd_train(args)
+    if args.target == "evaluate":
+        args.target = "dispatch"
+    if args.target == "train":
+        args.target, args.quick = "kernel", False
+    if args.target == "dev-data":
+        return cmd_dev_data(args)
+    if args.target in ("blackout", "kernel", "dispatch", "forecast"):
+        return _run([sys.executable, "-m", "fireline.blackout", args.target] + (["--quick"] if args.quick else []))
     modules = {"physics": "evaluation.ellipse", "rehearse": "data.rehearsal", "visuals": "viz.export_gif"}
     if args.target in modules:
         return _run([sys.executable, "-m", "fireline." + modules[args.target]])

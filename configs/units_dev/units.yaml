@@ -1,0 +1,63 @@
+# FIRELINE generic firefighting unit definitions
+# Rule (ADDENDUM_DATA_PHASES.md):
+# - Define >= 3 generic dummy unit types flagged assumption: true.
+# - Never hardcode unit type names or parameters in Python code.
+# - Replace values and set assumption: false only after organiser core specs arrive (hour 12+).
+
+schema_version: "1.0.0"
+
+unit_types:
+  unit_alpha_fast:
+    speed_cells_per_step: 8.0
+    water_capacity: 8.0
+    cooldown_steps: 2
+    suppression_radius_cells: 1.5
+    suppression_strength: 0.75
+    can_build_firebreak: false
+    firebreak_cells_per_step: 0
+    refill_per_step: 0.0
+    assumption: true
+    description: "Generic fast, light-capacity rapid-response placeholder unit."
+
+  unit_beta_heavy:
+    speed_cells_per_step: 3.5
+    water_capacity: 20.0
+    cooldown_steps: 1
+    suppression_radius_cells: 2.0
+    suppression_strength: 0.90
+    can_build_firebreak: false
+    firebreak_cells_per_step: 0
+    refill_per_step: 0.0
+    assumption: true
+    description: "Generic slower, high-capacity suppression placeholder unit."
+
+  unit_gamma_line:
+    speed_cells_per_step: 2.5
+    water_capacity: 12.0
+    cooldown_steps: 1
+    suppression_radius_cells: 1.2
+    suppression_strength: 0.65
+    can_build_firebreak: true
+    firebreak_cells_per_step: 2
+    refill_per_step: 0.0
+    assumption: true
+    description: "Generic containment/firebreak-capable placeholder unit."
+
+# Default development fleet composition (positions are fractional [row, col]
+# scaled to world.shape so fleet works cleanly across grid sizes).
+default_fleet:
+  - id: "U1"
+    type: "unit_alpha_fast"
+    start_frac: [0.25, 0.78]
+  - id: "U2"
+    type: "unit_beta_heavy"
+    start_frac: [0.50, 0.76]
+  - id: "U3"
+    type: "unit_beta_heavy"
+    start_frac: [0.70, 0.78]
+  - id: "U4"
+    type: "unit_gamma_line"
+    start_frac: [0.40, 0.62]
+  - id: "U5"
+    type: "unit_gamma_line"
+    start_frac: [0.62, 0.62]
