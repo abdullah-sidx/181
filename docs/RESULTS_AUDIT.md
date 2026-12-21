@@ -35,3 +35,9 @@ Area includes every cell ever ignited. Unfinished runs contribute the horizon to
 ## Statistics
 
 Historical classifier intervals resample entire historical scenario groups. Checkpoint intervals resample square spatial blocks, retaining tied scores. We report average precision, ROC AUC, Brier, clipped natural-log loss, expected calibration error, F1 and IoU. Dispatch intervals resample paired seeds separately for each weather scenario. These descriptive intervals condition on the selected configuration, with no multiplicity adjustment. Nearby blocks may remain correlated and shared seeds do not create independent weather regimes.
+
+## Competing estimators
+
+Run `python scripts/tasks.py studies` after preprocessing and kernel fitting. The [paired comparison](CORE_EVIDENCE.md#matched-estimators) uses a common causal packet stream. The grid filter propagates independent age marginals, applies a local Bayesian update and persists the last wind. Independence can inflate fire spread when nearby arrivals are correlated. The smoother reweights complete unresampled trajectories by tile. Because cells never reignite, the terminal age determines each past state. The particle filter resamples tiles when effective sample size falls.
+
+The smoother edges ahead on CAL01. Particles win under equal weighting of CAL01 and the twin suite. The twins reuse the simulator family, so this choice may favor particles. Training folds share terrain and incident history. Neither score establishes blind accuracy. The grid comparison also changes forecast uncertainty, so it measures the entire estimator package.

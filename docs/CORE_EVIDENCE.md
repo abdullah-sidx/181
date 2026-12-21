@@ -274,3 +274,15 @@ Full state includes nearest, static and oracle. Partial observations include obs
 | 25% | 0.05350 | 0.04490 | 0.03521 | 0.05602 |
 | 50% | 0.05268 | 0.04437 | 0.03503 | 0.05585 |
 | 75% | 0.05353 | 0.04621 | 0.03533 | 0.05692 |
+
+## Matched estimators
+
+Lower macro Brier wins. The selection rule assigns equal weight to CAL01 and the synthetic suite. Each case uses identical observations across methods.
+
+| Method | CAL01 | Synthetic twins | Combined |
+|---|---|---|---|
+| particle | 0.04493 | 0.04605 | 0.04549 |
+| smoother | 0.04404 | 0.05557 | 0.04981 |
+| grid | 0.12216 | 0.17647 | 0.14931 |
+
+Selected **particle** across 29 cases. See [case records](../results/estimators.json).

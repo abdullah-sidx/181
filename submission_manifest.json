@@ -2,6 +2,11 @@
   "schema_version": "1.0",
   "claims": [
     {
+      "claim": "Matched CAL01 and synthetic estimator comparison",
+      "evidence": "results/estimators.json",
+      "command": "python scripts/tasks.py studies"
+    },
+    {
       "claim": "Blind cell probabilities, CAL01 scores, model and sensor diagnostics",
       "evidence": "results/blackout.json",
       "command": "python scripts/tasks.py forecast"

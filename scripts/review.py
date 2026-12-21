@@ -4,6 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = {
+    "Matched CAL01 and synthetic estimator comparison": ("studies", "estimators.json"),
     "Blind cell probabilities, CAL01 scores, model and sensor diagnostics": ("forecast", "blackout.json"),
     "Counterfactual arrival replay and no-packet control": ("causality", "causality.json"),
     "Full-state and partial dispatch, regret, twin dropout and fleet traces": ("dispatch", "core_comparison.json"),
