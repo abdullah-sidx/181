@@ -158,6 +158,9 @@ def main():
     (ROOT / "scratch").mkdir(exist_ok=True)
     np.savez_compressed(ROOT / "scratch/study_arrays.npz", **cache)
     print(summary, winner)
+    from .stress import main as stress
+
+    stress()
 
 
 if __name__ == "__main__":

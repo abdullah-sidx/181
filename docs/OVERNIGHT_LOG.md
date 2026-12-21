@@ -38,3 +38,4 @@
 - 01:25 IST · Confirmed India Standard Time, UTC+05:30. Revised freeze to 22:30 and scheduled the 20:00 review. The earlier 23:45 plan is superseded.
 - 01:28 · Checked reachable history against all original data blobs. The release ZIP and CSVs were absent. Removed the previously tracked briefing from the current tree only. Added public checkout safeguards and full regeneration mode. Next compare state estimators without changing the frozen validation labels.
 - 01:32 IST - Matched particle, trajectory smoother and grid estimates. Retained particles on the combined score. Next stress sensor and wind assumptions.
+- 01:34 IST - Paired stress tests showed the largest loss under simultaneous forecast and sensor failures. Next evaluate calibration with held-out checkpoints.

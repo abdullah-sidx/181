@@ -2,6 +2,11 @@
   "schema_version": "1.0",
   "claims": [
     {
+      "claim": "Paired wind and sensor perturbations",
+      "evidence": "results/stress.json",
+      "command": "python scripts/tasks.py studies"
+    },
+    {
       "claim": "Matched CAL01 and synthetic estimator comparison",
       "evidence": "results/estimators.json",
       "command": "python scripts/tasks.py studies"

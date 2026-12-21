@@ -286,3 +286,15 @@ Lower macro Brier wins. The selection rule assigns equal weight to CAL01 and the
 | grid | 0.12216 | 0.17647 | 0.14931 |
 
 Selected **particle** across 29 cases. See [case records](../results/estimators.json).
+
+## Wind and sensor resilience
+
+Mean target Brier and paired change in macro Brier from the matched twin. Positive changes mean higher error. Intervals resample worlds.
+
+| Input | burning_now | affected_now | new_affected_3 | new_affected_6 | Change [95% interval] |
+|---|---|---|---|---|---|
+| matched | 0.04674 | 0.03751 | 0.03886 | 0.06109 | +0.00000 [+0.00000, +0.00000] |
+| rotated_forecast | 0.04674 | 0.03751 | 0.04111 | 0.06647 | +0.00191 [+0.00119, +0.00258] |
+| sensor_bias | 0.05010 | 0.04168 | 0.04120 | 0.06629 | +0.00377 [+0.00239, +0.00531] |
+| sector_outage | 0.05036 | 0.04182 | 0.04065 | 0.06568 | +0.00358 [+0.00193, +0.00548] |
+| combined | 0.05490 | 0.04741 | 0.04364 | 0.07430 | +0.00902 [+0.00714, +0.01117] |

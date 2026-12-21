@@ -24,3 +24,21 @@ def test_matched_replays():
         == min(study["summary"]["cal"], key=lambda a: sum(x[a] for x in study["summary"].values()))
         == "particle"
     )
+
+
+def test_stress_is_paired():
+    arms = json.loads((RESULTS / "stress.json").read_text())
+    twins = json.loads((RESULTS / "estimators.json").read_text())
+    reference = {
+        r["world_seed"]: r["brier"]["particle"] for r in twins["records"] if r["kind"] == "twin"
+    }
+    assert {r["world_seed"]: r["brier"]["matched"] for r in arms["records"]} == reference
+    for arm, result in arms["summary"].items():
+        mean = np.mean([r["brier"][arm] for r in arms["records"]], axis=0)
+        np.testing.assert_allclose(mean, result["mean"])
+        np.testing.assert_allclose(
+            mean.mean() - np.mean(list(reference.values())), result["delta"], atol=1e-12
+        )
+    np.testing.assert_allclose(
+        arms["summary"]["rotated_forecast"]["mean"][:2], arms["summary"]["matched"]["mean"][:2]
+    )

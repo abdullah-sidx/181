@@ -317,4 +317,9 @@ def details():
         [arm, f"{v:.5f}", f"{study['summary']['twin'][arm]:.5f}", f"{(v+study['summary']['twin'][arm])/2:.5f}"]
         for arm, v in study["summary"]["cal"].items()])
     lines += [f"Selected **{study['selected']}** across {len(study['records'])} cases. See [case records](../results/estimators.json).", ""]
+    stress = read("stress")
+    lines += ["## Wind and sensor resilience", "", "Mean target Brier and paired change in macro Brier from the matched twin. Positive changes mean higher error. Intervals resample worlds.", ""]
+    lines += table(["Input", *stress["targets"], "Change [95% interval]"], [
+        [arm,*[f"{v:.5f}" for v in x["mean"]], f"{x['delta']:+.5f} [{x['ci95'][0]:+.5f}, {x['ci95'][1]:+.5f}]"]
+        for arm,x in stress["summary"].items()])
     return "\n".join(lines)
