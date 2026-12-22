@@ -4,6 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = {
+    "Both-suite wind convention gate": ("conventions", "wind_conventions.json"),
     "Standard and reflected forecast wind ablation": ("studies", "wind_test.json"),
     "Adaption Invent profiles replayed on paired simulator worlds": ("studies", "invent_stress.json"),
     "Paired CAL01 improvement, fold trace and blind wind diagnostics": ("studies", "release_audit.json"),

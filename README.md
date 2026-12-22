@@ -12,7 +12,7 @@ FIRELINE reconstructs a wildfire from delayed, contradictory sensor readings. It
 
 ## Walking skeleton
 
-The submitted CSVs retain the **skeleton-v1** calibrated particle forecasts. The [estimator comparison](docs/CORE_EVIDENCE.md#matched-estimators) uses raw probabilities. The smoother scored better on CAL01 but worse on the synthetic twins. No replacement has demonstrated lower mean Brier on both leave-one-checkpoint-out CAL01 and matched twin experiments against the deployed skeleton. A better combined average alone cannot replace it.
+The submitted CSVs retain the **skeleton-v1** calibrated particle forecasts. The [estimator comparison](docs/CORE_EVIDENCE.md#matched-estimators) uses raw probabilities. The smoother scored better on CAL01 but worse on the synthetic twins. No replacement has demonstrated lower mean Brier on both leave-one-checkpoint-out CAL01 and matched twin experiments against the deployed skeleton. A better combined average alone cannot replace it. The [wind convention test](docs/WIND_CONVENTION.md) also retained the skeleton. No alternative cleared both paired confidence intervals. The fitted north-south reflection is specific to this benchmark.
 
 With authorized inputs, run `python scripts/tasks.py regenerate` before publication. This rebuilds all blind CSVs in temporary storage from the cleaned release and fitted kernel, refits the calibration temperature, and checks both sets against the approved hashes. A failed run preserves the submitted files. Run `python scripts/tasks.py verify` to validate the public checkout without raw files.
 

@@ -13,6 +13,11 @@
       "evidence": "results/panel_review.json"
     },
     {
+      "claim": "Both-suite wind convention gate",
+      "evidence": "results/wind_conventions.json",
+      "command": "python scripts/tasks.py conventions"
+    },
+    {
       "claim": "Standard and reflected forecast wind ablation",
       "evidence": "results/wind_test.json",
       "command": "python scripts/tasks.py studies"

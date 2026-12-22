@@ -167,7 +167,7 @@ def cmd_all(args: argparse.Namespace) -> int:
     rc = _run([sys.executable, "-m", "fireline.blackout", "blackout"])
     if rc:
         return rc
-    for module in ("studies", "demo", "panel"):
+    for module in ("studies", "conventions", "demo", "panel"):
         if module == "panel" and not (ROOT / "results/panel_review.json").exists():
             continue
         rc = _run([sys.executable, "-m", f"fireline.blackout.{module}"])
@@ -192,6 +192,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("studies")
     sub.add_parser("demo")
     sub.add_parser("regenerate")
+    sub.add_parser("conventions")
     sub.add_parser("edge-adaption")
     sub.add_parser("review").add_argument("--quick", action="store_true")
     for name in ("blackout", "kernel", "dispatch", "forecast"):
@@ -239,7 +240,7 @@ def main(argv: list[str] | None = None) -> int:
         return _run([sys.executable, "-m", "fireline.blackout", args.target] + (["--quick"] if args.quick else []))
     if args.target == "review":
         return _run([sys.executable, "-m", "fireline.blackout.panel"] + (["--quick"] if args.quick else []))
-    modules = {"edge-adaption":"blackout.edge_adaption","regenerate":"blackout.regenerate", "demo":"blackout.demo", "studies":"blackout.studies", "causality":"blackout.audit", "dashboard":"blackout.viewer", "physics": "evaluation.ellipse", "rehearse": "data.rehearsal", "visuals": "viz.export_gif"}
+    modules = {"conventions":"blackout.conventions","edge-adaption":"blackout.edge_adaption","regenerate":"blackout.regenerate", "demo":"blackout.demo", "studies":"blackout.studies", "causality":"blackout.audit", "dashboard":"blackout.viewer", "physics": "evaluation.ellipse", "rehearse": "data.rehearsal", "visuals": "viz.export_gif"}
     if args.target in modules:
         return _run([sys.executable, "-m", "fireline." + modules[args.target]])
     if args.target == "observations":

@@ -348,7 +348,8 @@ def build_root_status() -> None:
 
 
 def main() -> int:
-    from core_evidence import details, update_failures, transition_result
+    from core_evidence import details, update_failures, transition_result, wind_report
+    (ROOT / "docs/WIND_CONVENTION.md").write_text(wind_report(),encoding="utf8")
     (ROOT / "docs/ADAPTION_INTEGRATION.md").write_text(
         "# Adaption AI | Grouped transition holdout\n\n" + "\n".join(transition_result("../")), encoding="utf8")
     update_failures()

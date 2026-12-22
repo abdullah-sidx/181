@@ -386,3 +386,31 @@ def update_failures():
         [r["cut"],f"{r['macro']:.5f}",*[f"{v:.5f}" for v in r["brier"]],f"{r['bias_ha'][3]:+.1f}",r["peak"]["target"]] for r in rows])
     lines += ["<!-- end failures -->",end]
     path.write_text("\n".join(lines).rstrip()+"\n",encoding="utf8")
+
+def wind_report():
+    r = read("wind_conventions")
+    descriptions = {
+        "skeleton": "Flip north/south (current)",
+        "standard": "Standard compass from",
+        "flip_x": "Flip east/west only",
+        "swap_from_to": "Interpret from as to",
+        "math_from": "From east, counterclockwise",
+        "minus10": "Current with negative offset",
+        "plus10": "Current with positive offset",
+    }
+    def cell(row):
+        return f"{row['mean']:.6f} / {row['delta']:+.6f} [{row['ci95'][0]:+.6f}, {row['ci95'][1]:+.6f}]"
+    lines = ["# Wind convention decision", "",
+        "Retain skeleton-v1. No alternative lowers mean Brier with a paired 95% interval wholly below zero in both suites." if not r["eligible"] else "Passed the statistical gate: " + ", ".join(r["eligible"]),
+        "", "## Paired results", "",
+        "Entries show mean Brier across all targets, then change from the skeleton and the paired interval. Negative changes favor the alternative. Reproduce with `python scripts/tasks.py conventions` and `python scripts/tasks.py evidence`.", ""]
+    lines += table(["Hypothesis", "Sign, multiplier, offset (degrees)", "CAL01", "Synthetic twins"], [
+        [descriptions[a], ", ".join(map(str,settings)), cell(r["summary"]["cal"][a]),cell(r["summary"]["twin"][a])]
+        for a,settings in r["arms"].items()])
+    lines += ["## What changed in the test", "",
+        "The grid retains north at the top and east to the right. Multiply the reported angle by the multiplier and add the offset. For this transformed angle, the unit spread vector in row and column order is (sign times cosine, negative sine). Thus the skeleton itself is the vertical reflection of standard meteorological spread. The horizontal flip and the from/to swap are relative to standard. The offsets perturb the skeleton. No terrain or cell IDs move.",
+        "", "Unlike the earlier [rollout-only check](RESULTS_AUDIT.md#test-a-physical-forecast-direction), each candidate changes wind interpretation during both reconstruction and forecasting. All candidates reuse the same observations, seeds, duration, scale, sensor model and temperature within each case. Each CAL01 checkpoint is excluded from its own fitted parameters, including the nested calibration procedure. The candidate list is fixed and there is no retuning per arm.",
+        "", "Twin fires and synthetic packet values are generated once per seed under the original simulator. The scenario names identify weather and observation schedules. No submitted probability files or blind truth enter selection. The twins therefore test stability under a known generator and favor its convention. CAL01 is only one evolving incident.",
+        "", f"Paired percentile intervals use {r['seed_info']['draws']:,} draws. CAL01 resamples {r['seed_info']['block_side']} by {r['seed_info']['block_side']} spatial blocks while retaining each block's full time series. The second suite resamples whole twin worlds. These exploratory intervals do not account for multiple comparisons or refitting.",
+        "", "See [per-case scores](../results/wind_conventions.json) and [blind direction limitations](RESULTS_AUDIT.md#wind-and-front-direction). The fitted sign is benchmark-specific. It does not establish a physical mapping error.", ""]
+    return "\n".join(lines)

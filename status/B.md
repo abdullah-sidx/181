@@ -34,3 +34,4 @@ Public policy update · The organizer archive, raw directories and private cache
 
 13:32 IST - The scheduled status check initially failed under the windowless interpreter. Switched child checks to the pinned environment. Both the live status check and audit rehearsal passed without publication. Restored the evening trigger. Next complete the grouped evaluation when all rows are available.
 17:37 IST - Reconciled the local Adaption evaluation with origin. Added generated held-out results and intervals. No change to predictions. Next create a rollback tag before testing the wind hypotheses.
+17:43 IST - No replacement cleared both paired wind tests. Retained the skeleton and documented the benchmark limitation. Next confirm a clean portable checkout and keep the evening freeze scheduled.

@@ -1,6 +1,6 @@
 ﻿# Release operations
 
-The December 22 schedule uses India Standard Time. The Windows jobs run in the signed-in user's session. They call a local release guard using relative script arguments. The operating system stores the executable and working directory locally. The public repository contains no task registration export, local account, machine path or credential. Git authentication stays with the local credential manager.
+The December 22 schedule uses India Standard Time. The Windows jobs run in the signed-in user's session. They call a local release guard using relative script arguments. The operating system stores the executable and working directory locally. The public repository contains no task registration export, local account, machine path or credential. Git authentication stays with the local credential manager. After the freeze, all FIRELINE tasks remain disabled, even if a subsequent release check fails.
 
 | FIRELINE task | Schedule | Authority and repeat behavior |
 |---|---|---|
