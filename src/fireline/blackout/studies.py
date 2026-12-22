@@ -170,6 +170,9 @@ def main():
     from .failures import main as failures
 
     failures()
+    from .sanity import main as sanity
+
+    sanity()
 
 
 if __name__ == "__main__":

@@ -21,3 +21,5 @@ Public policy update · The organizer archive, raw directories and private cache
 06:06 IST - Isolated full regeneration at 0be8641 passed. Forecast CSVs matched byte for byte. All release reports matched except timing and revision metadata. Clean verification at 8b4434d passed without organizer data. Extended metadata checks to every result. Next scheduled status checkpoint at 07:25 IST, review at 20:00 and freeze at 22:30.
 
 06:10 IST - Walking skeleton ready before 08:00. Retained the calibrated particle CSVs because no alternative wins both evaluation suites. Regenerated all exports byte for byte with pinned packages. The local release jobs now repeat generation and check against skeleton-v1 before publication. Next time portable verification and confirm the remote tag.
+
+12:43 IST - Midday review completed on independent matched dispatch trials. Reserve saved charges but increased travel. Added paired spatial uncertainty, per-fold fitting records, wind counterfactuals and probability diagnostics. Next evaluate training-only Adaption output and secure the freeze job.

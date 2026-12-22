@@ -44,7 +44,7 @@ def verify():
     archive = ROOT / CFG["archive"]
     if archive.exists() and digest(archive) != CFG["sha256"]:
         raise ValueError("Source archive changed")
-    for name in ("estimators", "stress", "reliability", "failure_cases", "transition_control"):
+    for name in ("release_audit", "estimators", "stress", "reliability", "failure_cases", "transition_control"):
         read(name)
     if (RESULTS / "panel_review.json").exists():
         if read("panel_review")["pilot"]:

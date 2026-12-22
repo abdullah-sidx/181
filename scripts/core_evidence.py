@@ -28,6 +28,7 @@ def intro():
     metrics = b["macro_brier"]
     blind = b["files"]["blind_predictions_all.csv"]
     n = len(d["seed_info"]["seeds"])
+    confidence = read("release_audit")["relative_brier"]["ci95"]
     baseline = metrics["open"][1]
     belief = metrics["belief"][1]
     cal = d["summary"]["CAL01"]["0"]
@@ -41,7 +42,7 @@ def intro():
         f"- **Blind delivery** · {blind['rows']:,} probability rows across {len(a['proof'])} scenario checkpoints. "
         "All forecasts reproduced byte for byte after injecting delayed observations. The organizers supplied no blind labels.",
         f"- **CAL01 reconstruction** · Thermal assimilation reduced mean affected-state Brier error from {baseline:.4f} to {belief:.4f} "
-        f"({1-belief/baseline:.1%}) compared with the weather-only simulator. The checkpoints share one evolving fire.",
+        f"({1-belief/baseline:.1%}, paired spatial 95% interval {confidence[0]:.1%} to {confidence[1]:.1%}) against the open-loop simulator with scenario weather and no thermal packets. Both scores precede temperature scaling. The checkpoints share one evolving fire.",
         "- **Probability calibration** uses nested CAL01 validation. [Compare reliability before and after calibration](docs/CORE_EVIDENCE.md#held-out-calibration). Blind exports use the calibrated probabilities.",
         f"- **Containment** · On simulated CAL01 trials, belief dispatch averaged {cal['belief']['burned_area_ha']:.1f} ha affected "
         f"versus {cal['observed_static']['burned_area_ha']:.1f} ha for the observed static baseline. "
@@ -55,6 +56,11 @@ def intro():
         "It scores competing fire histories with sensor-specific thermal likelihoods, discounts conflict and delay, and resamples local regions. "
         "Future winds mix persistence with abrupt shifts. Each particle tracks whether a cell was already affected before forecasting new spread.",
         "",
+        "### Which estimator produced the CSVs?",
+        "",
+        f"The submitted forecasts use the **localized trust-weighted particle filter** with {b['seed_info']['k']} particles and joint temperature {b['blind_temperature']:.2f}. The comparison below averages Brier over targets and checkpoints before recalibration. Lower is better. [Blind growth, wind response and limitations](docs/RESULTS_AUDIT.md#blind-sanity-checks).",
+        "",
+        *table(["Estimator", "CAL01 held-out Brier", "Matched twins Brier"], [[name,f"{value:.5f}", f"{read('estimators')['summary']['twin'][arm]:.5f}"] for arm,value in read("estimators")["summary"]["cal"].items() for name in [{"particle":"Localized particles","smoother":"Trajectory smoother","grid":"Bayesian grid"}[arm]]]),
         "### CAL01 probability scores",
         "",
         "Mean Brier error across held-out checkpoints. Lower is better. The reference control uses hourly weather only. The latest-reading rule predicts no new spread.",

@@ -22,7 +22,7 @@ For a thermal observation, compare it with the mean from other sources in the sa
 
 The ensemble simulates full grids from the public ignition with uncertain spread rates and wind. Each tile carries local particle weights. Resample that tile systematically when effective sample size drops below half the ensemble. Localization helps prevent distant observations from collapsing the entire ensemble, but resampling can introduce seams and disrupt long-range correlations. For forecasts, each particle carries its own wind-change time, sign and magnitude, or persists. Compute new spread by intersecting future affected cells with each particle's currently untouched mask. A subsequent cooling event cannot erase a past ignition.
 
-The reference control uses the hourly station baseline without live packets. The open-loop control uses scenario weather without thermal updates. The naive rule thresholds the last available thermal measurement and assumes no spread. The unweighted filter uses the same physical model and emissions without trust discounts. See the [calibration curves](../figures/blackout_calibration.png). No post-hoc probability transformation was fitted.
+The reference control uses the hourly station baseline without live packets. The open-loop control uses scenario weather without thermal updates. The naive rule thresholds the last available thermal measurement and assumes no spread. The unweighted filter uses the same physical model and emissions without trust discounts. See the [calibration curves](../figures/blackout_calibration.png). The comparison uses uncalibrated probabilities. The deployed CSVs use the nested calibration procedure below.
 
 ## Containment
 
@@ -71,3 +71,89 @@ Each block spans 4 cells on each side. The ring marks the block and target with 
 | 66 | 0.05837 | 0.06716 | 0.05666 | 0.04714 | 0.06253 | -90.5 | burning_now |
 
 <!-- end failures -->
+
+<!-- release checks -->
+## Claim and validation ledger
+
+| Claim | Fitted or specified using | Scored against | Primary evidence |
+|---|---|---|---|
+| Transition AUROC and AP | Historical training scenarios, with fold-specific scaling and imputation | Untouched historical scenario groups | [Kernel](../results/kernel.json) |
+| Reconstruction gain | Other CAL01 checkpoints for emissions and spread | Held-out CAL01 affected cells versus the open loop with scenario weather | [Paired losses](../results/release_audit.json) |
+| Temperature calibration | Nested inner fits excluding the outer checkpoint | Outer checkpoint labels versus unchanged particle marginals | [Reliability](../results/reliability.json) |
+| Estimator ranking | Shared physics and observation assumptions | Separate CAL01 and simulator-generated cases, before temperature adjustment | [Estimator study](../results/estimators.json) |
+| Containment, consumption and travel | Release fleet and physics fitted on CAL01 | Matched synthetic episodes against observed static, nearest and oracle arms | [Trial records](../results/core_comparison.json) |
+| Blind files | All CAL01 folds and historical groups | Schema, replay and internal consistency only. No released labels | [Arrival checks](../results/causality.json) |
+| Development rewrite | Training rows only | Frozen development holdout versus raw and serialized inputs | [Development ablation](../results/adaption_ignition.json) |
+
+### Paired reconstruction uncertainty
+
+The open-loop simulator receives scenario weather and no thermal updates. Its mean affected-state Brier score was 0.047016. The uncalibrated trust-weighted filter scored 0.037874. One minus their filter-to-baseline ratio gives 19.4% relative error reduction, with a paired 95% interval of 12.6% to 25.9%. The absolute Brier improvement interval is 0.00566 to 0.01277.
+
+Resample 8 × 8 spatial blocks with replacement for 4,000 draws. Retain each block's entire checkpoint history in both arms. This conditions on fitted forecasts and the chosen spatial scale. It omits between-incident variation and tuning uncertainty.
+
+### Outer folds
+
+Every scored checkpoint is omitted from emission counts, source-quality model selection and spread selection. Temperature uses the same outer exclusion and a further inner holdout. Held-out observations available by the decision time remain valid inputs. This retrospective split can train on later checkpoints in the same incident.
+
+| Held out | Fit steps | Duration | Scale | North sign | Temperature | Emission matches |
+|---|---|---|---|---|---|---|
+| 18 | 30, 42, 54, 66 | 6 | 0.8 | -1 | 1.5 | 1845 |
+| 30 | 18, 42, 54, 66 | 6 | 0.9 | -1 | 1.5 | 1964 |
+| 42 | 18, 30, 54, 66 | 6 | 0.9 | -1 | 1.5 | 1847 |
+| 54 | 18, 30, 42, 66 | 6 | 0.9 | -1 | 1.5 | 1831 |
+| 66 | 18, 30, 42, 54 | 5 | 0.95 | -1 | 1.5 | 1785 |
+
+## Blind sanity checks
+
+Expected affected cells are sums of probabilities. CAL01 supplies a scale comparison only. A scenario may legitimately diverge from this curve. Each posterior is reconstructed separately, so monotonicity across releases is a diagnostic.
+
+| Scenario | Step | Burning | Affected | CAL01 affected | New short | New long |
+|---|---|---|---|---|---|---|
+| BLIND01 | 18 | 97.8 | 143.6 | 170 | 94.2 | 226.2 |
+| BLIND01 | 30 | 237.5 | 470.8 | 569 | 182.2 | 400.6 |
+| BLIND01 | 42 | 388.4 | 1137.2 | 1211 | 273.0 | 581.2 |
+| BLIND01 | 54 | 546.2 | 2109.6 | 2060 | 327.7 | 649.1 |
+| BLIND01 | 66 | 455.2 | 3008.1 | 2920 | 198.6 | 360.2 |
+| BLIND02 | 18 | 101.6 | 152.0 | 170 | 94.1 | 220.0 |
+| BLIND02 | 30 | 254.0 | 583.1 | 569 | 169.5 | 383.0 |
+| BLIND02 | 42 | 405.7 | 1241.4 | 1211 | 265.3 | 553.3 |
+| BLIND02 | 54 | 509.0 | 2135.1 | 2060 | 320.9 | 644.0 |
+| BLIND02 | 66 | 428.1 | 3049.8 | 2920 | 191.5 | 356.2 |
+
+### Wind and front direction
+
+Bearings are clockwise from north. Front points from the current burning centroid toward expected new spread over the next hour. A short displacement makes this bearing unstable. To isolate wind response, reverse only the final forecast wind and subtract that counterfactual spread centroid from the original. This uses identical posterior histories and random draws. The response is a sensitivity test.
+
+| Incident | Step | From ° | Physical downwind ° | Fitted downwind ° | Front ° | Offset cells | Response ° | Physical gap ° |
+|---|---|---|---|---|---|---|---|---|
+| BLIND01 | 18 | 80.2 | 260.2 | 279.8 | 257.4 | 0.5 | 279.6 | 19.4 |
+| BLIND01 | 30 | 237.1 | 57.1 | 122.9 | 140.9 | 2.2 | 131.2 | 74.1 |
+| BLIND01 | 42 | 247.9 | 67.9 | 112.1 | 71.6 | 1.5 | 116.0 | 48.1 |
+| BLIND01 | 54 | 148.7 | 328.7 | 211.3 | 289.6 | 3.6 | 213.8 | 114.9 |
+| BLIND01 | 66 | 162.8 | 342.8 | 197.2 | 41.6 | 5.6 | 189.4 | 153.4 |
+| BLIND02 | 18 | 80.1 | 260.1 | 279.9 | 344.0 | 0.3 | 277.8 | 17.7 |
+| BLIND02 | 30 | 317.8 | 137.8 | 42.2 | 15.3 | 1.0 | 40.1 | 97.7 |
+| BLIND02 | 42 | 316.5 | 136.5 | 43.5 | 128.3 | 0.9 | 38.3 | 98.2 |
+| BLIND02 | 54 | 174.1 | 354.1 | 185.9 | 160.0 | 2.5 | 185.0 | 169.2 |
+| BLIND02 | 66 | 170.8 | 350.8 | 189.2 | 64.1 | 5.6 | 179.8 | 170.9 |
+
+The wind response follows the benchmark-specific reflected axis within 9.4°. It differs from physical downwind by over a right angle in 6 of 10 cases. Terrain, previously burned cells and boundaries can also displace the front. These outputs are unsuitable for physical wind guidance. No blind labels establish which convention generalizes.
+
+### Probability distributions
+
+Each entry shows mean, median and upper decile across all cells. See [histograms and endpoint counts](../results/release_audit.json).
+
+| Incident | Step | burning_now | affected_now | new_affected_3 | new_affected_6 |
+|---|---|---|---|---|---|
+| BLIND01 | 18 | 0.024 / 0.000 / 0.019 | 0.035 / 0.000 / 0.024 | 0.023 / 0.000 / 0.072 | 0.055 / 0.000 / 0.247 |
+| BLIND01 | 30 | 0.058 / 0.000 / 0.239 | 0.115 / 0.000 / 0.557 | 0.044 / 0.000 / 0.195 | 0.098 / 0.000 / 0.437 |
+| BLIND01 | 42 | 0.095 / 0.000 / 0.385 | 0.278 / 0.016 / 1.000 | 0.067 / 0.000 / 0.260 | 0.142 / 0.018 / 0.498 |
+| BLIND01 | 54 | 0.133 / 0.000 / 0.486 | 0.515 / 0.573 / 1.000 | 0.080 / 0.000 / 0.283 | 0.158 / 0.000 / 0.536 |
+| BLIND01 | 66 | 0.111 / 0.000 / 0.421 | 0.734 / 0.955 / 1.000 | 0.048 / 0.000 / 0.201 | 0.088 / 0.000 / 0.368 |
+| BLIND02 | 18 | 0.025 / 0.000 / 0.010 | 0.037 / 0.000 / 0.014 | 0.023 / 0.000 / 0.071 | 0.054 / 0.000 / 0.222 |
+| BLIND02 | 30 | 0.062 / 0.000 / 0.237 | 0.142 / 0.000 / 0.818 | 0.041 / 0.000 / 0.181 | 0.094 / 0.000 / 0.415 |
+| BLIND02 | 42 | 0.099 / 0.000 / 0.419 | 0.303 / 0.004 / 1.000 | 0.065 / 0.000 / 0.255 | 0.135 / 0.000 / 0.506 |
+| BLIND02 | 54 | 0.124 / 0.000 / 0.464 | 0.521 / 0.599 / 1.000 | 0.078 / 0.000 / 0.284 | 0.157 / 0.000 / 0.538 |
+| BLIND02 | 66 | 0.105 / 0.000 / 0.400 | 0.745 / 0.975 / 1.000 | 0.047 / 0.000 / 0.199 | 0.087 / 0.000 / 0.384 |
+
+<!-- end release checks -->

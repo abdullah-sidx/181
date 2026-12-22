@@ -2,6 +2,16 @@
   "schema_version": "1.0",
   "claims": [
     {
+      "claim": "Matched dispatch challenge and score review",
+      "command": "python scripts/tasks.py review",
+      "evidence": "results/panel_review.json"
+    },
+    {
+      "claim": "Paired CAL01 improvement, fold trace and blind wind diagnostics",
+      "evidence": "results/release_audit.json",
+      "command": "python scripts/tasks.py studies"
+    },
+    {
       "claim": "Paired wind and sensor perturbations",
       "evidence": "results/stress.json",
       "command": "python scripts/tasks.py studies"

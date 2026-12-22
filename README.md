@@ -36,7 +36,7 @@ python scripts/tasks.py verify --full
 ## Results at a glance
 
 - **Blind delivery** · 40,960 probability rows across 10 scenario checkpoints. All forecasts reproduced byte for byte after injecting delayed observations. The organizers supplied no blind labels.
-- **CAL01 reconstruction** · Thermal assimilation reduced mean affected-state Brier error from 0.0470 to 0.0379 (19.4%) compared with the weather-only simulator. The checkpoints share one evolving fire.
+- **CAL01 reconstruction** · Thermal assimilation reduced mean affected-state Brier error from 0.0470 to 0.0379 (19.4%, paired spatial 95% interval 12.6% to 25.9%) against the open-loop simulator with scenario weather and no thermal packets. Both scores precede temperature scaling. The checkpoints share one evolving fire.
 - **Probability calibration** uses nested CAL01 validation. [Compare reliability before and after calibration](docs/CORE_EVIDENCE.md#held-out-calibration). Blind exports use the calibrated probabilities.
 - **Containment** · On simulated CAL01 trials, belief dispatch averaged 2823.2 ha affected versus 3313.0 ha for the observed static baseline. Still, 86.7% of belief runs reached the time limit with active fire.
 
@@ -45,6 +45,16 @@ python scripts/tasks.py verify --full
 ## Bonus Mission · The Blackout
 
 Each checkpoint starts from the supplied ignition. The filter selects packets by arrival time, then replays them in measurement order. It scores competing fire histories with sensor-specific thermal likelihoods, discounts conflict and delay, and resamples local regions. Future winds mix persistence with abrupt shifts. Each particle tracks whether a cell was already affected before forecasting new spread.
+
+### Which estimator produced the CSVs?
+
+The submitted forecasts use the **localized trust-weighted particle filter** with 96 particles and joint temperature 1.50. The comparison below averages Brier over targets and checkpoints before recalibration. Lower is better. [Blind growth, wind response and limitations](docs/RESULTS_AUDIT.md#blind-sanity-checks).
+
+| Estimator | CAL01 held-out Brier | Matched twins Brier |
+|---|---|---|
+| Localized particles | 0.04493 | 0.04605 |
+| Trajectory smoother | 0.04404 | 0.05557 |
+| Bayesian grid | 0.12216 | 0.17647 |
 
 ### CAL01 probability scores
 

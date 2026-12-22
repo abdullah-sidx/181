@@ -350,6 +350,8 @@ def build_root_status() -> None:
 def main() -> int:
     from core_evidence import details, update_failures
     update_failures()
+    from release_tables import update
+    update()
     (ROOT / "docs/CORE_EVIDENCE.md").write_text(details(),encoding="utf8")
     update_readme()
     build_root_status()
