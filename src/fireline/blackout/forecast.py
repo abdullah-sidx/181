@@ -82,6 +82,9 @@ def benchmark(env, d, kernel, quick, dest):
     reps = 10 if quick else 150
     out = ROOT / "outputs" if dest == RESULTS else dest / "outputs"
     out.mkdir(parents=True, exist_ok=True)
+    from .reliability import TEMPERATURES, transform
+
+    temperature = None
     frames, states, cal, audits = [], [], [], {}
     fit = observation_model(d)
     cases = d["checkpoints"].sort_values(["scenario_id", "cutoff_step"], ascending=[False, True])
@@ -112,6 +115,16 @@ def benchmark(env, d, kernel, quick, dest):
                 s, c, [(arm, round(result[arm]["affected_now"]["brier"], 4)) for arm in ARMS], flush=True
             )
         else:
+            if temperature is None:
+                # Sorted CAL01 cases precede blind cases. Fit on out-of-fold probabilities.
+                assert len(states) == len(kernel["cuts"])
+                loss = [
+                    np.mean([np.mean((transform(a, v) - y) ** 2) for _, y, a in states])
+                    for v in TEMPERATURES
+                ]
+                temperature = TEMPERATURES[np.argmin(loss)]
+            p = transform(p, temperature)
+            validate(p, env.mask)
             frames.append(frame(s, c, p))
             print(s, c, p.sum(0).round(), flush=True)
     all_rows = pd.concat(frames).sort_values(["scenario_id", "cutoff_step", "cell_id"])
@@ -121,6 +134,7 @@ def benchmark(env, d, kernel, quick, dest):
         df.to_csv(path, index=False, float_format="%.8f", lineterminator="\n")
         files[path.name] = dict(rows=len(df), sha256=digest(path))
     result = dict(
+        blind_temperature=temperature,
         scores=cal,
         packets=audits,
         files=files,

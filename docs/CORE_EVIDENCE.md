@@ -298,3 +298,16 @@ Mean target Brier and paired change in macro Brier from the matched twin. Positi
 | sensor_bias | 0.05010 | 0.04168 | 0.04120 | 0.06629 | +0.00377 [+0.00239, +0.00531] |
 | sector_outage | 0.05036 | 0.04182 | 0.04065 | 0.06568 | +0.00358 [+0.00193, +0.00548] |
 | combined | 0.05490 | 0.04741 | 0.04364 | 0.07430 | +0.00902 [+0.00714, +0.01117] |
+
+## Held-out calibration
+
+Temperature fitted on the complete CAL01 out-of-fold set for blind deployment is 1.50. The table uses nested fits, keeping each evaluation checkpoint out of the tuning loop. Lower is better for Brier and expected calibration error (ECE).
+
+![Reliability curves](../figures/heldout_reliability.png)
+
+| Target | Raw Brier | Calibrated Brier | Raw ECE | Calibrated ECE |
+|---|---|---|---|---|
+| burning_now | 0.04793 | 0.04504 | 0.02260 | 0.01071 |
+| affected_now | 0.03787 | 0.03716 | 0.01917 | 0.01325 |
+| new_affected_3 | 0.03639 | 0.03548 | 0.01571 | 0.00926 |
+| new_affected_6 | 0.05753 | 0.05747 | 0.02563 | 0.02342 |

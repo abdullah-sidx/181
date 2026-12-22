@@ -7,6 +7,7 @@ import pandas as pd
 from .data import ROOT, RESULTS, TARGETS, circular, report, load
 from .model import Terrain, truth, select
 from .filter import Filter, infer, observation_model
+from .reliability import transform
 from .forecast import score, validate, frame
 
 
@@ -75,6 +76,8 @@ def main():
         validate(a, env.mask)
         if a.tobytes() != b.tobytes():
             raise AssertionError("A delayed packet changed a probability")
+        b = transform(b, results["blind_temperature"])
+        validate(b, env.mask)
         csv = frame(s, c, b).to_csv(index=False, float_format="%.8f", lineterminator="\n", header=False)
         expected = (ROOT / "outputs" / f"blind_predictions_{s}.csv").read_bytes()
         if csv.encode() not in expected:

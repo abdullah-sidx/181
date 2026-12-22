@@ -7,3 +7,5 @@ Public policy update · The organizer archive, raw directories and private cache
 01:32 IST - Matched particle, trajectory smoother and grid estimates. Retained particles on the combined score. Next stress sensor and wind assumptions.
 
 01:34 IST - Paired stress tests showed the largest loss under simultaneous forecast and sensor failures. Next evaluate calibration with held-out checkpoints.
+
+05:53 IST - State of project after a workstation clock gap from 01:36 to 05:53. Both missions run offline. Nested calibration improved every pooled target. Calibrated blind exports and viewer passed all delayed-arrival replays. Next examine cached Adaption coverage, then failure maps and demo.

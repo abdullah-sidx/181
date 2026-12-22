@@ -42,6 +42,7 @@ def intro():
         "All forecasts reproduced byte for byte after injecting delayed observations. The organizers supplied no blind labels.",
         f"- **CAL01 reconstruction** · Thermal assimilation reduced mean affected-state Brier error from {baseline:.4f} to {belief:.4f} "
         f"({1-belief/baseline:.1%}) compared with the weather-only simulator. The checkpoints share one evolving fire.",
+        "- **Probability calibration** uses nested CAL01 validation. [Compare reliability before and after calibration](docs/CORE_EVIDENCE.md#held-out-calibration). Blind exports use the calibrated probabilities.",
         f"- **Containment** · On simulated CAL01 trials, belief dispatch averaged {cal['belief']['burned_area_ha']:.1f} ha affected "
         f"versus {cal['observed_static']['burned_area_ha']:.1f} ha for the observed static baseline. "
         f"Still, {cal['belief']['censored']:.1%} of belief runs reached the time limit with active fire.",
@@ -322,4 +323,10 @@ def details():
     lines += table(["Input", *stress["targets"], "Change [95% interval]"], [
         [arm,*[f"{v:.5f}" for v in x["mean"]], f"{x['delta']:+.5f} [{x['ci95'][0]:+.5f}, {x['ci95'][1]:+.5f}]"]
         for arm,x in stress["summary"].items()])
+    reliability = read("reliability")
+    scores = reliability["scores"]
+    lines += ["## Held-out calibration", "", f"Temperature fitted on the complete CAL01 out-of-fold set for blind deployment is {read('blackout')['blind_temperature']:.2f}. The table uses nested fits, keeping each evaluation checkpoint out of the tuning loop. Lower is better for Brier and expected calibration error (ECE).", "", "![Reliability curves](../figures/heldout_reliability.png)", ""]
+    lines += table(["Target", "Raw Brier", "Calibrated Brier", "Raw ECE", "Calibrated ECE"], [
+        [target, *[f"{scores[a][target][metric]:.5f}" for metric in ("brier","ece") for a in ("raw","calibrated")]]
+        for target in scores["raw"]])
     return "\n".join(lines)

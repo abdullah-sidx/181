@@ -45,3 +45,11 @@ The smoother edges ahead on CAL01. Particles win under equal weighting of CAL01 
 ## Stress design
 
 Each [paired case](../results/stress.json) holds the ignition, latent fire, packet draws and estimator seed fixed. Synthetic shifts vary in direction and happen before or after the forecast origin. The forecaster sees wind only through the cutoff. A heading error enters only the rollout. Sensor error mixes the learned thermal-bin distribution with its reflection. Alternating sector outages remove measurements before trust estimation. The combined stress produced the largest average degradation. The bootstrap describes this finite design, with repeated terrains and packet schedules. It cannot quantify geographic transfer.
+
+## Calibration and deployment
+
+The [reliability plot](CORE_EVIDENCE.md#held-out-calibration) pools held-out cells into equal-width probability bins. Marker area increases with bin count. ECE averages absolute prediction-frequency gaps weighted by count. A reliability curve can hide large local misses. The raw particle benchmark remains the comparison for estimator selection and dispatch.
+
+To preserve nesting, separate each forecast into burning, spent, first ignition in the short window, first ignition in the remaining window and still untouched. Raise each mass to the inverse temperature, normalize and recombine. Structural zeroes stay zero. Each outer checkpoint is excluded when fitting the sensor model, spread parameters and temperature. Each inner prediction also excludes its own checkpoint. Select temperature by mean inner Brier. Some forecast windows overlap other observation histories on this same incident. These are retrospective development folds, with no geographic independence.
+
+Every target improved on pooled Brier and ECE. The longest horizon saw only a marginal Brier gain. The export temperature uses all out-of-fold CAL01 predictions. Blind accuracy remains unknown. The pre-calibration exports are preserved at the checkpoint-pre-calibration tag.

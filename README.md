@@ -31,6 +31,7 @@ python scripts/tasks.py verify --full
 
 - **Blind delivery** · 40,960 probability rows across 10 scenario checkpoints. All forecasts reproduced byte for byte after injecting delayed observations. The organizers supplied no blind labels.
 - **CAL01 reconstruction** · Thermal assimilation reduced mean affected-state Brier error from 0.0470 to 0.0379 (19.4%) compared with the weather-only simulator. The checkpoints share one evolving fire.
+- **Probability calibration** uses nested CAL01 validation. [Compare reliability before and after calibration](docs/CORE_EVIDENCE.md#held-out-calibration). Blind exports use the calibrated probabilities.
 - **Containment** · On simulated CAL01 trials, belief dispatch averaged 2823.2 ha affected versus 3313.0 ha for the observed static baseline. Still, 86.7% of belief runs reached the time limit with active fire.
 
 ## Bonus Mission · The Blackout

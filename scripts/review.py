@@ -5,6 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = {
     "Paired wind and sensor perturbations": ("studies", "stress.json"),
+    "Nested calibration and target reliability": ("studies", "reliability.json"),
     "Matched CAL01 and synthetic estimator comparison": ("studies", "estimators.json"),
     "Blind cell probabilities, CAL01 scores, model and sensor diagnostics": ("forecast", "blackout.json"),
     "Counterfactual arrival replay and no-packet control": ("causality", "causality.json"),

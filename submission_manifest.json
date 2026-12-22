@@ -7,6 +7,11 @@
       "command": "python scripts/tasks.py studies"
     },
     {
+      "claim": "Nested calibration and target reliability",
+      "evidence": "results/reliability.json",
+      "command": "python scripts/tasks.py studies"
+    },
+    {
       "claim": "Matched CAL01 and synthetic estimator comparison",
       "evidence": "results/estimators.json",
       "command": "python scripts/tasks.py studies"

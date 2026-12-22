@@ -161,6 +161,9 @@ def main():
     from .stress import main as stress
 
     stress()
+    from .reliability import main as reliability
+
+    reliability()
 
 
 if __name__ == "__main__":

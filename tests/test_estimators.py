@@ -42,3 +42,26 @@ def test_stress_is_paired():
     np.testing.assert_allclose(
         arms["summary"]["rotated_forecast"]["mean"][:2], arms["summary"]["matched"]["mean"][:2]
     )
+
+
+def test_joint_calibration():
+    from fireline.blackout.reliability import transform
+    from fireline.blackout.forecast import validate
+
+    x = np.array([[0.2, 0.3, 0.1, 0.7], [0.0, 0.0, 0.0, 0.0]])
+    np.testing.assert_allclose(transform(x, 1), x)
+    validate(transform(x, 1.5), np.array([True, False]))
+    study = json.loads((RESULTS / "reliability.json").read_text())
+    export = json.loads((RESULTS / "blackout.json").read_text())
+    assert export["blind_temperature"] in study["temperatures"]
+    cuts = set(f["cut"] for f in study["folds"])
+    for f in study["folds"]:
+        assert set(f["train"]) == cuts - {f["cut"]}
+        assert f["temperature"] == study["temperatures"][np.argmin(f["loss"])]
+    for arm, row in study["scores"].items():
+        by_target = np.mean([f[arm] for f in study["folds"]], 0)
+        for i, t in enumerate(TARGETS):
+            n, p, q = np.array(row[t]["bins"]).T
+            assert n.sum() == 4096 * len(cuts)
+            np.testing.assert_allclose(np.average(abs(p - q), weights=n), row[t]["ece"])
+            np.testing.assert_allclose(by_target[i], row[t]["brier"])
