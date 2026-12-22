@@ -42,4 +42,4 @@
 
 
 ## Release handoff
-One authorized maintainer covers both lanes. Read docs/OVERNIGHT_LOG.md, docs/NEEDS_FROM_HUMAN.md, docs/SELF_AUDIT.md, docs/FAIRNESS.md and docs/CORE_DATA_SWAP.md. The release module is src/fireline/blackout. Keep the original ZIP, extracted sources, local cache and keys out of Git. No new paid runs. Preserve the original pilot and development comparisons. Rebuild evidence before verification. Use python scripts/tasks.py verify --final. The submission-freeze tag is scheduled for December 22, 2026 at 22:30 IST. No further commits after that cutoff.
+One authorized maintainer covers both lanes. Read docs/OVERNIGHT_LOG.md, docs/NEEDS_FROM_HUMAN.md, docs/SELF_AUDIT.md, docs/FAIRNESS.md and docs/CORE_DATA_SWAP.md. The release module is src/fireline/blackout. Keep the original ZIP, extracted sources, local cache and keys out of Git. No new paid runs. Preserve the original pilot and development comparisons. Rebuild evidence before verification. Use python scripts/tasks.py verify --final. The manual December 22 release supersedes the scheduled freeze. Do not commit or push after publishing submission-freeze.

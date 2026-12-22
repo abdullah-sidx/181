@@ -48,3 +48,4 @@ Public policy update · The organizer archive, raw directories and private cache
 17:37 IST - Reconciled the local Adaption evaluation with origin. Added generated held-out results and intervals. No change to predictions. Next create a rollback tag before testing the wind hypotheses.
 17:43 IST - No replacement cleared both paired wind tests. Retained the skeleton and documented the benchmark limitation. Next confirm a clean portable checkout and keep the evening freeze scheduled.
 17:55 IST - Clarified the development holdout in the historical scorecard. Next align the release instructions with the requested early freeze.
+17:56 IST - The manual release supersedes the evening schedule. Next run the final checks, confirm the remote freeze tag and verify that all project jobs are disabled.
