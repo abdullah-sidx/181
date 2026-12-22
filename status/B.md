@@ -29,3 +29,5 @@ Public policy update · The organizer archive, raw directories and private cache
 12:55 IST - Invent retry succeeded. Prompt frequencies drove a paired stress study with higher average error than matched inputs. Synthetic completions remain excluded from dispatch. Next isolate wind-convention effects and evaluate the pending transition rewrite.
 
 13:00 IST - Added a direction compass and matched wind-convention ablation. Standard and mixed forecast directions did not improve both validation suites. The skeleton remains unchanged. Verified both viewer modes in Edge and recorded a local narrated walkthrough. Next complete the grouped training ablation.
+
+13:03 IST - Locked the scenario-grouped transition comparison before downloading service output. Local tests cover record order, duplicate handling, conflicting identifiers, holdout rejection and bootstrap sign. Next evaluate the completed export without changing the deployed model.

@@ -192,6 +192,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("studies")
     sub.add_parser("demo")
     sub.add_parser("regenerate")
+    sub.add_parser("edge-adaption")
     sub.add_parser("review").add_argument("--quick", action="store_true")
     for name in ("blackout", "kernel", "dispatch", "forecast"):
         sub.add_parser(name).add_argument("--quick", action="store_true")
@@ -238,7 +239,7 @@ def main(argv: list[str] | None = None) -> int:
         return _run([sys.executable, "-m", "fireline.blackout", args.target] + (["--quick"] if args.quick else []))
     if args.target == "review":
         return _run([sys.executable, "-m", "fireline.blackout.panel"] + (["--quick"] if args.quick else []))
-    modules = {"regenerate":"blackout.regenerate", "demo":"blackout.demo", "studies":"blackout.studies", "causality":"blackout.audit", "dashboard":"blackout.viewer", "physics": "evaluation.ellipse", "rehearse": "data.rehearsal", "visuals": "viz.export_gif"}
+    modules = {"edge-adaption":"blackout.edge_adaption","regenerate":"blackout.regenerate", "demo":"blackout.demo", "studies":"blackout.studies", "causality":"blackout.audit", "dashboard":"blackout.viewer", "physics": "evaluation.ellipse", "rehearse": "data.rehearsal", "visuals": "viz.export_gif"}
     if args.target in modules:
         return _run([sys.executable, "-m", "fireline." + modules[args.target]])
     if args.target == "observations":
