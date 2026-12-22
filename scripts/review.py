@@ -100,7 +100,7 @@ def audit_rows():
         ("Adaption data optimization", 4, 7, "adaption_ignition.json", f"{q['parse_stats']['total_adapted_rows']} rows parsed", "No improvement over serialization"),
         ("Synthetic generation", 3, 4, "adaption_copilot.json", f"Invent {cp['live_invent_run']['status']}, local trials added {cp['local_augmentation']['normal']['training_actions'] - clf['training_actions']} actions per arm", "No Invent output or gain over original accuracy"),
         ("Training and fine-tuning", 2, 4, "adaption_copilot.json", f"{clf['training_actions']} local training actions", "No authorized AutoScientist quote"),
-        ("Model testing", 5, 7, "adaption_ignition.json", f"{q['raw_vs_adapted_eval']['val_rows']} real validation rows", "Small correlated sample"),
+        ("Model testing", 5, 7, "adaption_ignition.json", f"{q['raw_vs_adapted_eval']['val_rows']} held-out development rows", "Small correlated sample"),
         ("Custom model development", 6, 7, "adaption_copilot.json", f"Action macro F1 {clf['forest']['macro_f1']:.3f}", "Action type only, no target selection"),
     ]
 

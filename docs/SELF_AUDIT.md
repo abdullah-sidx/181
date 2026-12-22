@@ -59,7 +59,7 @@ These subjective estimates compare checkpoint-pre-overnight with checkpoint-pre-
 | Adaption data optimization | 4 | 7 | [adaption_ignition.json](../results/adaption_ignition.json) | adapted | 183 rows parsed | No improvement over serialization |
 | Synthetic generation | 3 | 4 | [adaption_copilot.json](../results/adaption_copilot.json) | copilot | Invent failed, local trials added 630 actions per arm | No Invent output or gain over original accuracy |
 | Training and fine-tuning | 2 | 4 | [adaption_copilot.json](../results/adaption_copilot.json) | copilot | 325 local training actions | No authorized AutoScientist quote |
-| Model testing | 5 | 7 | [adaption_ignition.json](../results/adaption_ignition.json) | adapted | 61 real validation rows | Small correlated sample |
+| Model testing | 5 | 7 | [adaption_ignition.json](../results/adaption_ignition.json) | adapted | 61 held-out development rows | Small correlated sample |
 | Custom model development | 6 | 7 | [adaption_copilot.json](../results/adaption_copilot.json) | copilot | Action macro F1 0.592 | Action type only, no target selection |
 
 ## Three weakest starting areas
