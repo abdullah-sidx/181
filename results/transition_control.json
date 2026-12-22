@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-22T00:24:52.917979+00:00",
+  "git_commit": "7cfa147",
+  "seed_info": {},
+  "config_hash": "3ba3e6dac8e52095",
+  "data_provenance": "core",
+  "archive_sha256": "ecc1ed79b0552878ba48b84152e3237c7b8b811c6aa6060655dc225bc7123e08",
+  "folds": [
+    {
+      "validation_groups": 24,
+      "rows": 2400,
+      "brier": {
+        "raw": 0.11490609406604065,
+        "serialized": 0.11490674522864332
+      }
+    },
+    {
+      "validation_groups": 24,
+      "rows": 2401,
+      "brier": {
+        "raw": 0.11604285008246665,
+        "serialized": 0.11604201033904499
+      }
+    },
+    {
+      "validation_groups": 24,
+      "rows": 2401,
+      "brier": {
+        "raw": 0.11684061276629218,
+        "serialized": 0.11684496467681797
+      }
+    },
+    {
+      "validation_groups": 24,
+      "rows": 2398,
+      "brier": {
+        "raw": 0.11686892479378652,
+        "serialized": 0.11686266101835108
+      }
+    },
+    {
+      "validation_groups": 24,
+      "rows": 2400,
+      "brier": {
+        "raw": 0.11760869385563491,
+        "serialized": 0.11760709937714599
+      }
+    }
+  ],
+  "metrics": {
+    "raw": {
+      "auc": 0.8321910383993247,
+      "ap": 0.5760729458321787,
+      "brier": 0.1164533639139493
+    },
+    "serialized": {
+      "auc": 0.8322006646036993,
+      "ap": 0.5760674567073512,
+      "brier": 0.11645262626574893
+    }
+  },
+  "adapted_available": false,
+  "training_decimal_places": 2
+}

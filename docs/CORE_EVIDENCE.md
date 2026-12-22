@@ -311,3 +311,12 @@ Temperature fitted on the complete CAL01 out-of-fold set for blind deployment is
 | affected_now | 0.03787 | 0.03716 | 0.01917 | 0.01325 |
 | new_affected_3 | 0.03639 | 0.03548 | 0.01571 | 0.00926 |
 | new_affected_6 | 0.05753 | 0.05747 | 0.02563 | 0.02342 |
+
+## Grouped transition control
+
+Training values rounded to 2 decimal places on 5 scenario-disjoint folds. Validation retains original precision. This isolates serialization effects. No Adaption transition export is available.
+
+| Training data | AUROC | Average precision | Brier |
+|---|---|---|---|
+| raw | 0.83219104 | 0.57607295 | 0.11645336 |
+| serialized | 0.83220066 | 0.57606746 | 0.11645263 |

@@ -329,4 +329,9 @@ def details():
     lines += table(["Target", "Raw Brier", "Calibrated Brier", "Raw ECE", "Calibrated ECE"], [
         [target, *[f"{scores[a][target][metric]:.5f}" for metric in ("brier","ece") for a in ("raw","calibrated")]]
         for target in scores["raw"]])
+    control = read("transition_control")
+    lines += ["## Grouped transition control", "", f"Training values rounded to {control['training_decimal_places']} decimal places on {len(control['folds'])} scenario-disjoint folds. Validation retains original precision. This isolates serialization effects. No Adaption transition export is available.", ""]
+    lines += table(["Training data", "AUROC", "Average precision", "Brier"], [
+        [name, *[f"{row[field]:.8f}" for field in ("auc","ap","brier")]]
+        for name,row in control["metrics"].items()])
     return "\n".join(lines)

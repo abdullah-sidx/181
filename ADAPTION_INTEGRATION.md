@@ -17,3 +17,9 @@ The [Invent status check](docs/adaption/invent_status.json) confirmed internal f
 The same Copilot command runs the simulator twice per extra training seed on the wind-shift incident. One run uses the original fleet. The other uses the smallest capacity multiplier from the sensitivity sweep. We keep the same number of initial decisions in each pair, stopping at the shorter episode. This controls sample count while excluding later decisions from longer episodes. The held-out logs stay unchanged. See [the comparison](README.md#held-out-copilot-diagnostic) and the seeds in [the report](results/adaption_copilot.json).
 
 The original evaluation revealed a missing action type before this follow-up was designed. Treat these results as exploratory. They measure imitation of simulated orders. The experiment uses no Invent output and offers no evidence of field effectiveness.
+
+## Release transition controls
+
+See the [scenario-grouped comparison](docs/CORE_EVIDENCE.md#grouped-transition-control). The local experiment reproduces the raw edge model and isolates numerical rounding during training. The difference is negligible. The adapted score is unavailable. Existing weather rewrites cannot be joined to edge transitions.
+
+The offline comparison function in src/fireline/blackout/transition_control.py accepts reviewed training-only feature mappings indexed by fold and local row position. The caller must check service lineage before use. The function rejects holdout IDs, incomplete training coverage and changes to missingness. Labels are always local. Its identity test is a software check only.

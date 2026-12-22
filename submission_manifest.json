@@ -12,6 +12,11 @@
       "command": "python scripts/tasks.py studies"
     },
     {
+      "claim": "Training precision on grouped organizer transitions",
+      "evidence": "results/transition_control.json",
+      "command": "python scripts/tasks.py studies"
+    },
+    {
       "claim": "Matched CAL01 and synthetic estimator comparison",
       "evidence": "results/estimators.json",
       "command": "python scripts/tasks.py studies"

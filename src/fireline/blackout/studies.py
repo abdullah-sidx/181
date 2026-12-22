@@ -164,6 +164,9 @@ def main():
     from .reliability import main as reliability
 
     reliability()
+    from .transition_control import main as control
+
+    control()
 
 
 if __name__ == "__main__":

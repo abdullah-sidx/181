@@ -65,3 +65,27 @@ def test_joint_calibration():
             assert n.sum() == 4096 * len(cuts)
             np.testing.assert_allclose(np.average(abs(p - q), weights=n), row[t]["ece"])
             np.testing.assert_allclose(by_target[i], row[t]["brier"])
+
+
+def test_control_rejects_heldout_rows():
+    import pandas as pd
+    import pytest
+    from fireline.blackout.transition_control import CFG, compare
+
+    x = np.arange(40).reshape(8, 5) / 50
+    df = pd.DataFrame(x, columns=CFG["features"])
+    df["scenario_id"] = ["a"] * 4 + ["b"] * 4
+    df["ignited_next_step"] = [0, 1] * 4
+    df["moisture_missing"] = 0
+    folds = [["a"], ["b"]]
+    cache = [{i: x[i] for i in idx} for idx in (range(4, 8), range(4))]
+    result = compare(df, folds, cache)
+    assert result["metrics"]["raw"] == result["metrics"]["adapted"]
+    cache[0][0] = x[0]
+    with pytest.raises(ValueError, match="training folds"):
+        compare(df, folds, cache)
+    report = json.loads((RESULTS / "transition_control.json").read_text())
+    assert not report["adapted_available"] and "adapted" not in report["metrics"]
+    kernel = json.loads((RESULTS / "kernel.json").read_text())
+    assert sum(f["rows"] for f in report["folds"]) == kernel["model"]["rows"]
+    np.testing.assert_allclose(report["metrics"]["raw"]["brier"], kernel["model"]["metrics"]["brier"])
