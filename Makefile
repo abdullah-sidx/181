@@ -68,8 +68,8 @@ blackout kernel dispatch forecast dev-data:
 .PHONY: dev-train dev-evaluate
 dev-train dev-evaluate:
 	$(PYTHON) scripts/tasks.py $@
-.PHONY: causality dashboard studies
-causality dashboard studies:
+.PHONY: causality dashboard studies demo
+causality dashboard studies demo:
 	$(PYTHON) scripts/tasks.py $@
 
 .PHONY: verify-full

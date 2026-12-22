@@ -13,3 +13,5 @@ Public policy update · The organizer archive, raw directories and private cache
 05:55 IST - Reproduced grouped raw transition scores and isolated training precision. No matching Adaption export or approved budget was available. Next map the largest forecast errors.
 
 05:56 IST - Mapped held-out residuals and documented how the largest overprediction reverses at the last checkpoint. Next build the offline recording asset.
+
+05:57 IST - Built and visually checked the offline forecast loop from the calibrated CSVs. Next verify the portable checkout and isolated full regeneration.

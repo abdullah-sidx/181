@@ -34,6 +34,8 @@ python scripts/tasks.py verify --full
 - **Probability calibration** uses nested CAL01 validation. [Compare reliability before and after calibration](docs/CORE_EVIDENCE.md#held-out-calibration). Blind exports use the calibrated probabilities.
 - **Containment** · On simulated CAL01 trials, belief dispatch averaged 2823.2 ha affected versus 3313.0 ha for the observed static baseline. Still, 86.7% of belief runs reached the time limit with active fire.
 
+![Blind checkpoint forecasts on a shared probability scale](figures/forecast_loop.gif)
+
 ## Bonus Mission · The Blackout
 
 Each checkpoint starts from the supplied ignition. The filter selects packets by arrival time, then replays them in measurement order. It scores competing fire histories with sensor-specific thermal likelihoods, discounts conflict and delay, and resamples local regions. Future winds mix persistence with abrupt shifts. Each particle tracks whether a cell was already affected before forecasting new spread.

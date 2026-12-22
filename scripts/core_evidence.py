@@ -47,6 +47,8 @@ def intro():
         f"versus {cal['observed_static']['burned_area_ha']:.1f} ha for the observed static baseline. "
         f"Still, {cal['belief']['censored']:.1%} of belief runs reached the time limit with active fire.",
         "",
+        "![Blind checkpoint forecasts on a shared probability scale](figures/forecast_loop.gif)",
+        "",
         "## Bonus Mission · The Blackout",
         "",
         "Each checkpoint starts from the supplied ignition. The filter selects packets by arrival time, then replays them in measurement order. "

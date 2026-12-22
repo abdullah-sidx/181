@@ -2,11 +2,21 @@
 
 Record the local viewer in a browser alongside a terminal at the repository root. Use the existing outputs for the recording. Reserve the full rebuild for a separate verification session.
 
+**Optional opening loop**
+
+Play [the side-by-side forecast loop](../figures/forecast_loop.gif) at its original aspect ratio. It displays only supplied checkpoint times with a shared probability scale. Pause when the scenarios diverge. Rebuild it offline with `python scripts/tasks.py demo` using the committed CSVs.
+
+> Each row follows a different simulated incident. The maps separate current burning from the accumulated footprint and the risk of fresh ignitions. Expected area sums probabilities over the grid.
+
 **Opening · Show the blind map**
 
 Open [the viewer](../figures/blackout.html). Select BLIND01 and New within 60 min. Move the checkpoint slider back and forth across the wind shift. Hover over an exposed cell, then switch to Affected to date.
 
 > The bright band marks cells that have escaped the fire so far but could ignite during the next hour. The footprint includes older burns. Each map uses only measurements that had arrived by that checkpoint. The wind reading comes from this scenario.
+
+**Show a miss**
+
+Open [the signed error maps](RESULTS_AUDIT.md#where-forecasts-fail). Show the last two rows and the rings. A red region means overprediction. A blue region means underprediction. Mention that the direction reverses for the final hour-ahead total. Return to the viewer.
 
 **Explain uncertainty · Switch scenarios**
 

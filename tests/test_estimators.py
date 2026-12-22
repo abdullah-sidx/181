@@ -99,3 +99,11 @@ def test_residuals_match_nested_scores():
         np.testing.assert_allclose(row["brier"], fold["calibrated"])
         np.testing.assert_allclose(row["macro"], np.mean(row["brier"]))
         assert max(row["brier"]) <= row["peak"]["brier"] <= 1
+
+
+def test_demo_frame_count():
+    from PIL import Image
+
+    with Image.open(RESULTS.parent / "figures/forecast_loop.gif") as gif:
+        assert gif.n_frames == len(json.loads((RESULTS / "kernel.json").read_text())["cuts"])
+        assert gif.info["loop"] == 0
