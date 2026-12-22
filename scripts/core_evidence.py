@@ -23,6 +23,19 @@ def table(header, rows):
     ]
 
 
+def transition_result(prefix=""):
+    r = read("edge_adaption")
+    e = r["effect"]
+    return [
+        f"**Mixed, inconclusive effect.** The [held-out transition evaluation]({prefix}results/edge_adaption.json) compared {r['paired_rows']:,} matched training prompts after excluding {r['quarantined_conflicts']} conflicting identifier from both arms. The {r['holdout_rows']:,} original holdout rows cover {r['holdout_groups']} unseen scenarios. Rewriting slightly improved ranking and worsened Brier error. Every paired 95% interval includes zero.",
+        "",
+        *table(["Metric", "Raw text", "Adapted text", "Adapted minus raw", "95% CI"], [
+            [label, f"{e['raw'][i]:.5f}", f"{e['adapted'][i]:.5f}", f"{e['delta'][i]:+.5f}",
+             f"[{e['ci95'][0][i]:+.5f}, {e['ci95'][1][i]:+.5f}]"] for i,label in enumerate(r["metrics"])]),
+        f"Intervals resample entire validation scenarios over {e['draws']:,} draws. The structured model remains deployed. [Methods]({prefix}ADAPTION_INTEGRATION.md).", ""
+    ]
+
+
 def intro():
     b, k, a, d = map(read, ["blackout", "kernel", "causality", "core_comparison"])
     metrics = b["macro_brier"]
@@ -138,12 +151,13 @@ def intro():
         "",
         "## Adaption AI",
         "",
+        *transition_result(),
         f"The completed training-only rewrite processed {service['parse_stats']['total_adapted_rows']} development examples. "
         f"Adaption's text score rose from {quality['score_before']} to {quality['score_after']}. "
         "The numeric features matched a serialization control, so the rewrite added no predictive signal. "
         f"The Invent retry generated {rare['profile']['rows']} fictional scenarios. We extracted stress conditions from the prompts and replayed them in the simulator. The prompt-weighted mix changed raw twin Brier by {rare['delta']:+.5f} [95% paired interval {rare['ci95'][0]:+.5f}, {rare['ci95'][1]:+.5f}] versus matched input. [Stress profiles](docs/CORE_EVIDENCE.md#invent-stress-profiles).",
         "",
-        "The first Invent attempt failed. The separate local augmentation test did not improve original accuracy. A new grouped transition experiment sent training-only examples to Adaption. The release holdout stays local. "
+        "The first Invent attempt failed. The separate local augmentation test did not improve original accuracy. Only training examples were sent for the transition rewrite. "
         "[Integration and ablations](ADAPTION_INTEGRATION.md) · [Run log](docs/adaption/run_log.md)",
         "",
     ]

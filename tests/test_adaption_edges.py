@@ -24,6 +24,10 @@ def test_training_prompt_lineage():
     assert 1 not in align(tr, rows + [rows[1]])
     with pytest.raises(ValueError, match="Unknown"):
         align(tr, [dict(rows[0], prompt=next(render(va))["prompt"])])
+    quarantine = set()
+    mixed = [dict(rows[0], enhanced_prompt="E00002"), *rows]
+    assert set(align(tr, mixed, quarantine=quarantine)) == {1,2,3}
+    assert quarantine == {0}
     with pytest.raises(ValueError, match="Conflicting"):
         align(tr, [dict(rows[0], enhanced_prompt="E00002")])
 
@@ -40,8 +44,6 @@ def test_group_bootstrap_sign_and_identity():
 
 def test_live_holdout_never_uploaded():
     path = RESULTS / "edge_adaption.json"
-    if not path.exists():
-        return
     report = json.loads(path.read_text())
     model = json.loads((RESULTS / "kernel.json").read_text())["model"]
     assert report["groups"] == sorted(model["validation_groups"][0])

@@ -48,7 +48,7 @@ def prepare_training():
     )
 
 
-def align(train, records):
+def align(train, records, *, quarantine=None):
     """Join by the exact unmodified input. Never learn labels from generated outputs."""
     import re
 
@@ -69,7 +69,11 @@ def align(train, records):
         if not isinstance(text, str) or not text.strip():
             continue
         if any(int(code) != i for code in re.findall(r"\bE(\d{5})\b", text)):
-            raise ValueError("Conflicting training ID")
+            if quarantine is None:
+                raise ValueError("Conflicting training ID")
+            quarantine.add(i)
+            duplicates.add(i)
+            continue
         matched[i] = text
     for i in duplicates:
         matched.pop(i, None)
@@ -139,7 +143,8 @@ def evaluate(path):
 
     train, test = rows()
     records = [json.loads(s) for s in path.read_text(encoding="utf-8-sig").splitlines() if s.strip()]
-    matched = align(train, records)
+    quarantine = set()
+    matched = align(train, records, quarantine=quarantine)
     ids = sorted(matched)
     labels = train.ignited_next_step.to_numpy()[ids]
     if len(np.unique(labels)) != 2:
@@ -167,6 +172,7 @@ def evaluate(path):
             holdout_rows=len(test),
             output_rows=len(records),
             paired_rows=len(ids),
+            quarantined_conflicts=len(quarantine),
             changed_prompts=sum(x != z for x, z in zip(raw, revised)),
             metrics=["Brier", "AUROC", "Average precision"],
             effect=effect,

@@ -348,7 +348,9 @@ def build_root_status() -> None:
 
 
 def main() -> int:
-    from core_evidence import details, update_failures
+    from core_evidence import details, update_failures, transition_result
+    (ROOT / "docs/ADAPTION_INTEGRATION.md").write_text(
+        "# Adaption AI | Grouped transition holdout\n\n" + "\n".join(transition_result("../")), encoding="utf8")
     update_failures()
     from release_tables import update
     update()

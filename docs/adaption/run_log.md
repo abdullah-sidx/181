@@ -75,3 +75,5 @@ The Copilot training route exists, but no training-specific estimate was availab
 The retry subsequently reached succeeded. The full requested sample was downloaded and checked locally. See the [profile audit](../CORE_EVIDENCE.md#invent-stress-profiles). A final billing receipt was unavailable.
 
 A later estimate-only API request reported 891 available credits, down 106 from the initial 997. This matches the combined estimates. The available balance may include reservations and does not establish individual settled charges. No additional generation was launched.
+
+The transition rewrite completed. A conflicting identifier halted scoring. We excluded that pair from both arms before evaluating. [Grouped results and uncertainty](../ADAPTION_INTEGRATION.md) are inconclusive.

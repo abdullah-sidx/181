@@ -38,7 +38,9 @@ def read(name):
 
 
 def registry():
-    entries = []
+    entries = [dict(claim="Scenario-held-out Adaption rewrite with paired confidence intervals",
+                    command="python scripts/tasks.py edge-adaption", evidence="results/edge_adaption.json",
+                    scope="Refitting requires private training export. Public verification checks the aggregate report.")]
     if (ROOT / "results/panel_review.json").exists():
         entries.append({"claim":"Matched dispatch challenge and score review", "command":"python scripts/tasks.py review", "evidence":"results/panel_review.json"})
     for claim, (target, file) in REGISTRY.items():

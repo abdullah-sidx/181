@@ -2,6 +2,12 @@
   "schema_version": "1.0",
   "claims": [
     {
+      "claim": "Scenario-held-out Adaption rewrite with paired confidence intervals",
+      "command": "python scripts/tasks.py edge-adaption",
+      "evidence": "results/edge_adaption.json",
+      "scope": "Refitting requires private training export. Public verification checks the aggregate report."
+    },
+    {
       "claim": "Matched dispatch challenge and score review",
       "command": "python scripts/tasks.py review",
       "evidence": "results/panel_review.json"

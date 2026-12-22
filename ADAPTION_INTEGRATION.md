@@ -1,5 +1,7 @@
 ﻿# Adaption AI integration
 
+The [paired results and confidence intervals](docs/ADAPTION_INTEGRATION.md) show a mixed, inconclusive effect. See [the underlying report](results/edge_adaption.json).
+
 ## Ignition data
 
 The uploaded prompts contain only the training partition. The service rewrote each row and scored the text. The offline command `python scripts/tasks.py adapted` restores row order, rejects conflicting holdout references, retrieves labels from frozen training IDs, and fits identical classifiers on original, serialized and enhanced features. The paired intervals resample the same validation rows for both predictors. They condition on fitted models and do not account for region-month correlation. See [the report](results/adaption_ignition.json) and [run log](docs/adaption/run_log.md).
