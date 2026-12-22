@@ -17,6 +17,11 @@
       "command": "python scripts/tasks.py studies"
     },
     {
+      "claim": "Held-out checkpoint residuals and peak errors",
+      "evidence": "results/failure_cases.json",
+      "command": "python scripts/tasks.py studies"
+    },
+    {
       "claim": "Matched CAL01 and synthetic estimator comparison",
       "evidence": "results/estimators.json",
       "command": "python scripts/tasks.py studies"

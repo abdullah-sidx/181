@@ -335,3 +335,22 @@ def details():
         [name, *[f"{row[field]:.8f}" for field in ("auc","ap","brier")]]
         for name,row in control["metrics"].items()])
     return "\n".join(lines)
+
+
+def update_failures():
+    path = ROOT / "docs/RESULTS_AUDIT.md"
+    section = "## Where forecasts fail"
+    old = path.read_text(encoding="utf8")
+    start = old.partition(section)[0].rstrip()
+    end = old.partition("<!-- end failures -->")[2].strip()
+    data = read("failure_cases")
+    rows = data["records"]
+    peak = max(rows, key=lambda x:x["macro"])
+    lines = [start, "", section, "",
+        f"The largest mean Brier error occurred at step {peak['cut']}. The expected area of new spread over the following hour differed from the observed total by {peak['bias_ha'][3]:+.1f} ha. At step {rows[-1]['cut']} the difference was {rows[-1]['bias_ha'][3]:+.1f} ha. A uniform downward adjustment would worsen an existing underestimate. These are held-out CAL01 results after calibration.", "",
+        "![Signed forecast errors across checkpoints](../figures/calibration_errors.png)", "",
+        f"Each block spans {data['block_side_cells']} cells on each side. The ring marks the block and target with the highest mean squared error in that row. Opposite errors can cancel within a block. Signed area is expected minus observed. See [the case records](../results/failure_cases.json).", ""]
+    lines += table(["Step","Mean Brier","Active","Affected","New 30 min","New 60 min","New 60 min bias (ha)","Worst block target"], [
+        [r["cut"],f"{r['macro']:.5f}",*[f"{v:.5f}" for v in r["brier"]],f"{r['bias_ha'][3]:+.1f}",r["peak"]["target"]] for r in rows])
+    lines += ["<!-- end failures -->",end]
+    path.write_text("\n".join(lines).rstrip()+"\n",encoding="utf8")

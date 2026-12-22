@@ -167,6 +167,9 @@ def main():
     from .transition_control import main as control
 
     control()
+    from .failures import main as failures
+
+    failures()
 
 
 if __name__ == "__main__":

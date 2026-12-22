@@ -53,3 +53,21 @@ The [reliability plot](CORE_EVIDENCE.md#held-out-calibration) pools held-out cel
 To preserve nesting, separate each forecast into burning, spent, first ignition in the short window, first ignition in the remaining window and still untouched. Raise each mass to the inverse temperature, normalize and recombine. Structural zeroes stay zero. Each outer checkpoint is excluded when fitting the sensor model, spread parameters and temperature. Each inner prediction also excludes its own checkpoint. Select temperature by mean inner Brier. Some forecast windows overlap other observation histories on this same incident. These are retrospective development folds, with no geographic independence.
 
 Every target improved on pooled Brier and ECE. The longest horizon saw only a marginal Brier gain. The export temperature uses all out-of-fold CAL01 predictions. Blind accuracy remains unknown. The pre-calibration exports are preserved at the checkpoint-pre-calibration tag.
+
+## Where forecasts fail
+
+The largest mean Brier error occurred at step 54. The expected area of new spread over the following hour differed from the observed total by +174.4 ha. At step 66 the difference was -90.5 ha. A uniform downward adjustment would worsen an existing underestimate. These are held-out CAL01 results after calibration.
+
+![Signed forecast errors across checkpoints](../figures/calibration_errors.png)
+
+Each block spans 4 cells on each side. The ring marks the block and target with the highest mean squared error in that row. Opposite errors can cancel within a block. Signed area is expected minus observed. See [the case records](../results/failure_cases.json).
+
+| Step | Mean Brier | Active | Affected | New 30 min | New 60 min | New 60 min bias (ha) | Worst block target |
+|---|---|---|---|---|---|---|---|
+| 18 | 0.01443 | 0.01284 | 0.01072 | 0.01255 | 0.02160 | +27.4 | new_affected_3 |
+| 30 | 0.02914 | 0.02760 | 0.02084 | 0.02493 | 0.04319 | +120.3 | new_affected_6 |
+| 42 | 0.05206 | 0.04949 | 0.03929 | 0.04299 | 0.07645 | +145.0 | burning_now |
+| 54 | 0.06494 | 0.06810 | 0.05829 | 0.04976 | 0.08359 | +174.4 | new_affected_6 |
+| 66 | 0.05837 | 0.06716 | 0.05666 | 0.04714 | 0.06253 | -90.5 | burning_now |
+
+<!-- end failures -->

@@ -89,3 +89,13 @@ def test_control_rejects_heldout_rows():
     kernel = json.loads((RESULTS / "kernel.json").read_text())
     assert sum(f["rows"] for f in report["folds"]) == kernel["model"]["rows"]
     np.testing.assert_allclose(report["metrics"]["raw"]["brier"], kernel["model"]["metrics"]["brier"])
+
+
+def test_residuals_match_nested_scores():
+    cases = json.loads((RESULTS / "failure_cases.json").read_text())
+    folds = json.loads((RESULTS / "reliability.json").read_text())["folds"]
+    assert [r["cut"] for r in cases["records"]] == [f["cut"] for f in folds]
+    for row, fold in zip(cases["records"], folds):
+        np.testing.assert_allclose(row["brier"], fold["calibrated"])
+        np.testing.assert_allclose(row["macro"], np.mean(row["brier"]))
+        assert max(row["brier"]) <= row["peak"]["brier"] <= 1

@@ -41,3 +41,4 @@
 - 01:34 IST - Paired stress tests showed the largest loss under simultaneous forecast and sensor failures. Next evaluate calibration with held-out checkpoints.
 - 05:53 IST - State of project after a workstation clock gap from 01:36 to 05:53. Both missions run offline. Nested calibration improved every pooled target. Calibrated blind exports and viewer passed all delayed-arrival replays. Next examine cached Adaption coverage, then failure maps and demo.
 - 05:55 IST - Reproduced grouped raw transition scores and isolated training precision. No matching Adaption export or approved budget was available. Next map the largest forecast errors.
+- 05:56 IST - Mapped held-out residuals and documented how the largest overprediction reverses at the last checkpoint. Next build the offline recording asset.
