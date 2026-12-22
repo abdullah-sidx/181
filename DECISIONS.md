@@ -64,3 +64,9 @@ The installed SDK and https://docs.adaptionlabs.ai/autoscientist/overview/ suppo
 Only the current measurement enters policy calls. Planner rollouts use persistence plus assumed perturbations. Absolute scenario and seed are reserved for the physical simulator. On the pilot, greedy beat Hungarian but lost confirmation. Retain Hungarian, delay discount and preemption for the untouched comparison. Full evidence regeneration follows the implementation commit.
 ## D-011 Single water dose
 The old suppression loop tested wetting eligibility after modifying burning cells, applying moisture twice to just-extinguished cells. Snapshot the mask before extinction. Stress water effectiveness by changing direct strength, moisture boost and wet ignition penalty together. Firebreaks retain their mechanical effect. Freeze configuration before fresh comparison on seeds 2000 through 2029.
+
+## Release service verification
+
+Installed Adaption SDK 0.21.0 exposes datasets.adapt and datasets.invent with estimate mode. The dataset response uses id for Invent and dataset_id for Adapt. The [AutoScientist create reference](https://docs.adaptionlabs.ai/api/python/resources/autoscientist/methods/create) and installed signature expose no estimate flag. The [estimate guide](https://docs.adaptionlabs.ai/tools/mcp/) confirms this. The installed client exposes autoscientist.create but no separate finetune_jobs client. Training-model listing and hyperparameter recommendations are available. Neither provides a binding training credit estimate. A preprocessing quote covers a different operation. No training request was submitted under the estimate-first approval.
+
+Task Scheduler jobs now perform read-only checks and a verified tag-only freeze. See [operations](docs/OPERATIONS.md). The earlier private launcher could commit status changes. Its replacement cannot create a commit or push a branch.

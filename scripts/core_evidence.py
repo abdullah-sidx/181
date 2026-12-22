@@ -140,7 +140,7 @@ def intro():
         f"The completed training-only rewrite processed {service['parse_stats']['total_adapted_rows']} development examples. "
         f"Adaption's text score rose from {quality['score_before']} to {quality['score_after']}. "
         "The numeric features matched a serialization control, so the rewrite added no predictive signal. "
-        "Invent failed. The separate local augmentation test did not improve original accuracy. No organizer data was sent to Adaption. "
+        "The first Invent attempt failed. The separate local augmentation test did not improve original accuracy. A new grouped transition experiment sent training-only examples to Adaption. The release holdout stays local. "
         "[Integration and ablations](ADAPTION_INTEGRATION.md) · [Run log](docs/adaption/run_log.md)",
         "",
     ]
@@ -338,7 +338,7 @@ def details():
         [target, *[f"{scores[a][target][metric]:.5f}" for metric in ("brier","ece") for a in ("raw","calibrated")]]
         for target in scores["raw"]])
     control = read("transition_control")
-    lines += ["## Grouped transition control", "", f"Training values rounded to {control['training_decimal_places']} decimal places on {len(control['folds'])} scenario-disjoint folds. Validation retains original precision. This isolates serialization effects. No Adaption transition export is available.", ""]
+    lines += ["## Grouped transition control", "", f"Training values rounded to {control['training_decimal_places']} decimal places on {len(control['folds'])} scenario-disjoint folds. Validation retains original precision. This isolates serialization effects. The service-backed comparison uses a separate held-out scenario group.", ""]
     lines += table(["Training data", "AUROC", "Average precision", "Brier"], [
         [name, *[f"{row[field]:.8f}" for field in ("auc","ap","brier")]]
         for name,row in control["metrics"].items()])

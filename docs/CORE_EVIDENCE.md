@@ -314,7 +314,7 @@ Temperature fitted on the complete CAL01 out-of-fold set for blind deployment is
 
 ## Grouped transition control
 
-Training values rounded to 2 decimal places on 5 scenario-disjoint folds. Validation retains original precision. This isolates serialization effects. No Adaption transition export is available.
+Training values rounded to 2 decimal places on 5 scenario-disjoint folds. Validation retains original precision. This isolates serialization effects. The service-backed comparison uses a separate held-out scenario group.
 
 | Training data | AUROC | Average precision | Brier |
 |---|---|---|---|

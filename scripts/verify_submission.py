@@ -229,7 +229,7 @@ def _check_secrets(errors: list[str]) -> None:
             errors.append(f"Secret file tracked in git: {rel}")
             continue
         p = ROOT / rel
-        if not p.exists() or p.stat().st_size > 2_000_000:
+        if not p.exists():
             continue
         if p.suffix.lower() in (".png", ".gif", ".npz", ".npy", ".parquet", ".zip", ".pdf"):
             continue

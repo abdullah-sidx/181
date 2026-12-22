@@ -1,6 +1,6 @@
 # Data and submission handoff
 
-All release inputs are integrated locally. The combined and split forecasts are in outputs. Reproduction requires the original ZIP or verified extracted tables. Cached verification works without it. See docs/CORE_DATA_SWAP.md and docs/NEEDS_FROM_HUMAN.md. The previously completed Adaption rewrite was evaluated on development examples. Invent failed. No new spending was authorized.
+All release inputs are integrated locally. The combined and split forecasts are in outputs. Reproduction requires the original ZIP or verified extracted tables. Cached verification works without it. See docs/CORE_DATA_SWAP.md and docs/NEEDS_FROM_HUMAN.md. The previously completed Adaption rewrite was evaluated on development examples. The first Invent run failed. A later approval covers the quoted transition adaptation and a single Invent retry.
 
 Public policy update · The organizer archive, raw directories and private cache are excluded. See data/README.md. Run verify for a portable checkout or verify --full with authorized inputs. The revised freeze is 22:30 IST. Next compare estimators on identical calibration and twin cases.
 
@@ -23,3 +23,5 @@ Public policy update · The organizer archive, raw directories and private cache
 06:10 IST - Walking skeleton ready before 08:00. Retained the calibrated particle CSVs because no alternative wins both evaluation suites. Regenerated all exports byte for byte with pinned packages. The local release jobs now repeat generation and check against skeleton-v1 before publication. Next time portable verification and confirm the remote tag.
 
 12:43 IST - Midday review completed on independent matched dispatch trials. Reserve saved charges but increased travel. Added paired spatial uncertainty, per-fold fitting records, wind counterfactuals and probability diagnostics. Next evaluate training-only Adaption output and secure the freeze job.
+
+12:49 IST - State of project after the midday review. The local scheduler now has read-only status and audit jobs and a tag-only freeze. The service accepted both quoted requests. Training was skipped because it has no cost preview. Next validate returned records and record the walkthrough.
