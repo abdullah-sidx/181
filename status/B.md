@@ -1,6 +1,6 @@
 # Data and submission handoff
 
-All release inputs are integrated locally. The combined and split forecasts are in outputs. Reproduction requires the original ZIP. Cached verification works without it. See docs/CORE_DATA_SWAP.md and docs/NEEDS_FROM_HUMAN.md. The previously completed Adaption rewrite was evaluated on development examples. Invent failed. No new spending was authorized.
+All release inputs are integrated locally. The combined and split forecasts are in outputs. Reproduction requires the original ZIP or verified extracted tables. Cached verification works without it. See docs/CORE_DATA_SWAP.md and docs/NEEDS_FROM_HUMAN.md. The previously completed Adaption rewrite was evaluated on development examples. Invent failed. No new spending was authorized.
 
 Public policy update · The organizer archive, raw directories and private cache are excluded. See data/README.md. Run verify for a portable checkout or verify --full with authorized inputs. The revised freeze is 22:30 IST. Next compare estimators on identical calibration and twin cases.
 
@@ -17,3 +17,5 @@ Public policy update · The organizer archive, raw directories and private cache
 05:57 IST - Built and visually checked the offline forecast loop from the calibrated CSVs. Next verify the portable checkout and isolated full regeneration.
 
 06:04 IST - State of project. Portable verification passed on 0be8641. The remote worker lacked repository access. A Windows probe read this checkout and local status, 20:00 audit and 22:30 freeze jobs are registered. Three alternative rules passed a pilot on separate seeds. Next confirm isolated regeneration. No score claimed from the pilot.
+
+06:06 IST - Isolated full regeneration at 0be8641 passed. Forecast CSVs matched byte for byte. All release reports matched except timing and revision metadata. Clean verification at 8b4434d passed without organizer data. Extended metadata checks to every result. Next scheduled status checkpoint at 07:25 IST, review at 20:00 and freeze at 22:30.

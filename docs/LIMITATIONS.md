@@ -6,7 +6,7 @@
 - Thermal calibration uses a histogram, regional agreement and heuristic delay and saturation penalties. Shared errors can appear reliable. A localized ensemble can break spatial continuity. The latest-reading baseline has no memory or independent prediction of future spread.
 - The roster file gives speed, capacity, start and cooldown. Knockdown effectiveness, no refill, whole-step cooldown, free travel across terrain, single-cell actions and initial staging are modeling choices. No roads, crew safety rules, asset values or suppression observations were supplied. Protected cells are counted uniformly.
 - The simulator has no independent long-range spotting process. Large oracle gains depend on early access to the initial ignition. Most partially observed incidents remain uncontrolled at the cutoff. The use of finite particles can produce exact zero probabilities even when an event is possible.
-- The source archive is excluded from Git. Use the organizer ZIP for regeneration. The cached outputs and consistency checks remain available offline. No real incident decisions should be based on this model.
+- The source archive is excluded from Git. Use the organizer ZIP or checksum-matched original tables for regeneration. The cached outputs and consistency checks remain available offline. No real incident decisions should be based on this model.
 
 ## Historical notes for the development experiments
 

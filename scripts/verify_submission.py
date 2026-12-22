@@ -2,7 +2,7 @@
 
 Checks:
 1. Required results/*.json files exist and contain metadata + data_provenance.
-2. No premature data_provenance="core" before core data exists in data/raw/core/.
+2. Core reports match the verified archive inventory and experiment configuration.
 3. CLAUDE.md and AGENTS.md are byte-for-byte identical.
 4. All relative markdown links in README.md resolve on disk.
 5. Key injected numeric values from comparison.json and ml_metrics.json appear in README.md.
@@ -65,7 +65,9 @@ def _check_results_metadata(errors: list[str]) -> bool:
     has_core_data |= bool(inventory.get("archive_sha256") and len(inventory.get("files", {})) == 10)
 
     ok = True
-    for fname in REQUIRED_RESULTS:
+    # Include supplemental studies and optional panel runs even in the fast gate.
+    required = set(REQUIRED_RESULTS) | {p.name for p in RESULTS.glob("*.json")}
+    for fname in sorted(required):
         fpath = RESULTS / fname
         if not fpath.exists():
             errors.append(f"Missing required result artifact: results/{fname}")
@@ -81,7 +83,7 @@ def _check_results_metadata(errors: list[str]) -> bool:
             errors.append(f"results/{fname} invalid data_provenance={prov!r}")
             ok = False
         if prov in ("core", "core+dev") and not has_core_data:
-            errors.append(f"results/{fname} claims data_provenance={prov!r} but data/raw/core/ is empty")
+            errors.append(f"results/{fname} claims data_provenance={prov!r} without a release inventory")
             ok = False
     return ok
 
