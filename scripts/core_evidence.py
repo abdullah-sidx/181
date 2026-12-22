@@ -315,7 +315,7 @@ def details():
         [[f"{float(loss):.0%}", *[f"{v:.5f}" for v in x]] for loss, x in d["dropout_brier"].items()],
     )
     study = read("estimators")
-    lines += ["## Matched estimators", "", "Lower macro Brier wins. The selection rule assigns equal weight to CAL01 and the synthetic suite. Each case uses identical observations across methods.", ""]
+    lines += ["## Matched estimators", "", "Lower raw macro Brier is better. The original combined ranking gives each suite equal weight. Deployment requires improvement over the calibrated skeleton in both suites. Each case uses identical observations across methods.", ""]
     lines += table(["Method", "CAL01", "Synthetic twins", "Combined"], [
         [arm, f"{v:.5f}", f"{study['summary']['twin'][arm]:.5f}", f"{(v+study['summary']['twin'][arm])/2:.5f}"]
         for arm, v in study["summary"]["cal"].items()])

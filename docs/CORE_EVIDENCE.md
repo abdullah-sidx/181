@@ -277,7 +277,7 @@ Full state includes nearest, static and oracle. Partial observations include obs
 
 ## Matched estimators
 
-Lower macro Brier wins. The selection rule assigns equal weight to CAL01 and the synthetic suite. Each case uses identical observations across methods.
+Lower raw macro Brier is better. The original combined ranking gives each suite equal weight. Deployment requires improvement over the calibrated skeleton in both suites. Each case uses identical observations across methods.
 
 | Method | CAL01 | Synthetic twins | Combined |
 |---|---|---|---|

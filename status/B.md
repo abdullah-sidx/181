@@ -19,3 +19,5 @@ Public policy update · The organizer archive, raw directories and private cache
 06:04 IST - State of project. Portable verification passed on 0be8641. The remote worker lacked repository access. A Windows probe read this checkout and local status, 20:00 audit and 22:30 freeze jobs are registered. Three alternative rules passed a pilot on separate seeds. Next confirm isolated regeneration. No score claimed from the pilot.
 
 06:06 IST - Isolated full regeneration at 0be8641 passed. Forecast CSVs matched byte for byte. All release reports matched except timing and revision metadata. Clean verification at 8b4434d passed without organizer data. Extended metadata checks to every result. Next scheduled status checkpoint at 07:25 IST, review at 20:00 and freeze at 22:30.
+
+06:10 IST - Walking skeleton ready before 08:00. Retained the calibrated particle CSVs because no alternative wins both evaluation suites. Regenerated all exports byte for byte with pinned packages. The local release jobs now repeat generation and check against skeleton-v1 before publication. Next time portable verification and confirm the remote tag.

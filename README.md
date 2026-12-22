@@ -10,13 +10,19 @@ FIRELINE reconstructs a wildfire from delayed, contradictory sensor readings. It
 
 [Briefing](docs/problem/bonus_blackout.md) · [Evidence manifest](submission_manifest.json) · [Method audit](docs/RESULTS_AUDIT.md) · [Demo script](docs/DEMO_SCRIPT.md) · [Limitations](docs/LIMITATIONS.md) · [References](docs/REFERENCES.md)
 
+## Walking skeleton
+
+The submitted CSVs retain the **skeleton-v1** calibrated particle forecasts. The [estimator comparison](docs/CORE_EVIDENCE.md#matched-estimators) uses raw probabilities. The smoother scored better on CAL01 but worse on the synthetic twins. No replacement has demonstrated lower mean Brier on both leave-one-checkpoint-out CAL01 and matched twin experiments against the deployed skeleton. A better combined average alone cannot replace it.
+
+With authorized inputs, run `python scripts/tasks.py regenerate` before publication. This rebuilds all blind CSVs in temporary storage from the cleaned release and fitted kernel, refits the calibration temperature, and checks both sets against the approved hashes. A failed run preserves the submitted files. Run `python scripts/tasks.py verify` to validate the public checkout without raw files.
+
 ## Verify or reproduce
 
-Use a fresh Python 3.11 environment. Setup installs dependencies. The next command checks the committed evidence, output hashes, probability constraints, paired comparisons, tests and Git history offline.
+Use a fresh Python 3.11 environment. Setup installs the pinned runtime and test dependencies. The next command checks the committed evidence, output hashes, probability constraints, paired comparisons, tests and Git history offline.
 
 ```sh
 python scripts/tasks.py setup
-python scripts/tasks.py verify --final
+python scripts/tasks.py verify
 ```
 
 For regeneration, place the unchanged organizer archive `PS1_THE_BLACKOUT_Wind_Shift_Datasets.zip` at the repository root. Raw inputs stay local. [Data placement and extracted-file alternative](data/README.md). Verification without the archive checks cached artifacts and reports that distinction. The quick run writes analysis to `scratch/blackout/`. The full run replaces generated evidence.
