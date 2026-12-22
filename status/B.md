@@ -27,3 +27,5 @@ Public policy update · The organizer archive, raw directories and private cache
 12:49 IST - State of project after the midday review. The local scheduler now has read-only status and audit jobs and a tag-only freeze. The service accepted both quoted requests. Training was skipped because it has no cost preview. Next validate returned records and record the walkthrough.
 
 12:55 IST - Invent retry succeeded. Prompt frequencies drove a paired stress study with higher average error than matched inputs. Synthetic completions remain excluded from dispatch. Next isolate wind-convention effects and evaluate the pending transition rewrite.
+
+13:00 IST - Added a direction compass and matched wind-convention ablation. Standard and mixed forecast directions did not improve both validation suites. The skeleton remains unchanged. Verified both viewer modes in Edge and recorded a local narrated walkthrough. Next complete the grouped training ablation.

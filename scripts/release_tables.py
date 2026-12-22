@@ -175,5 +175,30 @@ def update():
             for r in audit["blind"]
         ],
     )
+    wind = read("wind_test")
+    lines += [
+        "### Test a physical forecast direction",
+        "",
+        "Freeze the assimilated particles, wind readings and future random draws. Change only the north component during the forecast or average both conventions before applying the same fold temperature. Raw current-state probabilities agree exactly before joint calibration. Positive differences mean higher error than skeleton-v1. Intervals resample CAL01 spatial blocks with their full histories or complete twin worlds.",
+        "",
+    ]
+    lines += table(
+        ["Suite", "Rollout", "Mean Brier", "Paired change", "95% interval"],
+        [
+            [
+                suite,
+                arm,
+                f"{r['mean']:.6f}",
+                f"{r['delta']:+.6f}",
+                f"[{r['ci95'][0]:+.6f}, {r['ci95'][1]:+.6f}]",
+            ]
+            for suite, comparison in wind["summary"].items()
+            for arm, r in comparison.items()
+        ],
+    )
+    lines += [
+        "Neither alternative improves both suites. The CAL01 differences are inconclusive. The twins reuse the fitted generator, which favors the original convention. This test cannot establish the correct coordinate convention for a real incident. [Forecast-only experiment](../results/wind_test.json).",
+        "",
+    ]
     lines += ["<!-- end release checks -->", end]
     path.write_text("\n".join(lines).rstrip() + "\n", encoding="utf8")

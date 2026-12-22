@@ -4,7 +4,7 @@
 
 FIRELINE reconstructs a wildfire from delayed, contradictory sensor readings. It predicts which cells may ignite next and coordinates a limited fleet under uncertainty. The organizer data describe a synthetic benchmark. This software is for research and demonstration only.
 
-**[Open the offline viewer locally](figures/blackout.html)** · Compare BLIND01 and BLIND02 at each checkpoint. Hover over the map to inspect a cell. Switch to Fleet replay to see how simulated crews respond to partial observations. The replay is a separate experiment. No browser server, API key or network is required.
+**[Open the offline viewer locally](figures/blackout.html)** · Compare BLIND01 and BLIND02 at each checkpoint. Hover over the map to inspect a cell. The compass distinguishes physical downwind, the fitted wind response and the expected spread center. Switch to Fleet replay to see how simulated crews respond to partial observations. The replay is a separate experiment. No browser server, API key or network is required.
 
 **Prediction files** · [Combined CSV](outputs/blind_predictions_all.csv) · [BLIND01](outputs/blind_predictions_BLIND01.csv) · [BLIND02](outputs/blind_predictions_BLIND02.csv) · [Format assumption](outputs/FORMAT_NOTE.md)
 

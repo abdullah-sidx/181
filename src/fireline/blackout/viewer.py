@@ -21,14 +21,26 @@ def payload():
     env.north_response = params["north"]
     seed = core["seed_info"]["seeds"][0]
     forecasts = {}
+    xy = np.indices((64, 64)).reshape(2, -1)
     for (s, c), df in pd.read_csv(ROOT / "outputs/blind_predictions_all.csv").groupby(
         ["scenario_id", "cutoff_step"]
     ):
         audit = b["packets"][f"{s}_{c}"]
+        delta = np.average(xy, axis=1, weights=df[TARGETS[3]]) - np.average(
+            xy, axis=1, weights=df[TARGETS[0]]
+        )
+        wind_from = audit["wind"][1]
+        downwind = (wind_from + 180) % 360
         forecasts[f"{s}_{c}"] = dict(
             maps=[encode(np.rint(255 * df[t])) for t in TARGETS],
             expected=[float(df[t].sum()) for t in TARGETS],
             wind=audit["wind"],
+            compass=[
+                downwind,
+                (-wind_from) % 360 if params["north"] == -1 else downwind,
+                np.degrees(np.arctan2(delta[1], -delta[0])) % 360,
+            ],
+            offset=float(np.linalg.norm(delta)),
             count=audit["packets"],
             last=audit["max_arrival"],
         )

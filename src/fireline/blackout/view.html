@@ -17,6 +17,9 @@ input{accent-color:#ff995c;flex:1;min-width:100px}#metric{color:#ffd48b;font:bol
 #readout,output,td{font:14px ui-monospace,monospace}#readout{color:#85dec8;margin-top:8px}
 table{border-collapse:collapse;width:100%;text-align:left;margin-top:12px}td,th{padding:7px 2px;border-bottom:1px solid #30444d}th{font-size:12px;color:#aac3ca}footer{padding-top:14px}
 @media(max-width:780px){main{grid-template-columns:1fr}body{padding:12px}canvas{max-width:100%}nav{gap:8px}}
+#bearings{display:flex;align-items:center;gap:15px;margin-top:14px;font-size:13px;line-height:1.65}
+#bearings svg{width:92px;flex-shrink:0}
+#note{font-size:13px;margin-bottom:0}
 </style>
 <header><strong>FIRELINE</strong><small>MISSION 01 &nbsp; / &nbsp; THE BLACKOUT &nbsp; · &nbsp; HACKHERE</small></header>
 <nav><div><button id="blind">Blind forecasts</button> <button id="sim">Fleet replay</button></div>
@@ -26,7 +29,7 @@ table{border-collapse:collapse;width:100%;text-align:left;margin-top:12px}td,th{
 <div id="readout"></div></section>
 <aside><small id="badge"></small><h1 id="title"></h1>
 <select id="layer" aria-label="Probability layer"><option>Active now</option><option>Affected to date</option><option>New within 30 min</option><option selected>New within 60 min</option></select>
-<p id="description"></p><div id="metric"></div><small id="subtitle"></small><div id="detail"></div><p id="note"></p></aside></main>
+<p id="description"></p><div id="metric"></div><small id="subtitle"></small><div id="detail"></div><div id="bearings"></div><p id="note"></p></aside></main>
 <footer><span>64 × 64 &nbsp; / &nbsp; 100 m per cell &nbsp; / &nbsp; North ↑</span><span>Synthetic benchmark · Offline playback · No operational use</span></footer>
 <script>
 const data=__PAYLOAD__;
@@ -48,9 +51,13 @@ function draw(){
  $('description').textContent=j<2?['Estimated active fire at this checkpoint.','Estimated footprint including cells that have stopped burning.'][j]:'Probability of being unaffected now and igniting within the selected horizon.';
  $('metric').textContent=p.expected[j].toFixed(1)+' ha';$('subtitle').textContent='Expected area · Sum of cell probabilities';
  $('detail').innerHTML=table(['Available evidence','Value'],[['Thermal readings',p.count.toLocaleString('en')],['Latest arrival','Step '+p.last],['Wind from',p.wind[1].toFixed(0)+'°'],['Wind speed',p.wind[0].toFixed(1)+' m/s']]);
- $('note').textContent='No blind labels are available. The map displays rounded probabilities. The CSV retains eight decimal places.';
+ const ink=['#8de6d9','#ffb262','#d0b7ff'],labels=['Physical downwind','Fitted wind response','New spread centroid, 60 min'];
+ const arrows=p.compass.map((v,k)=>'<g transform="rotate('+v+' 50 52)" fill="'+ink[k]+'"><path d="M49 52V'+(19+8*k)+'h-4l5-8 5 8h-4V52Z"/></g>').join('');
+ $('bearings').innerHTML='<svg aria-hidden="true" viewBox="0 0 100 100"><circle cx="50" cy="52" r="40" fill="#0a1419" stroke="#516872"/><text x="50" y="10" fill="white" text-anchor="middle" font-size="10">N</text>'+arrows+'</svg><div>'+p.compass.map((v,k)=>'<div style="color:'+ink[k]+'">'+labels[k]+' &nbsp; '+(Math.round(v)%360)+'&deg;</div>').join('')+'</div>';
+ $('note').textContent='No blind labels. The fitted response reflects the north component. The 60-minute centroid is '+p.offset.toFixed(1)+' cells from the active center. Small offsets make its bearing unstable. Map probabilities are rounded.';
  $('legend').innerHTML='0% <i></i> 100%';
  }else{
+ $('bearings').textContent='';
  const twin=data.twins[s],a=decode(twin.start),z=decode(twin.stop);rec=twin.events[t];
  colors=a.map((v,k)=>v>t?0:z[k]<=t?1:2);
  $('title').textContent='Belief dispatch';$('badge').textContent='SIMULATED TWIN / SEED '+data.seed;

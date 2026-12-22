@@ -176,6 +176,9 @@ def main():
     from .invent_stress import main as invent_stress
 
     invent_stress()
+    from .wind_test import main as wind_test
+
+    wind_test()
 
 
 if __name__ == "__main__":

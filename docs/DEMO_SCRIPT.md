@@ -20,7 +20,7 @@ Open [the signed error maps](RESULTS_AUDIT.md#where-forecasts-fail). Show the la
 
 **Explain uncertainty · Switch scenarios**
 
-Select BLIND02 at the same checkpoint. Point to the wind direction. Show [coverage](../figures/blackout_trust.png), then [CAL01 reconstruction](../figures/blackout_maps.png).
+Select BLIND02 at the same checkpoint. Point to the compass. Distinguish physical downwind from the north-reflected fitted direction. The third arrow points from the active center to the forecast spread center. Its direction can be unstable at small offsets. Show [coverage](../figures/blackout_trust.png), then [CAL01 reconstruction](../figures/blackout_maps.png).
 
 > Some sensors go quiet. Others disagree. The filter weighs their evidence against simulated fire histories. Only the calibration scenario has released labels. These paired images compare held-out checkpoints to the organizer truth. The blind maps are predictions.
 
@@ -34,4 +34,4 @@ Choose Fleet replay, rewind, and press Play. Pause on a white target ring. Show 
 
 Run `python scripts/tasks.py verify --final` in advance and show the completed terminal output. Open [the combined predictions](../outputs/blind_predictions_all.csv) and [the paired comparison](CORE_EVIDENCE.md). Finish with [the Adaption ablation](../ADAPTION_INTEGRATION.md).
 
-> We replayed each blind checkpoint after injecting late packets and checked the output bytes. The repository includes the negative results too. Adaption improved text quality without improving the numeric ignition features. The containment core runs offline.
+> We replayed each blind checkpoint after injecting late packets and checked the output bytes. The repository includes the negative results too. Adaption improved development text quality without improving numeric ignition features. Invent supplied scenario themes for paired stress tests. We kept the generated crew advice out of dispatch. The containment core runs offline.

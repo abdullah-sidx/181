@@ -156,4 +156,19 @@ Each entry shows mean, median and upper decile across all cells. See [histograms
 | BLIND02 | 54 | 0.124 / 0.000 / 0.464 | 0.521 / 0.599 / 1.000 | 0.078 / 0.000 / 0.284 | 0.157 / 0.000 / 0.538 |
 | BLIND02 | 66 | 0.105 / 0.000 / 0.400 | 0.745 / 0.975 / 1.000 | 0.047 / 0.000 / 0.199 | 0.087 / 0.000 / 0.384 |
 
+### Test a physical forecast direction
+
+Freeze the assimilated particles, wind readings and future random draws. Change only the north component during the forecast or average both conventions before applying the same fold temperature. Raw current-state probabilities agree exactly before joint calibration. Positive differences mean higher error than skeleton-v1. Intervals resample CAL01 spatial blocks with their full histories or complete twin worlds.
+
+| Suite | Rollout | Mean Brier | Paired change | 95% interval |
+|---|---|---|---|---|
+| cal | skeleton | 0.043787 | +0.000000 | [+0.000000, +0.000000] |
+| cal | standard | 0.044709 | +0.000922 | [-0.000367, +0.002358] |
+| cal | mixture | 0.043819 | +0.000032 | [-0.000598, +0.000723] |
+| twin | skeleton | 0.046055 | +0.000000 | [+0.000000, +0.000000] |
+| twin | standard | 0.047761 | +0.001707 | [+0.001017, +0.002423] |
+| twin | mixture | 0.046479 | +0.000424 | [+0.000137, +0.000715] |
+
+Neither alternative improves both suites. The CAL01 differences are inconclusive. The twins reuse the fitted generator, which favors the original convention. This test cannot establish the correct coordinate convention for a real incident. [Forecast-only experiment](../results/wind_test.json).
+
 <!-- end release checks -->
