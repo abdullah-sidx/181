@@ -43,3 +43,4 @@
 - 05:55 IST - Reproduced grouped raw transition scores and isolated training precision. No matching Adaption export or approved budget was available. Next map the largest forecast errors.
 - 05:56 IST - Mapped held-out residuals and documented how the largest overprediction reverses at the last checkpoint. Next build the offline recording asset.
 - 05:57 IST - Built and visually checked the offline forecast loop from the calibrated CSVs. Next verify the portable checkout and isolated full regeneration.
+- 06:04 IST - State of project. Portable verification passed on 0be8641. The remote worker lacked repository access. A Windows probe read this checkout and local status, 20:00 audit and 22:30 freeze jobs are registered. Three alternative rules passed a pilot on separate seeds. Next confirm isolated regeneration. No score claimed from the pilot.

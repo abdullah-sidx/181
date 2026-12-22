@@ -8,3 +8,5 @@
 - Keep the computer awake, connected and signed in for the scheduled freeze. Confirm the remote tag afterwards. Development closes December 22 at 23:59 IST. The later portal window through December 24 at 23:59 IST is for submission only.
 - The organizer data have been integrated. The source archive or verified original tables are needed for offline regeneration. Do not distribute it outside the authorized evaluation process.
 - The earlier Invent request failed internally. Confirm actual charges or refunds in the dashboard. No additional service job was launched because the spending field was blank. No fine-tuning cost estimate was available.
+
+- The remote status worker could not access the local checkout. Windows Task Scheduler now handles the local release jobs. Remain signed in with network access. A local probe reached the correct Git checkout. A missed run, unavailable Git credentials, conflicting update or dirty branch can block publication. Check the local job logs under scratch and verify the remote tag before submitting.

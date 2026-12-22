@@ -36,6 +36,8 @@ def read(name):
 
 def registry():
     entries = []
+    if (ROOT / "results/panel_review.json").exists():
+        entries.append({"claim":"Matched dispatch challenge and score review", "command":"python scripts/tasks.py review", "evidence":"results/panel_review.json"})
     for claim, (target, file) in REGISTRY.items():
         item = {"claim": claim, "evidence": "results/" + file, "command": "python scripts/tasks.py " + target}
         if file == "pilot.json":
@@ -47,6 +49,9 @@ def registry():
             item["scope"] = "Verify cached API evidence only. Live regeneration requires a new quote."
         entries.append(item)
     for claim, path, task in [
+        ("Forecast demonstration","figures/forecast_loop.gif","demo"),
+        ("Held-out reliability","figures/heldout_reliability.png","studies"),
+        ("Failure maps","figures/calibration_errors.png","studies"),
         ("Detailed core metrics and uncertainty", "docs/CORE_EVIDENCE.md", "evidence"),
         ("Organizer scenario viewer","figures/blackout.html","dashboard"),
         ("Source coverage and trust","figures/blackout_trust.png","forecast"),
@@ -110,4 +115,7 @@ def audit_text():
         "- The service failed. Credit here reflects a separate local experiment that matched training examples by seed and length. Neither variant beat original accuracy.",
         "- Optimization gained label recovery, source-order alignment, a numeric serialization control and paired bootstrap intervals. The control explains the apparent change.",
         "", "See [fairness](FAIRNESS.md), [observation scope](OBSERVATIONS.md) and [human decisions](NEEDS_FROM_HUMAN.md).", ""])
+    if (ROOT / "results/panel_review.json").exists():
+        from panel_scores import assessment
+        lines[6:6] = assessment(read("panel_review.json"))
     return "\n".join(lines)

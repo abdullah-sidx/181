@@ -167,7 +167,13 @@ def cmd_all(args: argparse.Namespace) -> int:
     rc = _run([sys.executable, "-m", "fireline.blackout", "blackout"])
     if rc:
         return rc
-    return _run([sys.executable, "-m", "fireline.blackout.studies"]) or _run([sys.executable, "-m", "fireline.blackout.demo"]) or cmd_evidence(args) or cmd_test(args)
+    for module in ("studies", "demo", "panel"):
+        if module == "panel" and not (ROOT / "results/panel_review.json").exists():
+            continue
+        rc = _run([sys.executable, "-m", f"fireline.blackout.{module}"])
+        if rc:
+            return rc
+    return cmd_evidence(args) or cmd_test(args)
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -185,6 +191,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("dashboard")
     sub.add_parser("studies")
     sub.add_parser("demo")
+    sub.add_parser("review").add_argument("--quick", action="store_true")
     for name in ("blackout", "kernel", "dispatch", "forecast"):
         sub.add_parser(name).add_argument("--quick", action="store_true")
     sub.add_parser("dev-data")
@@ -228,6 +235,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_dev_data(args)
     if args.target in ("blackout", "kernel", "dispatch", "forecast"):
         return _run([sys.executable, "-m", "fireline.blackout", args.target] + (["--quick"] if args.quick else []))
+    if args.target == "review":
+        return _run([sys.executable, "-m", "fireline.blackout.panel"] + (["--quick"] if args.quick else []))
     modules = {"demo":"blackout.demo", "studies":"blackout.studies", "causality":"blackout.audit", "dashboard":"blackout.viewer", "physics": "evaluation.ellipse", "rehearse": "data.rehearsal", "visuals": "viz.export_gif"}
     if args.target in modules:
         return _run([sys.executable, "-m", "fireline." + modules[args.target]])

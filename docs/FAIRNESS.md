@@ -27,3 +27,9 @@ Pilot seeds 100–105 compare alternative assignments, preemption and delay. See
 ## Final comparison
 
 The initial overnight block exposed double wetting. It is retained at checkpoint-before-moisture. After the regression fix, the headline comparison uses seeds 2000–2029. No dispatch settings changed between these runs. The final strength sweep scales both direct knockdown and wetting. Firebreaks remain possible at zero water effectiveness. The zero-fleet case is a negative control. All break-even claims are discrete observations in the wind-shift scenario. The quick run reuses pilot seeds and writes to scratch only.
+
+## Supplemental panel challenge
+
+Run `python scripts/tasks.py review --quick` for a pilot written only under scratch. The full `review` command uses a separate seed range, crosses each seed with every scenario at nominal and reduced coverage, and keeps each seed together in the paired bootstrap. The ensemble variant changes particle count. Reserve and intercept each change only one dispatch rule after initial attack. Reserve drops low-confidence targets. Intercept avoids uncertain contacts outside immediate fleet reach. Exact settings are in [panel.py](../src/fireline/blackout/panel.py). The rules were revised after a pilot in which they produced identical decisions. No pilot world enters the challenge.
+
+The challenge supplements the original experiment. Scores reflect engineering judgment with explicit promotion criteria in [the review generator](../scripts/panel_scores.py). No claim of improvement follows from a pilot. When the full result is present, verification checks the complete pairing and recomputes the intervals.

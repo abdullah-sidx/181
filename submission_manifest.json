@@ -121,6 +121,21 @@
       "scope": "Recompute local analysis from cached exports. Service grades and run state are historical."
     },
     {
+      "claim": "Forecast demonstration",
+      "evidence": "figures/forecast_loop.gif",
+      "command": "python scripts/tasks.py demo"
+    },
+    {
+      "claim": "Held-out reliability",
+      "evidence": "figures/heldout_reliability.png",
+      "command": "python scripts/tasks.py studies"
+    },
+    {
+      "claim": "Failure maps",
+      "evidence": "figures/calibration_errors.png",
+      "command": "python scripts/tasks.py studies"
+    },
+    {
       "claim": "Detailed core metrics and uncertainty",
       "evidence": "docs/CORE_EVIDENCE.md",
       "command": "python scripts/tasks.py evidence"

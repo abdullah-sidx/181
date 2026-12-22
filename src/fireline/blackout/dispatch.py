@@ -129,12 +129,12 @@ class Network:
         return (cell, np.log(likelihood), weight, v), self.delay[i]
 
 
-def episode(env, scenario, wx, params, seed, policy, net=None, drop=0, k=16, trace=False):
+def episode(env, scenario, wx, params, seed, policy, net=None, drop=0, k=16, trace=False, fleet_type=Fleet):
     env.north_response = params["north"]
     duration = params["duration"]
     age = env.initial(1, scenario)
     rng = np.random.default_rng(seed)
-    fleet = Fleet(env, scenario)
+    fleet = fleet_type(env, scenario)
     pf = Filter(env, scenario, params, k, 199) if policy == "belief" else None
     observed = np.zeros(4096)
     observed[env.start[scenario]] = 1
