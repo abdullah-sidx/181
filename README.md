@@ -4,11 +4,11 @@
 
 FIRELINE reconstructs a wildfire from delayed, contradictory sensor readings. It predicts which cells may ignite next and coordinates a limited fleet under uncertainty. The organizer data describe a synthetic benchmark. This software is for research and demonstration only.
 
-**[Open the offline viewer locally](figures/blackout.html)** · Compare BLIND01 and BLIND02 at each checkpoint. Hover over the map to inspect a cell. The compass distinguishes physical downwind, the fitted wind response and the expected spread center. Switch to Fleet replay to see how simulated crews respond to partial observations. The replay is a separate experiment. No browser server, API key or network is required.
+**[Dashboard screenshot](figures/blackout.preview.png)** · Open `figures/blackout.html` locally after cloning. Compare BLIND01 and BLIND02 at each checkpoint. Hover over the map to inspect a cell. The compass distinguishes physical downwind, the fitted wind response and the expected spread center. Switch to Fleet replay to see how simulated crews respond to partial observations. The replay is a separate experiment. No browser server, API key or network is required.
 
-**Prediction files** · [Combined CSV](outputs/blind_predictions_all.csv) · [BLIND01](outputs/blind_predictions_BLIND01.csv) · [BLIND02](outputs/blind_predictions_BLIND02.csv) · [Format assumption](outputs/FORMAT_NOTE.md)
+**Prediction summaries** · [Combined forecasts](outputs/blind_predictions_all.summary.md) · [BLIND01](outputs/blind_predictions_BLIND01.summary.md) · [BLIND02](outputs/blind_predictions_BLIND02.summary.md) · [Format assumption](outputs/FORMAT_NOTE.md)
 
-[Briefing](docs/problem/bonus_blackout.md) · [Evidence manifest](submission_manifest.json) · [Method audit](docs/RESULTS_AUDIT.md) · [Demo script](docs/DEMO_SCRIPT.md) · [Limitations](docs/LIMITATIONS.md) · [References](docs/REFERENCES.md)
+[File guide and checksums](docs/LINK_AUDIT.md) · [Briefing](docs/problem/bonus_blackout.md) · [Evidence manifest](submission_manifest.json) · [Method audit](docs/RESULTS_AUDIT.md) · [Demo script](docs/DEMO_SCRIPT.md) · [Limitations](docs/LIMITATIONS.md) · [References](docs/REFERENCES.md)
 
 ## Walking skeleton
 
@@ -40,7 +40,7 @@ python scripts/tasks.py verify --full
 - **Probability calibration** uses nested CAL01 validation. [Compare reliability before and after calibration](docs/CORE_EVIDENCE.md#held-out-calibration). Blind exports use the calibrated probabilities.
 - **Containment** · On simulated CAL01 trials, belief dispatch averaged 2823.2 ha affected versus 3313.0 ha for the observed static baseline. Still, 86.7% of belief runs reached the time limit with active fire.
 
-![Blind checkpoint forecasts on a shared probability scale](figures/forecast_loop.gif)
+![Offline wildfire dashboard](figures/blackout.preview.png)
 
 ## Bonus Mission · The Blackout
 
@@ -93,7 +93,7 @@ Belief dispatch used more charges than the observation-only baselines and travel
 
 ![Dropout and intervention comparisons](figures/core_dispatch.png)
 
-[Every KPI, tail risk and oracle gap](docs/CORE_EVIDENCE.md) · [Episode records](results/core_comparison.json) · [Dispatch fairness](docs/FAIRNESS.md)
+[Every KPI, tail risk and oracle gap](docs/CORE_EVIDENCE.md) · [Episode summary](results/core_comparison.summary.md) · [Dispatch fairness](docs/FAIRNESS.md)
 
 ## Adaption AI
 
@@ -280,9 +280,9 @@ The grid permits at most 10.0 m/min along a cardinal axis. Anderson's illustrati
 | Multisource data quality and integration | [Release adapter](src/fireline/blackout/data.py) | [Repairs and hashes](results/data_quality_report.json) |
 | Predictive model and physical consistency | [Grouped ignition model and landscape](src/fireline/blackout/model.py) | [Folds and calibration grid](results/kernel.json) |
 | Crew coordination, resources, travel and containment | [Assignment and common action rules](src/fireline/blackout/dispatch.py) | [KPI tables](docs/CORE_EVIDENCE.md) |
-| Interactive visualization and adaptability | [Viewer generator](src/fireline/blackout/viewer.py) | [Interactive replay](figures/blackout.html) |
-| Hidden state and unreliable sensors | [Localized particle filter](src/fireline/blackout/filter.py) | [Sensor diagnostics](results/blackout.json) |
+| Interactive visualization and adaptability | [Viewer generator](src/fireline/blackout/viewer.py) | [Dashboard screenshot](figures/blackout.preview.png) |
+| Hidden state and unreliable sensors | [Localized particle filter](src/fireline/blackout/filter.py) | [Sensor diagnostics](results/blackout.summary.md) |
 | Cell forecasts and arrival-time compliance | [Prediction pipeline](src/fireline/blackout/forecast.py) | [Counterfactual replay](results/causality.json) |
-| Uncertain containment and observation loss | [Twin experiment](src/fireline/blackout/dispatch.py) | [Episodes and regret](results/core_comparison.json) |
+| Uncertain containment and observation loss | [Twin experiment](src/fireline/blackout/dispatch.py) | [Episode averages](results/core_comparison.summary.md) |
 | Adaption AI, training, augmentation and evaluation | [Integration](ADAPTION_INTEGRATION.md) | [Ignition ablation](results/adaption_ignition.json) and [Copilot experiment](results/adaption_copilot.json) |
 | Reproducibility and technical understanding | [Evidence checks](src/fireline/blackout/check.py) | [Technical review](docs/SELF_AUDIT.md) |

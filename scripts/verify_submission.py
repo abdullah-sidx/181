@@ -4,7 +4,7 @@ Checks:
 1. Required results/*.json files exist and contain metadata + data_provenance.
 2. Core reports match the verified archive inventory and experiment configuration.
 3. CLAUDE.md and AGENTS.md are byte-for-byte identical.
-4. All relative markdown links in README.md resolve on disk.
+4. Local README and docs links resolve to small GitHub previews.
 5. Key injected numeric values from comparison.json and ml_metrics.json appear in README.md.
 6. Secret scan of tracked working-tree files AND git commit history.
 7. Optionally runs pytest (pass --skip-pytest to skip).
@@ -177,6 +177,58 @@ def _check_claude_agents_identical(errors: list[str]) -> None:
         errors.append("CLAUDE.md and AGENTS.md are NOT byte-for-byte identical")
 
 
+# Only a link explicitly labelled "download only" may use these large exports.
+DOWNLOAD_ONLY = {f"outputs/blind_predictions_{s}.csv" for s in ("BLIND01", "BLIND02", "all")}
+LINK = re.compile(r'(!?)\[([^\]\n]*)\]\(\s*(?:<([^>]+)>|([^\s)]+))(?:\s+"[^"]*")?\s*\)')
+REFERENCE = re.compile(r'^\s{0,3}\[[^\]]+\]:\s*<?([^>\s]+)>?', re.M)
+
+
+def _check_links(root: Path, errors: list[str]) -> None:
+    from urllib.parse import unquote, urlsplit
+
+    root = root.resolve()
+    for doc in [root / "README.md", *(root / "docs").rglob("*.md")]:
+        if not doc.is_file():
+            errors.append(f"Missing {doc.name}")
+            continue
+        text = re.sub(r"(?ms)^\x60\x60\x60.*?^\x60\x60\x60", "", doc.read_text(encoding="utf8"))
+        links = [(m[3] or m[4], m[2] if not m[1] else "") for m in LINK.finditer(text)]
+        links.extend((m[1], "") for m in REFERENCE.finditer(text))
+        for href, label in links:
+            url = urlsplit(href)
+            if url.scheme in {"https", "http", "mailto"} or not url.path:
+                continue
+            target = (doc.parent / unquote(url.path)).resolve()
+            source = f"{doc.relative_to(root)} -> {href}"
+            if not target.is_relative_to(root) or not target.exists():
+                errors.append("Broken link: " + source)
+            elif target.suffix.lower() in {".htm", ".html"}:
+                errors.append("Use a dashboard preview: " + source)
+            elif target.is_file() and target.stat().st_size >= 300_000:
+                if target.relative_to(root).as_posix() not in DOWNLOAD_ONLY or "download only" not in label.lower():
+                    errors.append("Oversized link: " + source)
+
+
+def _preview_links(text: str) -> str:
+    """Apply the release link layer without changing generated metric text."""
+    for name in ("blackout", "comparison", "core_comparison"):
+        text = text.replace(f"results/{name}.json)", f"results/{name}.summary.md)")
+    return text.replace("figures/forecast_loop.gif)", "figures/blackout.preview.png)").replace(
+        "![Blind checkpoint forecasts on a shared probability scale]", "![Offline wildfire dashboard]"
+    ).replace("[Episode records]", "[Episode summary]")
+
+
+def _refresh_links() -> None:
+    for name in ("README.md", "docs/SELF_AUDIT.md", "docs/RESULTS_AUDIT.md"):
+        path = ROOT / name
+        old = path.read_text(encoding="utf8")
+        new = _preview_links(old)
+        if old != new:
+            path.write_text(new, encoding="utf8")
+
+
+
+
 def _check_readme_links_and_numbers(errors: list[str]) -> None:
     readme = ROOT / "README.md"
     if not readme.exists():
@@ -186,14 +238,7 @@ def _check_readme_links_and_numbers(errors: list[str]) -> None:
     if "dev" not in text.lower():
         errors.append("README.md must explicitly disclose development-data provenance")
 
-    # Resolve local markdown links
-    for match in re.finditer(r"\]\(([^)]+)\)", text):
-        target = match.group(1).strip()
-        if target.startswith(("http://", "https://", "mailto:", "#")):
-            continue
-        rel = target.split("#")[0]
-        if rel and not (ROOT / rel).exists():
-            errors.append(f"Broken link in README.md: {target}")
+    _check_links(ROOT, errors)
 
     # Verify key numbers from comparison.json and ml_metrics.json appear in README
     comp_path = RESULTS / "comparison.json"
@@ -266,7 +311,10 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Verify FIRELINE submission integrity")
     parser.add_argument("--skip-pytest", action="store_true", help="Skip running pytest")
     parser.add_argument("--final", action="store_true", help="Require core simulation evidence")
+    parser.add_argument("--refresh-links", action="store_true", help="Restore preview links after evidence rebuild")
     args = parser.parse_args(argv)
+    if args.refresh_links:
+        _refresh_links()
 
     errors: list[str] = []
     _check_results_metadata(errors)
@@ -293,10 +341,10 @@ def main(argv: list[str] | None = None) -> int:
             if not (ROOT / entry["evidence"]).is_file():
                 errors.append("Missing evidence for " + entry["claim"])
         readme = (ROOT / "README.md").read_text(encoding="utf8")
-        expected = BEGIN_MARKER + "\n" + render_evidence_markdown() + END_MARKER
+        expected = BEGIN_MARKER + "\n" + _preview_links(render_evidence_markdown()) + END_MARKER
         if readme.count(BEGIN_MARKER) != 1 or expected not in readme:
             errors.append("README evidence differs from current artifacts")
-        if (ROOT / "docs/SELF_AUDIT.md").read_text(encoding="utf8") != audit_text():
+        if (ROOT / "docs/SELF_AUDIT.md").read_text(encoding="utf8") != _preview_links(audit_text()):
             errors.append("Self audit differs from current artifacts")
     except (OSError, ValueError, KeyError, TypeError) as exc:
         errors.append(f"Invalid evidence registry or inputs: {exc}")

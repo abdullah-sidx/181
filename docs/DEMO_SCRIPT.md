@@ -4,13 +4,13 @@ Record the local viewer in a browser alongside a terminal at the repository root
 
 **Optional opening loop**
 
-Play [the side-by-side forecast loop](../figures/forecast_loop.gif) at its original aspect ratio. It displays only supplied checkpoint times with a shared probability scale. Pause when the scenarios diverge. Rebuild it offline with `python scripts/tasks.py demo` using the committed CSVs.
+See the [dashboard preview](../figures/blackout.preview.png). Play `figures/forecast_loop.gif` locally at its original aspect ratio. It displays only supplied checkpoint times with a shared probability scale. Pause when the scenarios diverge. Rebuild it offline with `python scripts/tasks.py demo` using the committed CSVs.
 
 > Each row follows a different simulated incident. The maps separate current burning from the accumulated footprint and the risk of fresh ignitions. Expected area sums probabilities over the grid.
 
 **Opening · Show the blind map**
 
-Open [the viewer](../figures/blackout.html). Select BLIND01 and New within 60 min. Move the checkpoint slider back and forth across the wind shift. Hover over an exposed cell, then switch to Affected to date.
+Open `figures/blackout.html` locally. See the [dashboard preview](../figures/blackout.preview.png). Select BLIND01 and New within 60 min. Move the checkpoint slider back and forth across the wind shift. Hover over an exposed cell, then switch to Affected to date.
 
 > The bright band marks cells that have escaped the fire so far but could ignite during the next hour. The footprint includes older burns. Each map uses only measurements that had arrived by that checkpoint. The wind reading comes from this scenario.
 
@@ -32,6 +32,6 @@ Choose Fleet replay, rewind, and press Play. Pause on a white target ring. Show 
 
 **Close · Reproduce the evidence**
 
-Run `python scripts/tasks.py verify --final` in advance and show the completed terminal output. Open [the combined predictions](../outputs/blind_predictions_all.csv) and [the paired comparison](CORE_EVIDENCE.md). Finish with [the Adaption ablation](../ADAPTION_INTEGRATION.md).
+Run `python scripts/tasks.py verify --final` in advance and show the completed terminal output. Open [the prediction summary](../outputs/blind_predictions_all.summary.md) and [the paired comparison](CORE_EVIDENCE.md). Finish with [the Adaption ablation](../ADAPTION_INTEGRATION.md).
 
 > We replayed each blind checkpoint after injecting late packets and checked the output bytes. The repository includes the negative results too. Adaption improved development text quality without improving numeric ignition features. Invent supplied scenario themes for paired stress tests. We kept the generated crew advice out of dispatch. The containment core runs offline.

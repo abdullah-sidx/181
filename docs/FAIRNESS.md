@@ -6,7 +6,7 @@ All policies share a start roster and movement executor. A ready unit moves at m
 
 The nearest policy favors short travel. Static priority also weights expected ignition from fixed fuel, moisture and slope. Their observation-limited versions use recent above-threshold thermal hits with expiry and reject cells outside the physically reachable envelope. The planner weights active probability by outgoing spread toward exposed neighbors and discounts travel delay. The oracle uses the same score with exact current state. No intervention is a separate reference.
 
-The simulator draws a fixed grid of uniforms per step with the same physical seed across arms. Twin variants share sensor random numbers and scheduled coverage. Sensor values can diverge after interventions. All decisions use that scenario's latest arrived weather. Runtime varies with hardware. The operating conditions, trajectories and paired arm summaries are in [the core experiment](../results/core_comparison.json).
+The simulator draws a fixed grid of uniforms per step with the same physical seed across arms. Twin variants share sensor random numbers and scheduled coverage. Sensor values can diverge after interventions. All decisions use that scenario's latest arrived weather. Runtime varies with hardware. The [core episode summary](../results/core_comparison.summary.md) groups trials by scenario, policy and outage rate. See `results/core_comparison.json` locally for traces.
 
 ## Historical development audit follows
 

@@ -13,16 +13,16 @@ These are subjective engineering scores out of ten. They are independent of the 
 | Core / preprocessing | 9 | 9 | [data_quality_report](../results/data_quality_report.json) · 10 input tables with hashes and repair counts. Some missing values still require assumptions. |
 | Core / predictive validation | 8 | 8 | [kernel](../results/kernel.json) · Grouped AUROC 0.8322. Synthetic edges only. |
 | Core / simulation consistency | 7 | 7 | [kernel](../results/kernel.json) · 30 spread settings. North response depends on benchmark calibration. |
-| Core / allocation and coordination | 7 | 7 | [core_comparison](../results/core_comparison.json) · Full-state oracle 203.6 ha on CAL01. Early state visibility matters. |
-| Core / area and containment time | 5 | 5 | [core_comparison](../results/core_comparison.json) · Belief policy still burning in 86.7% of CAL01 trials at nominal coverage. |
-| Core / consumption and distance | 5 | 6 | [core_comparison](../results/core_comparison.json) · CAL01 belief used 55.4 charges versus 54.1 for observed static. |
+| Core / allocation and coordination | 7 | 7 | [core_comparison](../results/core_comparison.summary.md) · Full-state oracle 203.6 ha on CAL01. Early state visibility matters. |
+| Core / area and containment time | 5 | 5 | [core_comparison](../results/core_comparison.summary.md) · Belief policy still burning in 86.7% of CAL01 trials at nominal coverage. |
+| Core / consumption and distance | 5 | 6 | [core_comparison](../results/core_comparison.summary.md) · CAL01 belief used 55.4 charges versus 54.1 for observed static. |
 | Core / adaptability | 7 | 7 | [stress](../results/stress.json) · Combined stress increased macro Brier by 0.00902. |
 | Core / implementation and explanation | 9 | 9 | [causality](../results/causality.json) · 10 checkpoint replays. Portal format still assumed. |
 | Blackout / state reconstruction | 8 | 8 | [estimators](../results/estimators.json) · Particle CAL01 macro Brier 0.04493. Smoother wins CAL01 alone. |
-| Blackout / sensor reliability | 7 | 7 | [blackout](../results/blackout.json) · Active Brier 0.04793 vs 0.05342 unweighted. Shared bias remains possible. |
+| Blackout / sensor reliability | 7 | 7 | [blackout](../results/blackout.summary.md) · Active Brier 0.04793 vs 0.05342 unweighted. Shared bias remains possible. |
 | Blackout / per-cell forecasts | 8 | 8 | [reliability](../results/reliability.json) · Nested new-spread Brier 0.03548 and 0.05747. One incident. |
 | Blackout / arrival discipline | 9 | 9 | [causality](../results/causality.json) · 10 exported slices matched delayed-packet replay. |
-| Blackout / uncertain containment | 5 | 5 | [core_comparison](../results/core_comparison.json) · CAL01 nominal belief gap to oracle +2619.7 ha. |
+| Blackout / uncertain containment | 5 | 5 | [core_comparison](../results/core_comparison.summary.md) · CAL01 nominal belief gap to oracle +2619.7 ha. |
 | Adaption / utilization and evaluation | 6 | 6 | [adaption_ignition](../results/adaption_ignition.json) · 183 development records. Invent retry supplied stress prompts. No Copilot fine-tuning quote. |
 
 ### Testing changes for the lowest scores
@@ -51,10 +51,10 @@ These subjective estimates compare checkpoint-pre-overnight with checkpoint-pre-
 | Data integration | 6 | 7 | [swap_rehearsal.json](../results/swap_rehearsal.json) | rehearse | 72 weather steps | Organizer files missing |
 | Predictive validation | 5 | 7 | [observations.json](../results/observations.json) | observations | AP 0.0574, Brier 0.0072294 | Probability error exceeds persistence |
 | Simulation consistency | 6 | 6 | [physics.json](../results/physics.json) | physics | Axis ratio 0.96 vs 4.15 | Wind elongation too weak |
-| Multi-unit coordination | 6 | 8 | [comparison.json](../results/comparison.json) | dev-evaluate | Shift decision p95 42.0 ms | No route network |
-| Burned area and containment | 6 | 6 | [comparison.json](../results/comparison.json) | dev-evaluate | Spot 1238.8 ha, 100.0% censored | Failure to contain secondary starts |
-| Resources and travel | 6 | 7 | [comparison.json](../results/comparison.json) | dev-evaluate | Spot travel 42.3 km | Longer trips under stress |
-| Adaptation to weather | 5 | 7 | [comparison.json](../results/comparison.json) | dev-evaluate | Shift area 136.7 ha | Persistence misses sudden changes |
+| Multi-unit coordination | 6 | 8 | [comparison.json](../results/comparison.summary.md) | dev-evaluate | Shift decision p95 42.0 ms | No route network |
+| Burned area and containment | 6 | 6 | [comparison.json](../results/comparison.summary.md) | dev-evaluate | Spot 1238.8 ha, 100.0% censored | Failure to contain secondary starts |
+| Resources and travel | 6 | 7 | [comparison.json](../results/comparison.summary.md) | dev-evaluate | Spot travel 42.3 km | Longer trips under stress |
+| Adaptation to weather | 5 | 7 | [comparison.json](../results/comparison.summary.md) | dev-evaluate | Shift area 136.7 ha | Persistence misses sudden changes |
 | Functional implementation | 7 | 8 | [sensitivity.json](../results/sensitivity.json) | dev-evaluate | 4 resource axes | Replay choices precomputed |
 | Adaption data optimization | 4 | 7 | [adaption_ignition.json](../results/adaption_ignition.json) | adapted | 183 rows parsed | No improvement over serialization |
 | Synthetic generation | 3 | 4 | [adaption_copilot.json](../results/adaption_copilot.json) | copilot | Invent failed, local trials added 630 actions per arm | No Invent output or gain over original accuracy |

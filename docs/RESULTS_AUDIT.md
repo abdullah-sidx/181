@@ -81,7 +81,7 @@ Each block spans 4 cells on each side. The ring marks the block and target with 
 | Reconstruction gain | Other CAL01 checkpoints for emissions and spread | Held-out CAL01 affected cells versus the open loop with scenario weather | [Paired losses](../results/release_audit.json) |
 | Temperature calibration | Nested inner fits excluding the outer checkpoint | Outer checkpoint labels versus unchanged particle marginals | [Reliability](../results/reliability.json) |
 | Estimator ranking | Shared physics and observation assumptions | Separate CAL01 and simulator-generated cases, before temperature adjustment | [Estimator study](../results/estimators.json) |
-| Containment, consumption and travel | Release fleet and physics fitted on CAL01 | Matched synthetic episodes against observed static, nearest and oracle arms | [Trial records](../results/core_comparison.json) |
+| Containment, consumption and travel | Release fleet and physics fitted on CAL01 | Matched synthetic episodes against observed static, nearest and oracle arms | [Trial records](../results/core_comparison.summary.md) |
 | Blind files | All CAL01 folds and historical groups | Schema, replay and internal consistency only. No released labels | [Arrival checks](../results/causality.json) |
 | Development rewrite | Training rows only | Frozen development holdout versus raw and serialized inputs | [Development ablation](../results/adaption_ignition.json) |
 
