@@ -173,6 +173,9 @@ def main():
     from .sanity import main as sanity
 
     sanity()
+    from .invent_stress import main as invent_stress
+
+    invent_stress()
 
 
 if __name__ == "__main__":

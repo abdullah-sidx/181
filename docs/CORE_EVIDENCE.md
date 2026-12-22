@@ -320,3 +320,22 @@ Training values rounded to 2 decimal places on 5 scenario-disjoint folds. Valida
 |---|---|---|---|
 | raw | 0.83219104 | 0.57607295 | 0.11645336 |
 | serialized | 0.83220066 | 0.57606746 | 0.11645263 |
+
+## Invent stress profiles
+
+Adaption generated 100 records. Of 100 distinct prompts, 98 responses mentioned uncertainty. These are lexical checks. We use only prompt tags to select simulator perturbations, never generated commands or labels.
+
+Wind tags map to a rotated forecast, conflict to a biased likelihood and outage to alternating sector loss. The mapped stresses approximate those themes. Text frequencies describe this generated sample only. Unrecognized prompts count as matched conditions. Repeated synthetic worlds are paired across all combinations.
+
+| Profile | Prompts | burning_now | affected_now | new_affected_3 | new_affected_6 |
+|---|---|---|---|---|---|
+| matched | 11 | 0.04674 | 0.03751 | 0.03886 | 0.06109 |
+| wind | 21 | 0.04674 | 0.03751 | 0.04111 | 0.06647 |
+| conflict | 13 | 0.05010 | 0.04168 | 0.04120 | 0.06629 |
+| wind + conflict | 10 | 0.05010 | 0.04168 | 0.04270 | 0.07054 |
+| outage | 25 | 0.05036 | 0.04182 | 0.04065 | 0.06568 |
+| wind + outage | 6 | 0.05036 | 0.04182 | 0.04226 | 0.06964 |
+| conflict + outage | 9 | 0.05490 | 0.04741 | 0.04255 | 0.07117 |
+| wind + conflict + outage | 5 | 0.05490 | 0.04741 | 0.04364 | 0.07430 |
+
+Weighted mean change +0.00377 with paired 95% interval [+0.00277, +0.00490]. A positive value indicates degradation under stress, with no claim of accuracy gain from generation. Intervals resample world seeds conditional on the generated mix.

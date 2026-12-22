@@ -25,3 +25,5 @@ Public policy update · The organizer archive, raw directories and private cache
 12:43 IST - Midday review completed on independent matched dispatch trials. Reserve saved charges but increased travel. Added paired spatial uncertainty, per-fold fitting records, wind counterfactuals and probability diagnostics. Next evaluate training-only Adaption output and secure the freeze job.
 
 12:49 IST - State of project after the midday review. The local scheduler now has read-only status and audit jobs and a tag-only freeze. The service accepted both quoted requests. Training was skipped because it has no cost preview. Next validate returned records and record the walkthrough.
+
+12:55 IST - Invent retry succeeded. Prompt frequencies drove a paired stress study with higher average error than matched inputs. Synthetic completions remain excluded from dispatch. Next isolate wind-convention effects and evaluate the pending transition rewrite.

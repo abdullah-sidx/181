@@ -97,7 +97,9 @@ Belief dispatch used more charges than the observation-only baselines and travel
 
 ## Adaption AI
 
-The completed training-only rewrite processed 183 development examples. Adaption's text score rose from 6.0 to 8.6. The numeric features matched a serialization control, so the rewrite added no predictive signal. The first Invent attempt failed. The separate local augmentation test did not improve original accuracy. A new grouped transition experiment sent training-only examples to Adaption. The release holdout stays local. [Integration and ablations](ADAPTION_INTEGRATION.md) · [Run log](docs/adaption/run_log.md)
+The completed training-only rewrite processed 183 development examples. Adaption's text score rose from 6.0 to 8.6. The numeric features matched a serialization control, so the rewrite added no predictive signal. The Invent retry generated 100 fictional scenarios. We extracted stress conditions from the prompts and replayed them in the simulator. The prompt-weighted mix changed raw twin Brier by +0.00377 [95% paired interval +0.00277, +0.00490] versus matched input. [Stress profiles](docs/CORE_EVIDENCE.md#invent-stress-profiles).
+
+The first Invent attempt failed. The separate local augmentation test did not improve original accuracy. A new grouped transition experiment sent training-only examples to Adaption. The release holdout stays local. [Integration and ablations](ADAPTION_INTEGRATION.md) · [Run log](docs/adaption/run_log.md)
 
 <details>
 <summary>Earlier development experiments and Adaption ablations</summary>

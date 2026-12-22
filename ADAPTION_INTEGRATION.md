@@ -23,3 +23,9 @@ The original evaluation revealed a missing action type before this follow-up was
 See the [scenario-grouped comparison](docs/CORE_EVIDENCE.md#grouped-transition-control). The local experiment reproduces the raw edge model and isolates numerical rounding during training. The difference is negligible. The separate live service experiment uses a single frozen holdout. Existing weather rewrites cannot be joined to edge transitions.
 
 The offline comparison function in src/fireline/blackout/transition_control.py accepts reviewed training-only feature mappings indexed by fold and local row position. The caller must check service lineage before use. The function rejects holdout IDs, incomplete training coverage and changes to missingness. Labels are always local. Its identity test is a software check only.
+
+## Synthetic stress cases
+
+The retry succeeded. A [deterministic mapper](src/fireline/blackout/invent_stress.py) classifies the private generated prompts by recognizable disruption phrases. Each combination selects matched simulator runs. Responses can reference incompatible grid rules or crew actions. Their wording is audited, but no generated instruction controls the simulator. Lexical tags can miss paraphrases and negations. No real frequency or safety claim follows from the synthetic sample.
+
+See [profile counts and Brier shifts](docs/CORE_EVIDENCE.md#invent-stress-profiles). The public artifact includes a file digest and aggregate counts. With authorized organizer inputs, the studies command can repeat the experiment from the archived counts. Re-extracting them requires the private service output. The original failed Invent job remains in the development record.

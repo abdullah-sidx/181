@@ -23,7 +23,7 @@ These are subjective engineering scores out of ten. They are independent of the 
 | Blackout / per-cell forecasts | 8 | 8 | [reliability](../results/reliability.json) · Nested new-spread Brier 0.03548 and 0.05747. One incident. |
 | Blackout / arrival discipline | 9 | 9 | [causality](../results/causality.json) · 10 exported slices matched delayed-packet replay. |
 | Blackout / uncertain containment | 5 | 5 | [core_comparison](../results/core_comparison.json) · CAL01 nominal belief gap to oracle +2619.7 ha. |
-| Adaption / utilization and evaluation | 6 | 6 | [adaption_ignition](../results/adaption_ignition.json) · 183 development records. Missing release ablation and failed Invent job. |
+| Adaption / utilization and evaluation | 6 | 6 | [adaption_ignition](../results/adaption_ignition.json) · 183 development records. Invent retry supplied stress prompts. No Copilot fine-tuning quote. |
 
 ### Testing changes for the lowest scores
 

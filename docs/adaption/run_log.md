@@ -71,3 +71,5 @@ The revised ceiling is 400 credits total for this round. The Invent preflight re
 Only training examples from the grouped split were uploaded. The initial JSONL transfer timed out. A lossless compressed Parquet copy of the same records passed a round-trip equality check and was accepted. The first estimate attempt met a temporary conflict during ingestion. A successful quote preceded the sole adaptation launch. Neither the original tables nor the service output are published.
 
 The Copilot training route exists, but no training-specific estimate was available via the installed SDK or documented estimate tools. No fine-tune was launched. See [the decision record](../../DECISIONS.md).
+
+The retry subsequently reached succeeded. The full requested sample was downloaded and checked locally. See the [profile audit](../CORE_EVIDENCE.md#invent-stress-profiles). A final billing receipt was unavailable.

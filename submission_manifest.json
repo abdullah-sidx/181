@@ -7,6 +7,11 @@
       "evidence": "results/panel_review.json"
     },
     {
+      "claim": "Adaption Invent profiles replayed on paired simulator worlds",
+      "evidence": "results/invent_stress.json",
+      "command": "python scripts/tasks.py studies"
+    },
+    {
       "claim": "Paired CAL01 improvement, fold trace and blind wind diagnostics",
       "evidence": "results/release_audit.json",
       "command": "python scripts/tasks.py studies"

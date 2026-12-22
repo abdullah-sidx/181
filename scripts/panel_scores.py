@@ -122,7 +122,7 @@ def assessment(review):
             "Adaption / utilization and evaluation",
             6,
             "adaption_ignition",
-            f"{read('adaption_ignition')['export_info']['train_rows_exported']} development records. Missing release ablation and failed Invent job.",
+            f"{read('adaption_ignition')['export_info']['train_rows_exported']} development records. Invent retry supplied stress prompts. No Copilot fine-tuning quote.",
             0,
         ),
     ]

@@ -34,6 +34,7 @@ def intro():
     cal = d["summary"]["CAL01"]["0"]
     model = k["model"]
     low, high = model["ci95"]["auc"]
+    rare = read("invent_stress")
     service = read("adaption_ignition")
     quality = service["adaption_run"]["evaluation_response"]["quality"]
     lines = [
@@ -140,6 +141,8 @@ def intro():
         f"The completed training-only rewrite processed {service['parse_stats']['total_adapted_rows']} development examples. "
         f"Adaption's text score rose from {quality['score_before']} to {quality['score_after']}. "
         "The numeric features matched a serialization control, so the rewrite added no predictive signal. "
+        f"The Invent retry generated {rare['profile']['rows']} fictional scenarios. We extracted stress conditions from the prompts and replayed them in the simulator. The prompt-weighted mix changed raw twin Brier by {rare['delta']:+.5f} [95% paired interval {rare['ci95'][0]:+.5f}, {rare['ci95'][1]:+.5f}] versus matched input. [Stress profiles](docs/CORE_EVIDENCE.md#invent-stress-profiles).",
+        "",
         "The first Invent attempt failed. The separate local augmentation test did not improve original accuracy. A new grouped transition experiment sent training-only examples to Adaption. The release holdout stays local. "
         "[Integration and ablations](ADAPTION_INTEGRATION.md) · [Run log](docs/adaption/run_log.md)",
         "",
@@ -342,6 +345,13 @@ def details():
     lines += table(["Training data", "AUROC", "Average precision", "Brier"], [
         [name, *[f"{row[field]:.8f}" for field in ("auc","ap","brier")]]
         for name,row in control["metrics"].items()])
+    rare = read("invent_stress")
+    profile = rare["profile"]
+    lines += ["## Invent stress profiles", "", f"Adaption generated {profile['rows']} records. Of {profile['unique']} distinct prompts, {profile['uncertainty_mentions']} responses mentioned uncertainty. These are lexical checks. We use only prompt tags to select simulator perturbations, never generated commands or labels.", "",
+        "Wind tags map to a rotated forecast, conflict to a biased likelihood and outage to alternating sector loss. The mapped stresses approximate those themes. Text frequencies describe this generated sample only. Unrecognized prompts count as matched conditions. Repeated synthetic worlds are paired across all combinations.", ""]
+    profiles = [" + ".join(flag for j,flag in enumerate(rare["flags"]) if i & (1<<j)) or "matched" for i in range(8)]
+    lines += table(["Profile", "Prompts", *rare["targets"]], [[name,profile["counts"][i],*[f"{v:.5f}" for v in rare["means"][i]]] for i,name in enumerate(profiles)])
+    lines += [f"Weighted mean change {rare['delta']:+.5f} with paired 95% interval [{rare['ci95'][0]:+.5f}, {rare['ci95'][1]:+.5f}]. A positive value indicates degradation under stress, with no claim of accuracy gain from generation. Intervals resample world seeds conditional on the generated mix.", ""]
     return "\n".join(lines)
 
 
