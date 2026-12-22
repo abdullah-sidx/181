@@ -16,6 +16,8 @@ A previous status job stopped at a DNS failure before changing the checkout. The
 
 The freeze guard checks the date, branch, clean state, skeleton CSVs and matching remote main. It pulls with rebase, regenerates all prediction files in temporary storage and runs strict verification with tests and the history scan. It checks the revision and remote again before pushing. A failed prerequisite blocks the push. A conflicting local or remote tag stops the run. It never moves an existing tag. The final step confirms the remote tag and refreshes the private submission archive.
 
+A Windows status run failed when the windowless Python launcher was also used for subprocesses. The guard now runs child checks in the pinned interpreter with UTF-8 output and no visible console. A real Task Scheduler rerun passed. The read-only audit was also rehearsed through Task Scheduler, completed its disposable-clone checks and left the checkout clean. Both tasks returned success. The audit was re-enabled for its evening trigger. Preserve the local pinned environment and private data until the tag has been confirmed.
+
 The freeze invocation itself needs time to complete the checks after its trigger. No development work is allowed during that interval. No subsequent project triggers are required. The task disables itself even when a later validation fails. If Windows never starts the task, disabling and publication cannot be guaranteed.
 
 The guard was tested locally with simulated successful and repeated publication, test failure, dirty state, divergent tag, network failure, changed predictions, wrong branch and early trigger. The live freeze is a future event. Only a remote tag check confirms publication.

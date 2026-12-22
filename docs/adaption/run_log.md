@@ -73,3 +73,5 @@ Only training examples from the grouped split were uploaded. The initial JSONL t
 The Copilot training route exists, but no training-specific estimate was available via the installed SDK or documented estimate tools. No fine-tune was launched. See [the decision record](../../DECISIONS.md).
 
 The retry subsequently reached succeeded. The full requested sample was downloaded and checked locally. See the [profile audit](../CORE_EVIDENCE.md#invent-stress-profiles). A final billing receipt was unavailable.
+
+A later estimate-only API request reported 891 available credits, down 106 from the initial 997. This matches the combined estimates. The available balance may include reservations and does not establish individual settled charges. No additional generation was launched.
